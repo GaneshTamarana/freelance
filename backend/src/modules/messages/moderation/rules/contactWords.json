@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "pattern": "whatsapp|whtsapp|watsapp|vatsap|wapp|wa\\.me|whats\\s*app",
+      "severity": "BLOCK",
+      "confidence": 0.95,
+      "message": "Sharing WhatsApp contact details is prohibited before hiring."
+    },
+    {
+      "pattern": "telegram|telegrm|tele|t\\.me",
+      "severity": "BLOCK",
+      "confidence": 0.95,
+      "message": "Sharing Telegram details is prohibited before hiring."
+    },
+    {
+      "pattern": "instagram|insta|ig\\s+link|github\\s+profile|linkedin|linkdin|discord|disc|skype|zoom|meet|calendly",
+      "severity": "BLOCK",
+      "confidence": 0.9,
+      "message": "Sharing off-platform social handles or links is restricted before a contract begins."
+    },
+    {
+      "pattern": "contact\\s+me|call\\s+me|text\\s+me|ping\\s+me|reach\\s+out|send\\s+email|my\\s+num|my\\s+number|my\\s+email|phone\\s+num",
+      "severity": "BLOCK",
+      "confidence": 0.85,
+      "message": "Sharing direct contact details is restricted before hiring."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: Deploy Freelance
+
+on:
+  push:
+    branches:
+      - fixing/freelance
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Freelance EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.FREELANCE_HOST }}
+          username: ${{ secrets.FREELANCE_USER }}
+          key: ${{ secrets.FREELANCE_SSH_KEY }}
+
+          script: |
+            chmod +x /home/ubuntu/deploy-freelance-web.sh
+            /home/ubuntu/deploy-freelance-web.sh

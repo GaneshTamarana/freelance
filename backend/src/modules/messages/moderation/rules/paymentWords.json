@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "pattern": "pay\\s+outside|direct\\s+bank|zelle|venmo|usdt|crypto|wire\\s+transfer|cashapp|paypal",
+      "severity": "BLOCK",
+      "confidence": 0.95,
+      "message": "Off-platform payment arrangements violate terms of service."
+    }
+  ]
+}

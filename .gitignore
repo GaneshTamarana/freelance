@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+dist/
+.next/
+out/
+build/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+ignore
+# Testing
+coverage/
+
+# Production
+.vercel/
+.turbo/
+
+# Environment Variables
+# These should never be committed to git
+.env
+.env.*
+*.env
+!.env.example
+
+# Service account & credentials
+*key.json
+*-key.json
+backend/config/tts-key.json
+
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDEs and Editors
+.vscode/
+.idea/
+.kilo/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# OS related files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Misc
+*.pem
+/backend/ts_errors.txt
+
+# K8s Secrets
+k8s/backend-secrets.yaml
+
+# Local package configuration overrides
+backend/package.json
+apps/freelance-web/package.json
+
+/1.Docsguide
+/1.Doscguide
+
+# Daily work logs
+/docs/daily-logs/
+
+

@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+*.env
+!.env.example
+
+# Credentials & Service accounts
+*key.json
+*-key.json
+config/tts-key.json
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+lerna-debug.log*
+
+# Text Output Files
+*.txt
+!README.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Temp files
+tmp/
+temp/
+*.tmp
+
+# Redis dumps
+dump.rdb
+
+# Uploads
+uploads/
+
+# Cache
+.cache/
+.eslintcache

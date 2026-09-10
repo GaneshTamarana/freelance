@@ -1,0 +1,1723 @@
+@import "tw-animate-css";
+@import "tailwindcss";
+
+/* Counter-scale: makes 125% browser zoom appear identical to 100% zoom.
+   zoom: 0.8 = 1 ├╖ 1.25. Baseline-supported in Chrome, Edge, Safari, Firefox 126+.
+   Do NOT use transform:scale() ΓÇö it breaks stacking contexts and scrollbars. */
+
+html,
+body {
+  min-height: calc(100dvh / var(--zoom-factor));
+}
+
+html {
+  zoom: var(--zoom-factor);
+  transition: zoom 150ms ease;
+}
+
+/* Custom viewport height utilities to compensate for html zoom: 0.9 */
+.min-h-viewport {
+  min-height: calc(100vh / var(--zoom-factor));
+}
+
+.min-h-viewport-dvh {
+  min-height: calc(100dvh / var(--zoom-factor));
+}
+
+.h-viewport {
+  height: calc(100vh / var(--zoom-factor));
+}
+
+.h-viewport-dvh {
+  height: calc(100dvh / var(--zoom-factor));
+}
+
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-plus-jakarta: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-plus-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-indigo-brand: #6941C6;
+  --color-indigo-brand-hover: #53389E;
+
+  --color-brand-primary: #673DE6;
+  --color-brand-primary-hover: #562FD4;
+  --color-brand-primary-light: #A78BFA;
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-shine: shine 0.8s ease-in;
+  --animate-progress: progress 5s linear infinite;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-scale-in: scaleIn 0.3s ease-out forwards;
+
+  @keyframes accordion-down {
+    from {
+      height: 0
+    }
+
+    to {
+      height: var(--radix-accordion-content-height)
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height)
+    }
+
+    to {
+      height: 0
+    }
+  }
+
+  @keyframes shine {
+    100% {
+      left: 125%
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0)
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      transform: scale(0.95);
+      opacity: 0
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  --font-plus: var(--font-plus-jakarta);
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-plus-jakarta);
+  --font-outfit: var(--font-outfit);
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0)
+  }
+
+  to {
+    transform: scaleX(1)
+  }
+}
+
+/* ΓöÇΓöÇ Scroll & Performance ΓöÇΓöÇ */
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+/* Promote animated elements to their own GPU layer */
+.animate-gpu {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@layer utilities {
+
+  /* Headings */
+  .text-display-h1 {
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 55px;
+    letter-spacing: -0.022em;
+  }
+
+  .text-heading-h2 {
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -0.022em;
+  }
+
+  .text-heading-h3 {
+    font-weight: 700;
+    font-size: 33px;
+    line-height: 38px;
+    letter-spacing: -0.022em;
+  }
+
+  .text-heading-h4 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.022em;
+  }
+
+  .text-heading-h5 {
+    font-weight: 600;
+    font-size: 23px;
+    line-height: 26px;
+    letter-spacing: -0.022em;
+  }
+
+  .text-heading-h6 {
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 22px;
+    letter-spacing: -0.022em;
+  }
+
+  /* Body & Subtitles */
+  .text-body-lg {
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 29px;
+  }
+
+  .text-body-reg {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .text-body-sm {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .text-caption {
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 21px;
+  }
+
+  .text-overline {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 19px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Primary Sans Font Mapping */
+  .font-plus-jakarta,
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  /* Monospace Font Override */
+  .font-mono {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  }
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+  Variable Definitions
+*/
+@layer base {
+  :root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --radius: 0.625rem;
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: oklch(0.704 0.191 22.216);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  /* Modern Slim Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #bae6fd;
+    /* Light blue (sky-200) */
+    border-radius: 20px;
+    transition: background 0.3s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7dd3fc;
+    /* Slightly darker blue on hover (sky-300) */
+  }
+
+  /* Firefox Support */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #bae6fd transparent;
+  }
+}
+
+@layer utilities {
+
+  .no-scrollbar,
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar,
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Sidebar scrollbar: hidden by default, appears on sidebar hover */
+  .sidebar-scrollbar::-webkit-scrollbar {
+    width: 0.5px;
+  }
+
+  .sidebar-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 20px;
+  }
+
+  .sidebar-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  aside[data-sidebar-theme]:hover .sidebar-scrollbar::-webkit-scrollbar-thumb,
+  aside[data-sidebar-theme]:hover .sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #93c5fd80;
+  }
+
+  aside[data-sidebar-theme]:hover .sidebar-scrollbar {
+    scrollbar-color: #93c5fd80 transparent;
+  }
+
+  /* WhatsApp style chat scrollbar */
+  .chat-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  }
+
+  .dark .chat-scrollbar {
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+  }
+
+  .dark .chat-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Force hide global scrollbar when chat window is active to prevent double scrollbars */
+  html:has([data-chat-window="true"]),
+  body:has([data-chat-window="true"]) {
+    overflow: hidden !important;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .dark .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .font-ui-heavy {
+    font-weight: 600;
+  }
+
+  .font-ui-title {
+    font-weight: 700;
+  }
+
+  .font-plus-jakarta {
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Progressive image loading */
+  .image-blur-load {
+    will-change: opacity, filter;
+    transition: opacity 500ms ease-in-out, filter 300ms ease-in-out;
+  }
+
+  .image-blur-load.loading {
+    filter: blur(20px);
+    opacity: 0.6;
+  }
+
+  .image-blur-load.loaded {
+    filter: blur(0);
+    opacity: 1;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #3b82f644;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #3b82f666;
+  }
+
+  .hover-scrollbar {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .hover-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .hover-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .hover-scrollbar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+  }
+
+  .hover-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+  }
+
+  .dark .hover-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+  }
+
+  .rich-content,
+  .rich-content p,
+  .rich-content span,
+  .rich-content li {
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    color: #1f2937;
+    letter-spacing: -0.01em;
+  }
+
+  .rich-content strong,
+  .rich-content b {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .rich-content i,
+  .rich-content em {
+    font-style: italic;
+  }
+
+  .rich-content ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+    margin: 1rem 0 !important;
+  }
+
+  .rich-content ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+    margin: 1rem 0 !important;
+  }
+
+  .rich-content li {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .rich-content a {
+    color: #2563eb;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .rich-content p {
+    margin-bottom: 1rem !important;
+  }
+
+  .rich-content h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 1.5rem 0 1rem;
+  }
+
+  .rich-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1.3rem 0 0.8rem;
+  }
+
+  .rich-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1.1rem 0 0.7rem;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 20px;
+  }
+
+  .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.8);
+  }
+
+  /* Hide default password toggle in Edge/IE */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
+
+  /* Resume Preview Text Wrapping */
+  .page-content {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    /* Fallback */
+  }
+
+  .page {
+    width: var(--page-width);
+    min-height: var(--page-height);
+    font-family: var(--page-body-font-family);
+    font-size: calc(var(--page-body-font-size) * 1pt);
+    font-weight: var(--page-body-font-weight);
+    line-height: var(--page-body-line-height);
+    color: var(--page-text-color);
+    background-color: var(--page-background-color);
+
+    &:not(:first-child) {
+      content-visibility: auto;
+      contain-intrinsic-size: var(--page-width) var(--page-height);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--page-heading-font-family);
+      font-weight: var(--page-heading-font-weight);
+      line-height: var(--page-heading-line-height);
+    }
+
+    h1 {
+      font-size: calc(var(--page-heading-font-size) * 1.5pt);
+    }
+
+    h2 {
+      font-size: calc(var(--page-heading-font-size) * 1.25pt);
+    }
+
+    h3 {
+      font-size: calc(var(--page-heading-font-size) * 1.125pt);
+    }
+
+    h4 {
+      font-size: calc(var(--page-heading-font-size) * 1pt);
+    }
+
+    h5 {
+      font-size: calc(var(--page-heading-font-size) * 0.875pt);
+    }
+
+    h6 {
+      font-size: calc(var(--page-heading-font-size) * 0.75pt);
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.15rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border-color: var(--page-text-color);
+    }
+
+    strong {
+      font-weight: var(--page-body-font-weight-bold);
+    }
+
+    small {
+      font-size: calc(var(--page-body-font-size) * 0.9pt);
+    }
+
+    /* RTL Support: Apply RTL direction when text is right-aligned */
+    p[style*="text-align: right"],
+    h1[style*="text-align: right"],
+    h2[style*="text-align: right"],
+    h3[style*="text-align: right"],
+    h4[style*="text-align: right"],
+    h5[style*="text-align: right"],
+    h6[style*="text-align: right"],
+    li[style*="text-align: right"],
+    ul[style*="text-align: right"],
+    ol[style*="text-align: right"] {
+      direction: rtl;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    /* LTR Support: Apply LTR direction when text is left-aligned */
+    p[style*="text-align: left"],
+    h1[style*="text-align: left"],
+    h2[style*="text-align: left"],
+    h3[style*="text-align: left"],
+    h4[style*="text-align: left"],
+    h5[style*="text-align: left"],
+    h6[style*="text-align: left"],
+    li[style*="text-align: left"],
+    ul[style*="text-align: left"],
+    ol[style*="text-align: left"] {
+      direction: ltr;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    /* When list items are RTL, make bullets/numbers appear on the right */
+    li[style*="text-align: right"] {
+      text-align: right;
+    }
+
+    /* Parent list inherits direction from its items */
+    ul:has(li[style*="text-align: right"]),
+    ol:has(li[style*="text-align: right"]) {
+      direction: rtl;
+    }
+
+    ul:has(li[style*="text-align: left"]),
+    ol:has(li[style*="text-align: left"]) {
+      direction: ltr;
+    }
+  }
+
+
+  .page-content a {
+    word-break: break-all;
+  }
+
+  /* Glassmorphism Utilities */
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 1.5rem;
+  }
+
+  .glass-input {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-input:focus {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    outline: none;
+  }
+
+  .glass-card-dark {
+    background-color: rgba(15, 23, 42, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+
+@keyframes story-march {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes hostLabelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@keyframes hostPanelExpand {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hostPanelCollapse {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background-color: #f1f5f9;
+  background-image: linear-gradient(90deg,
+      rgba(241, 245, 249, 0) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(241, 245, 249, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.animate-shimmer-dark {
+  background-color: #1e293b;
+  background-image: linear-gradient(90deg,
+      rgba(30, 41, 59, 0) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(30, 41, 59, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+
+/* ΓöÇΓöÇ Global Cursor Fix ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+   Tailwind v4 Preflight resets <button> to cursor:default.
+   This override ensures all interactive elements show a pointer cursor.
+   ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+button,
+[role="button"],
+[role="tab"],
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+[disabled] {
+  cursor: not-allowed;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer utilities {
+  @keyframes audio-bar-1 {
+
+    0%,
+    100% {
+      height: 4px;
+    }
+
+    50% {
+      height: 10px;
+    }
+  }
+
+  @keyframes audio-bar-2 {
+
+    0%,
+    100% {
+      height: 6px;
+    }
+
+    50% {
+      height: 12px;
+    }
+  }
+
+  @keyframes audio-bar-3 {
+
+    0%,
+    100% {
+      height: 3px;
+    }
+
+    50% {
+      height: 9px;
+    }
+  }
+
+  @keyframes audio-bar-4 {
+
+    0%,
+    100% {
+      height: 5px;
+    }
+
+    50% {
+      height: 11px;
+    }
+  }
+
+  .animate-audio-bar-1 {
+    animation: audio-bar-1 0.6s ease-in-out infinite;
+  }
+
+  .animate-audio-bar-2 {
+    animation: audio-bar-2 0.7s ease-in-out infinite;
+    animation-delay: 0.1s;
+  }
+
+  .animate-audio-bar-3 {
+    animation: audio-bar-3 0.8s ease-in-out infinite;
+    animation-delay: 0.2s;
+  }
+
+  .animate-audio-bar-4 {
+    animation: audio-bar-4 0.5s ease-in-out infinite;
+    animation-delay: 0.3s;
+  }
+}
+
+
+mux-player {
+  /* Unplayed track (Progress bar background) -> Not white, not blue (Translucent) */
+  --media-time-range-track-color: rgba(255, 255, 255, 0.25) !important;
+  --media-volume-range-track-color: rgba(255, 255, 255, 0.25) !important;
+  --media-time-range-track-background: rgba(255, 255, 255, 0.25) !important;
+  --media-range-track-background: rgba(255, 255, 255, 0.25) !important;
+
+  /* Target all the time range bar properties (Gradient for played part) */
+  --media-time-range-fill-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-time-range-played-background: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-time-range-played-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-time-range-bar-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+
+  --media-volume-range-fill-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-volume-range-bar-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+
+  --media-range-bar-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-range-track-pointer-background: rgba(255, 255, 255, 0.5) !important;
+
+  /* Base controls */
+  --media-control-hover-background: rgba(255, 255, 255, 0.1) !important;
+
+  /* Scrubber thumb */
+  --media-time-range-thumb-color: #ffffff !important;
+  --media-volume-range-thumb-color: #ffffff !important;
+
+  /* Ensure Icons are White and visible */
+  --media-icon-color: #ffffff !important;
+  --media-text-color: #ffffff !important;
+  color: #ffffff !important;
+
+  /* White as primary so fallback icon fill is white not pink */
+  --primary-color: #ffffff !important;
+  --media-primary-color: #ffffff !important;
+  --media-secondary-color: transparent !important;
+  --media-accent-color: #ffffff !important;
+
+  /* Default control background transparent ΓÇö individual buttons will override */
+  --media-control-background: transparent !important;
+  --media-control-bar-background: transparent !important;
+
+  /* Ensure icons and text are explicitly white */
+  --media-icon-color: #ffffff !important;
+  --media-text-color: #ffffff !important;
+  --media-button-color: #ffffff !important;
+  --media-button-icon-color: #ffffff !important;
+
+  /* Ensure icons fill their containers proportionally */
+  --media-icon-width: 100% !important;
+  --media-icon-height: 100% !important;
+}
+
+/* Time display overrides */
+mux-player::part(time) {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Volume slider container ΓÇö transparent */
+mux-player::part(volume) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 
+  Individual control buttons ΓÇö transparent by default, gradient on hover.
+  Mux exposes buttons with space-separated parts like 'play button', 'mute button', etc.
+*/
+mux-player::part(play button),
+mux-player::part(mute button),
+mux-player::part(fullscreen button),
+mux-player::part(captions button),
+mux-player::part(pip button),
+mux-player::part(airplay button),
+mux-player::part(cast button),
+mux-player::part(seek-forward button),
+mux-player::part(seek-backward button),
+mux-player::part(seek-live button),
+mux-player::part(playback-rate),
+mux-player::part(playbackrate button),
+mux-player::part(playback-rate button),
+mux-player::part(rendition menu button),
+mux-player::part(rendition-menu-button),
+mux-player::part(settings menu button),
+mux-player::part(settings-menu-button),
+mux-player::part(menu button),
+mux-player::part(menu-button),
+mux-player::part(quality button),
+mux-player::part(quality-button),
+mux-player::part(settings button),
+mux-player::part(settings-button),
+mux-player::part(button) {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Show glassmorphism background only on hover */
+mux-player::part(play button):hover,
+mux-player::part(mute button):hover,
+mux-player::part(fullscreen button):hover,
+mux-player::part(captions button):hover,
+mux-player::part(pip button):hover,
+mux-player::part(airplay button):hover,
+mux-player::part(cast button):hover,
+mux-player::part(seek-forward button):hover,
+mux-player::part(seek-backward button):hover,
+mux-player::part(seek-live button):hover,
+mux-player::part(playback-rate):hover,
+mux-player::part(playbackrate button):hover,
+mux-player::part(playback-rate button):hover,
+mux-player::part(rendition menu button):hover,
+mux-player::part(rendition-menu-button):hover,
+mux-player::part(settings menu button):hover,
+mux-player::part(settings-menu-button):hover,
+mux-player::part(menu button):hover,
+mux-player::part(menu-button):hover,
+mux-player::part(quality button):hover,
+mux-player::part(quality-button):hover,
+mux-player::part(settings button):hover,
+mux-player::part(settings-button):hover,
+mux-player::part(button):hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Center play button - Premium Glassmorphism */
+mux-player::part(center play button),
+mux-player::part(center-play-button) {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  --media-button-icon-width: 20px !important;
+  --media-button-icon-height: 20px !important;
+  --media-icon-width: 20px !important;
+  --media-icon-height: 20px !important;
+}
+
+mux-player::part(play-icon),
+mux-player::part(play icon),
+mux-player::part(pause-icon),
+mux-player::part(pause icon) {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: scale(0.5) !important;
+  transform-origin: center !important;
+}
+
+@media (min-width: 640px) {
+
+  mux-player::part(center play button),
+  mux-player::part(center-play-button) {
+    width: 80px !important;
+    height: 80px !important;
+    padding: 24px !important;
+    --media-button-icon-width: 32px !important;
+    --media-button-icon-height: 32px !important;
+    --media-icon-width: 32px !important;
+    --media-icon-height: 32px !important;
+  }
+
+  mux-player::part(play-icon),
+  mux-player::part(play icon),
+  mux-player::part(pause-icon),
+  mux-player::part(pause icon) {
+    transform: scale(0.8) !important;
+  }
+}
+
+mux-player::part(center play button):hover,
+mux-player::part(center-play-button):hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: scale(1.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Center playback rate text */
+mux-player::part(playback-rate) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: bold !important;
+  font-size: 13px !important;
+}
+
+/* Hide audio controls when video is admin-muted */
+mux-player.admin-muted::part(mute button),
+mux-player.admin-muted::part(volume range) {
+  display: none !important;
+}
+
+mux-player::part(progress),
+mux-player::part(bottom time range) {
+  --media-range-bar-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-time-range-bar-color: linear-gradient(to right, #1E62FF, #D659FF) !important;
+  --media-range-track-pointer-background: rgba(255, 255, 255, 0.5) !important;
+  --media-time-range-track-color: rgba(255, 255, 255, 0.25) !important;
+  --media-range-track-background: rgba(255, 255, 255, 0.25) !important;
+}
+
+mux-player {
+  --media-icon-color: #fff !important;
+  --media-range-thumb-background: #fff !important;
+  --media-range-thumb-box-shadow: 0 0 10px rgba(0, 0, 0, 0.3) !important;
+  --media-range-track-height: 4px !important;
+  --media-range-thumb-width: 12px !important;
+  --media-range-thumb-height: 12px !important;
+}
+
+/* Mobile Mux Player Icon Sizing */
+@media (max-width: 640px) {
+
+  mux-player::part(play-button),
+  mux-player::part(play button),
+  mux-player::part(mute-button),
+  mux-player::part(mute button),
+  mux-player::part(fullscreen-button),
+  mux-player::part(fullscreen button),
+  mux-player::part(seek-backward-button),
+  mux-player::part(seek-backward button),
+  mux-player::part(seek-forward-button),
+  mux-player::part(seek-forward button),
+  mux-player::part(pip-button),
+  mux-player::part(pip button) {
+    --media-button-icon-width: 18px !important;
+    --media-button-icon-height: 18px !important;
+  }
+
+  mux-player::part(time-display),
+  mux-player::part(time display),
+  mux-player::part(duration-display),
+  mux-player::part(duration display) {
+    font-size: 10px !important;
+  }
+
+  mux-player::part(bottom control bar),
+  mux-player::part(bottom-control-bar) {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    height: 40px !important;
+  }
+}
+
+mux-player {
+  --primary-color: #ffffff !important;
+  --media-primary-color: #ffffff !important;
+  --secondary-color: transparent !important;
+  --media-secondary-color: transparent !important;
+  --media-icon-color: #ffffff !important;
+  --media-text-color: #ffffff !important;
+  --media-control-background: transparent !important;
+  --media-control-hover-background: rgba(255, 255, 255, 0.2) !important;
+
+  /* Menu and Popup Backgrounds to override any default pinks */
+  --media-menu-background: rgba(26, 28, 35, 0.95) !important;
+  --media-popup-background: rgba(26, 28, 35, 0.95) !important;
+  --media-popover-background: rgba(26, 28, 35, 0.95) !important;
+  --media-menu-border-color: rgba(255, 255, 255, 0.1) !important;
+
+  --media-accent-color: #1E62FF !important;
+  accent-color: #1E62FF !important;
+
+  /* Additional variables to crush pink */
+  --media-radio-checked-background: #1E62FF !important;
+  --media-radio-checked-color: #ffffff !important;
+  --media-menu-item-checked-background: #1E62FF !important;
+  --media-menu-item-checked-color: #ffffff !important;
+  --media-menu-background: rgba(26, 28, 35, 0.95) !important;
+  --media-popup-background: rgba(26, 28, 35, 0.95) !important;
+  --media-popover-background: rgba(26, 28, 35, 0.95) !important;
+}
+
+/* Force white icons on control bar */
+mux-player::part(control-bar) {
+  --media-icon-color: #ffffff !important;
+  --media-text-color: #ffffff !important;
+  --media-button-color: #ffffff !important;
+}
+
+/* Force blue/white checked states on menus instead of pink */
+/* Fix build error: pseudo-elements followed by attribute selectors by using :where() */
+mux-player::part(radio),
+mux-player::part(radio-button),
+mux-player::part(menu-item),
+mux-player::part(menu-radio) {
+  --media-primary-color: #1E62FF !important;
+  --media-secondary-color: #ffffff !important;
+  --media-radio-checked-background: #1E62FF !important;
+  --media-radio-checked-border-color: #1E62FF !important;
+  color: #ffffff !important;
+}
+
+/* Fix build-breaking selector syntax for pseudo-elements with attributes */
+mux-player::part(radio):where([aria-checked="true"]),
+mux-player::part(menu-radio):where([aria-checked="true"]),
+mux-player::part(menu-item):where([aria-checked="true"]) {
+  background-color: #1E62FF !important;
+  color: #ffffff !important;
+}
+
+/* Specifically target playback rate button to remove any default pink background/border */
+mux-player::part(playback-rate),
+mux-player::part(playback-rate button) {
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+mux-player::part(playback-rate):hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: #1E62FF !important;
+}
+
+mux-player::part(radio):hover,
+mux-player::part(menu-radio):hover,
+mux-player::part(menu-item):hover {
+  background-color: rgba(30, 98, 255, 0.2) !important;
+}
+
+/* ─── Thin Scrollbar Utility ───────────────────────────────────────────── */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.7);
+}
+
+@keyframes typing-dot-bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+    scale: 1;
+  }
+
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* studio-layout sidebar theme (JioHotstar style) */
+.studio-layout .sidebar-overlay-active {
+  pointer-events: none;
+  /* Let clicks pass through to video unless on sidebar */
+}
+
+/* Overlay Sidebar (Cinematic Studio) */
+.studio-layout [data-sidebar-theme="studio"] {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  pointer-events: auto;
+  /* Re-enable clicks for sidebar content */
+  transition: width 0.4s cubic-bezier(0.87, 0, 0.13, 1) !important;
+}
+
+.studio-layout [data-sidebar-theme="studio"]:hover {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* Force light colors in studio theme (dark context) */
+.studio-layout [data-sidebar-theme="studio"] .text-slate-600,
+.studio-layout [data-sidebar-theme="studio"] .text-slate-400,
+.studio-layout [data-sidebar-theme="studio"] .sidebar-label-nav {
+  color: rgba(30, 41, 59, 0.7) !important;
+}
+
+/* Force white colors for the ultra-transparent sidebar on host pages removed to support light theme */
+/* 
+.sidebar-overlay-active .sidebar-label-nav,
+.sidebar-overlay-active a,
+.sidebar-overlay-active li span,
+.sidebar-overlay-active svg,
+.sidebar-overlay-active button {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+.sidebar-overlay-active .sidebar-active-item svg,
+.sidebar-overlay-active .group:hover svg,
+.sidebar-overlay-active .group:hover .sidebar-label-nav,
+.sidebar-overlay-active .group:hover span {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+.sidebar-overlay-active button svg {
+    color: #FFFFFF !important;
+}
+*/
+
+.studio-layout [data-sidebar-theme="studio"] .group:hover .text-slate-600,
+.studio-layout [data-sidebar-theme="studio"] .group:hover .sidebar-label-nav {
+  color: #1E293B !important;
+}
+
+/* Profile specific text */
+.studio-layout [data-sidebar-theme="studio"] h3 {
+  color: #1E293B !important;
+}
+
+.studio-layout [data-sidebar-theme="studio"] p.text-slate-400 {
+  color: rgba(30, 41, 59, 0.6) !important;
+}
+
+/* Lucide icons in studio theme */
+.studio-layout [data-sidebar-theme="studio"] .lucide {
+  color: #1E293B !important;
+}
+
+/* Active navigation item highlighting */
+.studio-layout [data-sidebar-theme="studio"] .nav-item-active {
+  color: #1E293B !important;
+}
+
+/* Sidebar expansion behavior fix for labels */
+.studio-layout [data-sidebar-theme="studio"] span {
+  transition: opacity 0.3s ease, margin 0.3s ease !important;
+}
+
+/* Ensure footer (logout) also matches theme */
+.studio-layout [data-sidebar-theme="studio"] button {
+  color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.studio-layout [data-sidebar-theme="studio"] button:hover {
+  color: #1E293B !important;
+}
+
+.studio-layout [data-sidebar-theme="studio"] button .lucide {
+  color: #1E293B !important;
+}
+
+/* Border removal for sections in studio theme */
+.studio-layout [data-sidebar-theme="studio"] .bg-slate-200\/60 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Enhanced transition for studio layout to prevent early text visibility */
+.studio-layout [data-sidebar-theme="studio"] span {
+  opacity: 0 !important;
+  transition: opacity 150ms ease 0ms !important;
+  /* Fast fade out without delay */
+}
+
+.studio-layout [data-sidebar-theme="studio"]:hover span {
+  opacity: 1 !important;
+  transition: opacity 300ms ease 100ms !important;
+  /* Smooth fade in with slight delay */
+}
+
+/* Fix for ProfileSection inside studio layout */
+.studio-layout [data-sidebar-theme="studio"] .profile-text {
+  color: #1E293B !important;
+}
+
+
+/* Force MuxPlayer internal video track to cover the full container */
+mux-player::part(video) {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: -webkit-optimize-contrast !important;
+  image-rendering: high-quality !important;
+}
+
+
+mux-player {
+  display: block !important;
+}
+
+/* Hide scrollbar but keep scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Freelance Module Mobile Font Size Boost */
+@media (max-width: 767px) {
+
+  .freelance-mobile-enlarged .text-xs,
+  .freelance-mobile-enlarged .text-\[10px\],
+  .freelance-mobile-enlarged .text-\[11px\],
+  .freelance-mobile-enlarged .text-\[12px\] {
+    font-size: 13.5px !important;
+  }
+
+  .freelance-mobile-enlarged .text-sm,
+  .freelance-mobile-enlarged .text-\[13px\],
+  .freelance-mobile-enlarged .text-\[14px\],
+  .freelance-mobile-enlarged .text-\[15px\] {
+    font-size: 15.5px !important;
+  }
+
+  .freelance-mobile-enlarged .text-base,
+  .freelance-mobile-enlarged .text-\[16px\],
+  .freelance-mobile-enlarged .text-\[17px\] {
+    font-size: 18px !important;
+  }
+
+  .freelance-mobile-enlarged .text-lg,
+  .freelance-mobile-enlarged .text-\[18px\],
+  .freelance-mobile-enlarged .text-\[19px\] {
+    font-size: 20px !important;
+  }
+
+  .freelance-mobile-enlarged .text-xl,
+  .freelance-mobile-enlarged .text-\[20px\],
+  .freelance-mobile-enlarged .text-\[22px\] {
+    font-size: 24px !important;
+  }
+
+  /* Relative scaling for other elements without explicit Tailwind utilities */
+  .freelance-mobile-enlarged p,
+  .freelance-mobile-enlarged span,
+  .freelance-mobile-enlarged a,
+  .freelance-mobile-enlarged button,
+  .freelance-mobile-enlarged input,
+  .freelance-mobile-enlarged textarea,
+  .freelance-mobile-enlarged label {
+    font-size: 1.05em;
+  }
+
+  /* Slightly boost headings for visual hierarchy balance */
+  .freelance-mobile-enlarged h1,
+  .freelance-mobile-enlarged h2,
+  .freelance-mobile-enlarged h3,
+  .freelance-mobile-enlarged h4 {
+    font-size: 1.06em;
+  }
+}
+
+/* fl-* landing page styles ? see src/app/freelance-landing/freelance-landing.css */
