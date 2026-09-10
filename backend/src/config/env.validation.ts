@@ -55,11 +55,6 @@ const _envSchema = z.object({
   CLOUDINARY_API_KEY: cleanStringSchema(),
   CLOUDINARY_API_SECRET: cleanStringSchema(),
 
-  // Mux (Optional in dev, required in production/staging)
-  MUX_TOKEN_ID: cleanStringSchema(),
-  MUX_TOKEN_SECRET: cleanStringSchema(),
-  MUX_SIGNING_KEY: cleanStringSchema(),
-  MUX_PRIVATE_KEY: cleanStringSchema(),
 
   // Twilio
   TWILIO_ACCOUNT_SID: cleanStringSchema(),
@@ -146,22 +141,6 @@ export const envSchema = _envSchema.superRefine((data, ctx) => {
         code: z.ZodIssueCode.custom,
         path: ['CLOUDINARY_API_SECRET'],
         message: 'CLOUDINARY_API_SECRET is required in production environment',
-      });
-    }
-
-    // Mux configuration
-    if (!data.MUX_TOKEN_ID) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['MUX_TOKEN_ID'],
-        message: 'MUX_TOKEN_ID is required in production environment',
-      });
-    }
-    if (!data.MUX_TOKEN_SECRET) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['MUX_TOKEN_SECRET'],
-        message: 'MUX_TOKEN_SECRET is required in production environment',
       });
     }
 

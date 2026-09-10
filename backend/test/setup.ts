@@ -8,8 +8,7 @@ import {
 import mongoose from 'mongoose';
 import { AppModule } from '../src/app.module.js';
 import { CloudinaryService } from '../src/infrastructure/storage/cloudinary.service.js';
-import { MuxService } from '../src/infrastructure/storage/mux.service.js';
-import { mockCloudinary, mockMux } from './fixtures/mocks.js';
+import { mockCloudinary } from './fixtures/mocks.js';
 import { jest } from '@jest/globals';
 import { getConnectionToken } from '@nestjs/mongoose';
 import multipart from '@fastify/multipart';
@@ -86,9 +85,7 @@ export async function bootstrapTestApp(): Promise<NestFastifyApplication> {
     imports: [AppModule],
   })
     .overrideProvider(CloudinaryService)
-    .useValue(mockCloudinary)
-    .overrideProvider(MuxService)
-    .useValue(mockMux);
+    .useValue(mockCloudinary);
 
   const moduleFixture = await moduleBuilder.compile();
   const app = moduleFixture.createNestApplication<NestFastifyApplication>(

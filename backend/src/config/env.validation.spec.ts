@@ -18,8 +18,6 @@ describe('Environment Validation', () => {
     CLOUDINARY_CLOUD_NAME: 'test',
     CLOUDINARY_API_KEY: 'test',
     CLOUDINARY_API_SECRET: 'test',
-    MUX_TOKEN_ID: 'test',
-    MUX_TOKEN_SECRET: 'test',
   };
 
   it('should validate a correct configuration', () => {
@@ -110,7 +108,7 @@ describe('Environment Validation', () => {
         GEMINI_API_KEY: 'test-key',
         JWT_SECRET: 'test-secret',
       };
-      // No Cloudinary, Mux, Razorpay, or PII keys
+      // No Cloudinary, Razorpay, or PII keys
       const result = validate(devConfig);
       expect(result.MONGODB_URI).toBe('mongodb://localhost:27017/dev');
       expect(result.CLOUDINARY_CLOUD_NAME).toBeUndefined();
@@ -126,8 +124,6 @@ describe('Environment Validation', () => {
         CLOUDINARY_CLOUD_NAME: 'prod-cloud',
         CLOUDINARY_API_KEY: 'key',
         CLOUDINARY_API_SECRET: 'secret',
-        MUX_TOKEN_ID: 'mux-id',
-        MUX_TOKEN_SECRET: 'mux-secret',
         RAZORPAY_KEY_ID: 'razor-id',
         RAZORPAY_KEY_SECRET: 'razor-secret',
         RAZORPAY_WEBHOOK_SECRET: 'razor-webhook',
@@ -151,8 +147,6 @@ describe('Environment Validation', () => {
         CLOUDINARY_CLOUD_NAME: 'prod-cloud',
         CLOUDINARY_API_KEY: 'key',
         CLOUDINARY_API_SECRET: 'secret',
-        MUX_TOKEN_ID: 'mux-id',
-        MUX_TOKEN_SECRET: 'mux-secret',
         RAZORPAY_KEY_ID: 'razor-id',
         RAZORPAY_KEY_SECRET: 'razor-secret',
         RAZORPAY_WEBHOOK_SECRET: 'razor-webhook',
@@ -172,8 +166,6 @@ describe('Environment Validation', () => {
         CLOUDINARY_CLOUD_NAME: 'prod-cloud',
         CLOUDINARY_API_KEY: 'key',
         CLOUDINARY_API_SECRET: 'secret',
-        MUX_TOKEN_ID: 'mux-id',
-        MUX_TOKEN_SECRET: 'mux-secret',
         // Razorpay missing
         PII_ENCRYPTION_KEY: 'pii-encryption-key-string-32chars',
       };

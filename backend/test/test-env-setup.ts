@@ -8,5 +8,3 @@ process.env.GEMINI_API_KEY = 'mock-gemini-key';
 process.env.CLOUDINARY_CLOUD_NAME = 'mock-cloudinary-cloud';
 process.env.CLOUDINARY_API_KEY = 'mock-cloudinary-key';
 process.env.CLOUDINARY_API_SECRET = 'mock-cloudinary-secret';
-process.env.MUX_TOKEN_ID = 'mock-mux-token-id';
-process.env.MUX_TOKEN_SECRET = 'mock-mux-token-secret';
