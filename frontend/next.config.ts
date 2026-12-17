@@ -260,7 +260,6 @@ const nextConfig: NextConfig & { allowedDevOrigins?: string[] } = {
     ],
   },
   devIndicators: false,
-  output: "standalone",
   // MIGRATION NOTE: The /dashboard/freelance/:path* nesting has been removed.
   // All old URLs are covered by redirects() above. New routes live at root level.
 };

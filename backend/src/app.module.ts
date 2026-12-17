@@ -33,7 +33,6 @@ function isRealRedisUrl(url: string | undefined): boolean {
 }
 
 import { validate } from './config/env.validation.js';
-import { ChatModule } from './modules/chat/chat.module.js';
 import { GigsModule } from './modules/gigs/gigs.module.js';
 import { FreelanceProjectsModule } from './modules/freelance-projects/freelance-projects.module.js';
 import { ProposalsModule } from './modules/proposals/proposals.module.js';
@@ -139,7 +138,6 @@ import { ClientProfilesModule } from './modules/client-profiles/client-profiles.
     UsersModule,
     ConversationsModule,
     MessagesModule,
-    ChatModule,
 
     // ─── Freelance Modules ───────────────────────────────────────
     GigsModule,
