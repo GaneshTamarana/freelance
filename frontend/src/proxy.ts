@@ -70,8 +70,6 @@ export default withAuth(
             const dashboardMap: Record<string, string> = {
                 SUPER_ADMIN: '/dashboard/admin',
                 ADMIN: '/dashboard/admin',
-                TEACHER: '/dashboard/teacher',
-                MONITOR: '/dashboard/monitor',
             };
             const workspaceHome = dashboardMap[primaryRole] || (hasFreelancer ? '/seller/marketplace' : '/');
 

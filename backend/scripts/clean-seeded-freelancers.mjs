@@ -37,8 +37,8 @@ async function cleanSeededFreelancers() {
     
     console.log(`Found ${userIds.length} seeded demo users. Proceeding to delete...`);
 
-    // Delete associated seller profiles
-    const sellerDeleteResult = await db.collection('sellerprofiles').deleteMany({ userId: { $in: userIds } });
+    // Delete associated freelancer profiles
+    const sellerDeleteResult = await db.collection('freelancerprofiles').deleteMany({ userId: { $in: userIds } });
     console.log(`Deleted ${sellerDeleteResult.deletedCount} associated seller profiles.`);
 
     // Delete users

@@ -131,8 +131,8 @@ describe('Freelance Marketplace Module (e2e)', () => {
 
     beforeEach(async () => {
       // Create onboarding profile for freelancer so FreelancerGuard passes
-      const SellerProfileModel = mongoose.connection.model('SellerProfile');
-      await new SellerProfileModel({
+      const FreelancerProfileModel = mongoose.connection.model('FreelancerProfile');
+      await new FreelancerProfileModel({
         userId: freelancer._id,
         onboarding: { profileComplete: true },
       }).save();

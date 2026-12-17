@@ -417,7 +417,6 @@ export default function ProjectDetailsPage() {
                                         const companyName =
                                             cp?.companyName ||
                                             rawClientObj?.companyName ||
-                                            rawClientObj?.employerData?.companyName ||
                                             "";
 
                                         const personName =
@@ -430,7 +429,6 @@ export default function ProjectDetailsPage() {
                                         const rawAvatar =
                                             cp?.companyLogo ||
                                             rawClientObj?.companyLogo ||
-                                            rawClientObj?.employerData?.companyLogo ||
                                             clientUser?.avatar ||
                                             rawClientObj?.avatar ||
                                             rawClientObj?.profileImage ||
@@ -614,7 +612,6 @@ export default function ProjectDetailsPage() {
                 const recipientName =
                     cp?.companyName ||
                     rawClientObj?.companyName ||
-                    rawClientObj?.employerData?.companyName ||
                     (clientUser?.firstName ? `${clientUser.firstName} ${clientUser.lastName ?? ''}`.trim() : "") ||
                     "Client";
                 return resolvedClientId ? (

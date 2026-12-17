@@ -15,9 +15,9 @@ import {
 } from '../../database/schemas/gig.schema.js';
 import { CreateGigDto, UpdateGigDto } from './dto/gig.dto.js';
 import {
-  SellerProfile,
-  SellerProfileDocument,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileDocument,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import { User, UserDocument } from '../../database/schemas/user.schema.js';
 import { FreelanceGateway } from '../socket/freelance.gateway.js';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -29,8 +29,8 @@ export class GigsService {
 
   constructor(
     @InjectModel(Gig.name) private gigModel: Model<GigDocument>,
-    @InjectModel(SellerProfile.name)
-    private sellerModel: Model<SellerProfileDocument>,
+    @InjectModel(FreelancerProfile.name)
+    private sellerModel: Model<FreelancerProfileDocument>,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     private freelanceGateway: FreelanceGateway,
     private eventEmitter: EventEmitter2,

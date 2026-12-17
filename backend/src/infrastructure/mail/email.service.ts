@@ -210,8 +210,6 @@ export class EmailService {
       SUPER_ADMIN:
         'a Super Administrator with complete control over the entire platform',
       ADMIN: 'an Administrator with full access to manage the platform',
-      TEACHER: 'a Teacher who can create and manage courses',
-      MONITOR: 'a Monitor who can view courses and student progress',
     };
 
     const html = `

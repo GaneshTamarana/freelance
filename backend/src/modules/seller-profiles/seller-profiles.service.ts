@@ -9,9 +9,9 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
-  SellerProfile,
-  SellerProfileDocument,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileDocument,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import {
   FreelanceReview,
   FreelanceReviewDocument,
@@ -35,8 +35,8 @@ export class SellerProfilesService {
   private readonly logger = new Logger(SellerProfilesService.name);
 
   constructor(
-    @InjectModel(SellerProfile.name)
-    private sellerModel: Model<SellerProfileDocument>,
+    @InjectModel(FreelancerProfile.name)
+    private sellerModel: Model<FreelancerProfileDocument>,
     @InjectModel(FreelanceReview.name)
     private reviewModel: Model<FreelanceReviewDocument>,
     @InjectModel(Gig.name) private gigModel: Model<GigDocument>,
@@ -89,19 +89,19 @@ export class SellerProfilesService {
     };
   }
 
-  async getOrCreate(userId: string): Promise<SellerProfile> {
+  async getOrCreate(userId: string): Promise<FreelancerProfile> {
     const objId = this.toObjId(userId);
     const existing = await this.sellerModel
       .findOne({ userId: objId } as any)
       .lean();
-    if (existing) return existing as SellerProfile;
+    if (existing) return existing as FreelancerProfile;
 
     // First time — create empty profile document only
     const profile = await this.sellerModel.create({ userId: objId } as any);
     return profile as any;
   }
 
-  async findByUser(userId: string): Promise<SellerProfile> {
+  async findByUser(userId: string): Promise<FreelancerProfile> {
     let objId = this.toObjId(userId);
     if (!objId && userId && userId !== 'freelancer' && userId !== 'client') {
       const userDoc = await this.userModel.findOne({ username: userId }).select('_id').lean();
@@ -143,7 +143,7 @@ export class SellerProfilesService {
     const total = completed + cancelled;
     (profile as any).successScore = total > 0 ? Math.round((completed / total) * 100) : 100;
 
-    return this.maskPayoutMethod(this.hydrateProfileIdentity(profile)) as SellerProfile;
+    return this.maskPayoutMethod(this.hydrateProfileIdentity(profile)) as FreelancerProfile;
   }
 
   async getSellerGigs(userId: string) {
@@ -305,7 +305,7 @@ export class SellerProfilesService {
     return Array.from(new Set(ids));
   }
 
-  async getSavedSellers(currentUserId: string): Promise<SellerProfile[]> {
+  async getSavedSellers(currentUserId: string): Promise<FreelancerProfile[]> {
     const user = await this.userModel.findById(this.toObjId(currentUserId)).select('savedSellers').lean();
     const savedIds = (user as any)?.savedSellers || [];
     if (!savedIds.length) return [];
@@ -376,7 +376,7 @@ export class SellerProfilesService {
       introVideoCaption?: string;
       education?: any[];
     },
-  ): Promise<SellerProfile> {
+  ): Promise<FreelancerProfile> {
     if (!Types.ObjectId.isValid(userId)) {
       throw new BadRequestException('Invalid user ID');
     }
@@ -482,7 +482,7 @@ export class SellerProfilesService {
     }
   }
 
-  async addPortfolioItem(userId: string, item: any): Promise<SellerProfile> {
+  async addPortfolioItem(userId: string, item: any): Promise<FreelancerProfile> {
     return (await this.sellerModel.findOneAndUpdate(
       { userId: this.toObjId(userId) } as any,
       { $push: { portfolio: item } },
@@ -494,7 +494,7 @@ export class SellerProfilesService {
     userId: string,
     itemId: string,
     updates: any,
-  ): Promise<SellerProfile> {
+  ): Promise<FreelancerProfile> {
     const objId = this.toObjId(userId);
     if (!objId || !Types.ObjectId.isValid(itemId))
       throw new NotFoundException('Invalid items');
@@ -518,7 +518,7 @@ export class SellerProfilesService {
   async removePortfolioItem(
     userId: string,
     itemId: string,
-  ): Promise<SellerProfile> {
+  ): Promise<FreelancerProfile> {
     const objId = this.toObjId(userId);
     if (!objId) throw new NotFoundException('Invalid user ID');
 
@@ -667,7 +667,7 @@ export class SellerProfilesService {
       ifsc?: string;
       holderName?: string;
     },
-  ): Promise<SellerProfile> {
+  ): Promise<FreelancerProfile> {
     // Explicitly exclude Razorpay IDs — changing the payout method invalidates
     // the stored Contact/FundAccount, so the next withdrawal will create fresh ones.
     const payoutMethod = {
@@ -683,7 +683,7 @@ export class SellerProfilesService {
     )) as any;
     return this.maskPayoutMethod(
       profile?.toObject ? profile.toObject() : profile,
-    ) as SellerProfile;
+    ) as FreelancerProfile;
   }
 
   /** Returns the stored Razorpay Contact + FundAccount IDs for the seller, if any. */

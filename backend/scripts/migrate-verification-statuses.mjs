@@ -1,5 +1,5 @@
 /**
- * One-time migration: populate teacherVerificationStatus and freelancerVerificationStatus
+ * One-time migration: populate freelancerVerificationStatus
  * on the users collection.
  * Run with: node scripts/migrate-verification-statuses.mjs
  */
@@ -51,12 +51,9 @@ async function run() {
     const db = client.db(dbName);
     const col = db.collection('users');
 
-    // Find users missing either field
+    // Find users missing freelancerVerificationStatus
     const query = {
-      $or: [
-        { teacherVerificationStatus: { $exists: false } },
-        { freelancerVerificationStatus: { $exists: false } }
-      ]
+      freelancerVerificationStatus: { $exists: false },
     };
 
     const users = await col.find(query).toArray();
@@ -68,14 +65,6 @@ async function run() {
       const updateFields = {};
       const roles = user.roles || [];
       const isVerified = !!user.isVerified;
-
-      if (user.teacherVerificationStatus === undefined) {
-        if (roles.includes('TEACHER')) {
-          updateFields.teacherVerificationStatus = isVerified ? 'VERIFIED' : 'PENDING';
-        } else {
-          updateFields.teacherVerificationStatus = 'NONE';
-        }
-      }
 
       if (user.freelancerVerificationStatus === undefined) {
         if (roles.includes('FREELANCER')) {

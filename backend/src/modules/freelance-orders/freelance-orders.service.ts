@@ -46,9 +46,9 @@ import {
   GigPackage,
 } from '../../database/schemas/gig.schema.js';
 import {
-  SellerProfile,
-  SellerProfileDocument,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileDocument,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import { FreelanceLedgerService } from '../freelance-ledger/freelance-ledger.service.js';
 import {
   LedgerTransaction,
@@ -95,8 +95,8 @@ export class FreelanceOrdersService {
     @InjectModel(FreelanceOrder.name)
     private orderModel: Model<FreelanceOrderDocument>,
     @InjectModel(Gig.name) private gigModel: Model<GigDocument>,
-    @InjectModel(SellerProfile.name)
-    private sellerModel: Model<SellerProfileDocument>,
+    @InjectModel(FreelancerProfile.name)
+    private sellerModel: Model<FreelancerProfileDocument>,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     @InjectModel(LedgerTransaction.name)
     private ledgerModel: Model<LedgerTransactionDocument>,
@@ -1054,7 +1054,7 @@ export class FreelanceOrdersService {
     if ((order as any).freelancerId?._id) {
       try {
         const sellerProfile = await this.orderModel.db
-          .collection('sellerprofiles')
+          .collection('freelancerprofiles')
           .findOne(
             { userId: (order as any).freelancerId._id },
             { projection: { avatar: 1, professionalTitle: 1 } },

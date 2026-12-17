@@ -94,30 +94,6 @@ export class ReportsService {
       .sort({ createdAt: -1 })
       .exec();
 
-    const rolesArr = role ? (Array.isArray(role) ? role : [role]) : [];
-    if (
-      userId &&
-      rolesArr.includes('TEACHER') &&
-      !rolesArr.includes('ADMIN') &&
-      !rolesArr.includes('SUPER_ADMIN')
-    ) {
-      return reports.filter((report) => {
-        if (report.reportedEntityType === 'post' && report.postId) {
-          const author = (report.postId as any).authorId;
-          const authorIdStr = author?._id?.toString() || author?.toString();
-          return authorIdStr === userId;
-        }
-        if (report.reportedEntityType === 'story' && report.storyId) {
-          const u = (report.storyId as any).userId;
-          const uIdStr = u?._id?.toString() || u?.toString();
-          return uIdStr === userId;
-        }
-        if (report.reportedEntityType === 'user') {
-          return report.reportedEntityId?.toString() === userId;
-        }
-        return false;
-      });
-    }
     return reports;
   }
 
@@ -136,20 +112,6 @@ export class ReportsService {
       throw new Error('Invalid status value');
     }
 
-    const rolesArr = role ? (Array.isArray(role) ? role : [role]) : [];
-    if (
-      userId &&
-      rolesArr.includes('TEACHER') &&
-      !rolesArr.includes('ADMIN') &&
-      !rolesArr.includes('SUPER_ADMIN')
-    ) {
-      const reports = await this.getReports(undefined, undefined, userId, role);
-      const isAuthorized = reports.some((r) => r._id.toString() === reportId);
-      if (!isAuthorized) {
-        throw new ForbiddenException('Unauthorized to update this report');
-      }
-    }
-
     const report = await this.reportModel.findByIdAndUpdate(
       reportId,
       { status },
@@ -162,32 +124,6 @@ export class ReportsService {
   }
 
   async getStats(userId?: string, role?: string) {
-    const rolesArr = role ? (Array.isArray(role) ? role : [role]) : [];
-    if (
-      userId &&
-      rolesArr.includes('TEACHER') &&
-      !rolesArr.includes('ADMIN') &&
-      !rolesArr.includes('SUPER_ADMIN')
-    ) {
-      const allTeacherReports = await this.getReports(
-        undefined,
-        undefined,
-        userId,
-        role,
-      );
-      const total = allTeacherReports.length;
-      const pending = allTeacherReports.filter(
-        (r) => r.status === 'pending',
-      ).length;
-      const resolved = allTeacherReports.filter(
-        (r) => r.status === 'resolved',
-      ).length;
-      const dismissed = allTeacherReports.filter(
-        (r) => r.status === 'dismissed',
-      ).length;
-      return { total, pending, resolved, dismissed };
-    }
-
     const [total, pending, resolved, dismissed] = await Promise.all([
       this.reportModel.countDocuments(),
       this.reportModel.countDocuments({ status: 'pending' }),

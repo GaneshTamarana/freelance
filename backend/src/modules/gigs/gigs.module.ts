@@ -4,9 +4,9 @@ import { GigsController, GigsLegacyController } from './gigs.controller.js';
 import { GigsService } from './gigs.service.js';
 import { Gig, GigSchema } from '../../database/schemas/gig.schema.js';
 import {
-  SellerProfile,
-  SellerProfileSchema,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileSchema,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import { User, UserSchema } from '../../database/schemas/user.schema.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { StorageModule } from '../../infrastructure/storage/storage.module.js';
@@ -17,7 +17,7 @@ import { SellerProfilesModule } from '../seller-profiles/seller-profiles.module.
   imports: [
     MongooseModule.forFeature([
       { name: Gig.name, schema: GigSchema },
-      { name: SellerProfile.name, schema: SellerProfileSchema },
+      { name: FreelancerProfile.name, schema: FreelancerProfileSchema },
       { name: User.name, schema: UserSchema },
     ]),
     AuthModule,

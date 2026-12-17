@@ -15,7 +15,7 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { User, UserDocument } from '../../database/schemas/user.schema.js';
 import { SellerProfilesService } from '../seller-profiles/seller-profiles.service.js';
 import { Throttle } from '@nestjs/throttler';
@@ -36,6 +36,10 @@ import {
 } from './dto/freelance-order.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { FreelancerGuard } from '../auth/guards/freelancer.guard.js';
+import {
+  ClientProfile,
+  ClientProfileDocument,
+} from '../../database/schemas/client-profile.schema.js';
 
 @Controller('freelance/orders')
 @UseGuards(JwtAuthGuard)
@@ -46,6 +50,8 @@ export class FreelanceOrdersController {
     private readonly cloudinaryService: CloudinaryService,
     private readonly sellerProfilesService: SellerProfilesService,
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @InjectModel(ClientProfile.name)
+    private readonly clientProfileModel: Model<ClientProfileDocument>,
   ) {
     this.logger.log('FreelanceOrdersController initialized');
   }
@@ -196,8 +202,11 @@ export class FreelanceOrdersController {
       if (!hasClientRole) {
         throw new ForbiddenException('Access denied. Client role required.');
       }
-      const dbUser = await this.userModel.findById(req.user.userId).select('+employerData');
-      if (!dbUser?.employerData?.companyName?.trim()) {
+      const clientProfile = await this.clientProfileModel
+        .findOne({ userId: new Types.ObjectId(req.user.userId) } as any)
+        .select('companyName onboarding.profileComplete')
+        .lean();
+      if (!clientProfile?.companyName?.trim() && !clientProfile?.onboarding?.profileComplete) {
         throw new ForbiddenException('Access denied. Client onboarding is incomplete.');
       }
     }

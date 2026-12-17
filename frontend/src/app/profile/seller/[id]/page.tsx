@@ -232,8 +232,7 @@ export default function SellerPublicProfile() {
               ? "Open to work"
               : "",
     },
-    skills: userData.candidateData?.skills || [],
-    candidateData: userData.candidateData || null,
+    skills: sd?.skills || [],
     experience: userData.experience || [],
     education: userData.education || { degree: "", university: "", classOf: "" },
     certifications: userData.certifications || [],

@@ -9,7 +9,7 @@ import UserAvatar from '@/components/ui/UserAvatar';
 import apiClient from "@/lib/api-client";
 import { format } from "date-fns";
 import { toast } from "sonner";
-import EmojiSelector from "@/components/Common/EmojiSelector";
+import EmojiSelector from "@/components/ui/EmojiSelector";
 import { isContactInfoBlocked } from "@/utils/messageModeration";
 import CreateCustomOfferModal from "./CreateCustomOfferModal";
 
@@ -436,7 +436,6 @@ export default function ChatWindow({ conversationId, onStartCall, onBack, onMess
 
     const otherCompanyName = isSellerSide
         ? (otherObj?.companyName ||
-            otherObj?.employerData?.companyName ||
             otherObj?.clientProfile?.companyName ||
             (conversation as any)?.recipient?.companyName ||
             (conversation as any)?.companyName ||
@@ -456,7 +455,6 @@ export default function ChatWindow({ conversationId, onStartCall, onBack, onMess
 
     const avatarUrl = isSellerSide
         ? (otherObj?.companyLogo ||
-            otherObj?.employerData?.companyLogo ||
             otherObj?.clientProfile?.companyLogo ||
             (conversation as any)?.recipient?.companyLogo ||
             freelanceOrderObj?.clientId?.companyLogo ||

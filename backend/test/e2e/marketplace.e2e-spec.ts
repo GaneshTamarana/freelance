@@ -21,7 +21,7 @@ import { GigStatus } from '../../src/database/schemas/gig.schema.js';
 describe('Freelance Marketplace Module (e2e)', () => {
   let app: NestFastifyApplication;
   let UserModel: any;
-  let SellerProfileModel: any;
+  let FreelancerProfileModel: any;
   let GigModel: any;
 
   let sellerA: any;
@@ -35,7 +35,7 @@ describe('Freelance Marketplace Module (e2e)', () => {
   beforeAll(async () => {
     app = await bootstrapTestApp();
     UserModel = app.get(getModelToken('User'));
-    SellerProfileModel = app.get(getModelToken('SellerProfile'));
+    FreelancerProfileModel = app.get(getModelToken('FreelancerProfile'));
     GigModel = app.get(getModelToken('Gig'));
     jest.setTimeout(60000);
   }, 30000);
@@ -87,12 +87,12 @@ describe('Freelance Marketplace Module (e2e)', () => {
     nonSellerToken = loginNon.body.data.access_token;
 
     // 3. Complete Seller Profiles in database
-    await new SellerProfileModel({
+    await new FreelancerProfileModel({
       userId: sellerA._id,
       onboarding: { profileComplete: true, gigCreated: false },
     }).save();
 
-    await new SellerProfileModel({
+    await new FreelancerProfileModel({
       userId: sellerB._id,
       onboarding: { profileComplete: true, gigCreated: false },
     }).save();
@@ -149,7 +149,7 @@ describe('Freelance Marketplace Module (e2e)', () => {
       expect(dbGig.status).toBe(GigStatus.DRAFT);
 
       // Verify SellerProfile onboarding update
-      const dbProfile = await SellerProfileModel.findOne({ userId: sellerA._id });
+      const dbProfile = await FreelancerProfileModel.findOne({ userId: sellerA._id });
       expect(dbProfile.onboarding.gigCreated).toBe(true);
     });
 

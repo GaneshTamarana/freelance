@@ -3,9 +3,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { SellerProfilesController } from './seller-profiles.controller.js';
 import { SellerProfilesService } from './seller-profiles.service.js';
 import {
-  SellerProfile,
-  SellerProfileSchema,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileSchema,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import {
   FreelanceReview,
   FreelanceReviewSchema,
@@ -25,7 +25,7 @@ import { AuthModule } from '../auth/auth.module.js';
 @Module({
   imports: [
     MongooseModule.forFeature([
-      { name: SellerProfile.name, schema: SellerProfileSchema },
+      { name: FreelancerProfile.name, schema: FreelancerProfileSchema },
       { name: FreelanceReview.name, schema: FreelanceReviewSchema },
       { name: Gig.name, schema: GigSchema },
       { name: User.name, schema: UserSchema },

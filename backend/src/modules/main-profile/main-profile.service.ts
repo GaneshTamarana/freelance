@@ -121,11 +121,6 @@ export class MainProfileService {
         throw new BadRequestException('Invalid website URL format');
       }
     }
-    if (ud.employerData?.companyWebsite) {
-      if (!isValidUrl(ud.employerData.companyWebsite)) {
-        throw new BadRequestException('Invalid company website URL format');
-      }
-    }
 
     let socialLinksParsed: any = undefined;
     if (ud.socialLinks !== undefined) {
@@ -217,8 +212,6 @@ export class MainProfileService {
           : (updateData as any).privacySettings;
       prefUpdates.privacy = parsedPrivacy;
     }
-    if ((updateData as any).aiPreferences)
-      prefUpdates.ai = (updateData as any).aiPreferences;
 
     if (Object.keys(prefUpdates).length > 0) {
       await this.preferencesModel.updateOne(
@@ -288,30 +281,6 @@ export class MainProfileService {
         };
       }
     }
-    if ((updateData as any).aiPreferences) {
-      user.aiPreferences = {
-        ...user.aiPreferences,
-        ...(updateData as any).aiPreferences,
-      };
-    }
-    if ((updateData as any).communicationPreferences) {
-      (user as any).communicationPreferences = {
-        ...(user as any).communicationPreferences,
-        ...(updateData as any).communicationPreferences,
-      };
-    }
-    if ((updateData as any).learningPreferences) {
-      (user as any).learningPreferences = {
-        ...(user as any).learningPreferences,
-        ...(updateData as any).learningPreferences,
-      };
-    }
-    if ((updateData as any).conferencingPreferences) {
-      (user as any).conferencingPreferences = {
-        ...(user as any).conferencingPreferences,
-        ...(updateData as any).conferencingPreferences,
-      };
-    }
 
     // Handle name (full name) -> split into firstName/lastName
     if (ud.name) {
@@ -336,12 +305,6 @@ export class MainProfileService {
       (user as any).languages = rawLangs.map((l: any) =>
         typeof l === 'string' ? { name: l, level: 'Fluent', progress: 90 } : l,
       );
-    }
-    if (ud.skills !== undefined) {
-      const skills = Array.isArray(ud.skills)
-        ? ud.skills
-        : JSON.parse(ud.skills);
-      user.candidateData = { ...user.candidateData, skills };
     }
     if (ud.experience !== undefined) {
       (user as any).experience = Array.isArray(ud.experience)
@@ -370,70 +333,6 @@ export class MainProfileService {
     }
     // Handle avatar URL when supplied as a plain string (pre-uploaded)
     if (ud.avatar && !avatarBuffer) user.avatar = ud.avatar;
-
-    // Handle onboarding/job-seeker fields stored in candidateData
-    if (ud.degree !== undefined)
-      user.candidateData = { ...user.candidateData, degree: ud.degree };
-    if (ud.university !== undefined)
-      user.candidateData = { ...user.candidateData, university: ud.university };
-    if (ud.fieldOfStudy !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        fieldOfStudy: ud.fieldOfStudy,
-      };
-    if (ud.graduationYear !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        graduationYear: ud.graduationYear,
-      };
-    if (ud.gpa !== undefined)
-      user.candidateData = { ...user.candidateData, gpa: ud.gpa };
-    if (ud.isFresher !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        isFresher: ud.isFresher === true || ud.isFresher === 'true',
-      };
-    if (ud.jobTitle !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        currentJobTitle: ud.jobTitle,
-      };
-    if (ud.company !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        currentCompany: ud.company,
-      };
-    if (ud.yearsOfExp !== undefined)
-      user.candidateData = { ...user.candidateData, yearsOfExp: ud.yearsOfExp };
-    if (ud.employmentType !== undefined)
-      user.candidateData = {
-        ...user.candidateData,
-        employmentType: ud.employmentType,
-      };
-    if (ud.jobsPhoto !== undefined)
-      user.candidateData = { ...user.candidateData, jobsPhoto: ud.jobsPhoto };
-    if (ud.banner !== undefined)
-      user.candidateData = { ...user.candidateData, banner: ud.banner };
-
-    if (ud.preferredLocations !== undefined) {
-      const locs = Array.isArray(ud.preferredLocations)
-        ? ud.preferredLocations
-        : JSON.parse(ud.preferredLocations);
-      user.candidateData = { ...user.candidateData, preferredLocations: locs };
-    }
-
-    if (updateData.candidateData) {
-      try {
-        const candidate =
-          typeof updateData.candidateData === 'string'
-            ? JSON.parse(updateData.candidateData)
-            : updateData.candidateData;
-        user.candidateData = { ...user.candidateData, ...candidate };
-        user.markModified('candidateData');
-      } catch (e) {
-        this.logger.error('Failed to parse candidateData:', e);
-      }
-    }
 
     // Allow updating email
     if (updateData.email && updateData.email !== user.email) {
@@ -503,10 +402,6 @@ export class MainProfileService {
             .uploadImage(bannerBuffer, 'banners')
             .then((res: any) => {
               (user as any).bannerUrl = res.secure_url;
-              user.candidateData = {
-                ...user.candidateData,
-                banner: res.secure_url,
-              };
             })
             .catch((err) =>
               this.logger.error(`Banner upload failed: ${err.message}`),

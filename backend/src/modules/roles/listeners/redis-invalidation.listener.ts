@@ -58,12 +58,8 @@ export class RedisInvalidationListener {
     const ROLE_PRIORITY = [
       Role.SUPER_ADMIN,
       Role.ADMIN,
-      Role.TEACHER,
-      Role.MONITOR,
-      Role.HOST,
       Role.CLIENT,
       Role.FREELANCER,
-      Role.STUDENT,
       Role.USER,
     ];
     for (const role of ROLE_PRIORITY) {

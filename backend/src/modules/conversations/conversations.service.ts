@@ -444,14 +444,14 @@ export class ConversationsService implements OnModuleInit {
       .populate('lastMessage')
       .populate(
         'participants.userId',
-        'firstName lastName username avatar email employerData roles role',
+        'firstName lastName username avatar email roles role',
       )
       .populate('communityId', 'name avatar')
       .populate({
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
         populate: [
-          { path: 'clientId', select: 'firstName lastName username avatar email employerData' },
+          { path: 'clientId', select: 'firstName lastName username avatar email' },
         ],
       })
       .sort({ lastMessageAt: -1, createdAt: -1 })
@@ -489,7 +489,7 @@ export class ConversationsService implements OnModuleInit {
         this.logger.warn(`Failed to batch load client profiles for conversations: ${err?.message}`);
       }
       try {
-        const sellerProfileModel = this.conversationModel.db.model('SellerProfile');
+        const sellerProfileModel = this.conversationModel.db.model('FreelancerProfile');
         const sellerProfiles = await sellerProfileModel
           .find({ userId: { $in: participantUserIds } })
           .select('userId avatar professionalTitle')
@@ -518,8 +518,8 @@ export class ConversationsService implements OnModuleInit {
           const cp = uid ? clientProfileMap.get(uid) : null;
           const sp = uid ? sellerProfileMap.get(uid) : null;
           if (p?.userId && typeof p.userId === 'object') {
-            const companyName = cp?.companyName || p.userId.employerData?.companyName;
-            const companyLogo = cp?.companyLogo || p.userId.employerData?.companyLogo;
+            const companyName = cp?.companyName;
+            const companyLogo = cp?.companyLogo;
             if (companyName) {
               p.userId.companyName = companyName;
             }
@@ -711,7 +711,7 @@ export class ConversationsService implements OnModuleInit {
       )
       .populate(
         'participants.userId',
-        'firstName lastName username avatar email employerData roles role',
+        'firstName lastName username avatar email roles role',
       )
       .populate('lastMessage')
       .populate('communityId', 'name avatar')
@@ -728,7 +728,7 @@ export class ConversationsService implements OnModuleInit {
       .findById(id)
       .populate(
         'participants.userId',
-        'firstName lastName username avatar email employerData roles role',
+        'firstName lastName username avatar email roles role',
       )
       .populate('lastMessage')
       .populate('communityId', 'name avatar')
@@ -736,7 +736,7 @@ export class ConversationsService implements OnModuleInit {
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
         populate: [
-          { path: 'clientId', select: 'firstName lastName username avatar email employerData' },
+          { path: 'clientId', select: 'firstName lastName username avatar email' },
         ],
       })
       .exec();
@@ -770,7 +770,7 @@ export class ConversationsService implements OnModuleInit {
         this.logger.warn(`findById: Failed to load client profiles: ${err?.message}`);
       }
       try {
-        const sellerProfileModel = this.conversationModel.db.model('SellerProfile');
+        const sellerProfileModel = this.conversationModel.db.model('FreelancerProfile');
         const sellerProfiles = await sellerProfileModel
           .find({ userId: { $in: participantUserIds } })
           .select('userId avatar professionalTitle')
@@ -789,8 +789,8 @@ export class ConversationsService implements OnModuleInit {
         const cp = uid ? clientProfileMap.get(uid) : null;
         const sp = uid ? sellerProfileMap.get(uid) : null;
         if (p?.userId && typeof p.userId === 'object') {
-          const companyName = cp?.companyName || p.userId.employerData?.companyName;
-          const companyLogo = cp?.companyLogo || p.userId.employerData?.companyLogo;
+          const companyName = cp?.companyName;
+          const companyLogo = cp?.companyLogo;
           if (companyName) {
             p.userId.companyName = companyName;
           }

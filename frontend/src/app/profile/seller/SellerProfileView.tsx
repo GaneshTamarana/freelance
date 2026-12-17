@@ -362,7 +362,6 @@ export default function SellerProfileView({
                     const reviewerName =
                       cp?.companyName?.trim() ||
                       cp?.contactPerson?.trim() ||
-                      reviewerObj?.employerData?.companyName?.trim() ||
                       (reviewerObj ? `${reviewerObj.firstName || ''} ${reviewerObj.lastName || ''}`.trim() : null) ||
                       reviewerObj?.name ||
                       rev.reviewerName ||

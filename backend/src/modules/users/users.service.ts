@@ -10,7 +10,6 @@ import {
   Logger,
   Optional,
 } from '@nestjs/common';
-import { v2 as cloudinary } from 'cloudinary';
 import { InjectModel, InjectConnection } from '@nestjs/mongoose';
 import mongoose, { Model, isValidObjectId, Types } from 'mongoose';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -61,12 +60,8 @@ export class UsersService {
     const ROLE_PRIORITY = [
       Role.SUPER_ADMIN,
       Role.ADMIN,
-      Role.TEACHER,
-      Role.MONITOR,
-      Role.HOST,
       Role.CLIENT,
       Role.FREELANCER,
-      Role.STUDENT,
       Role.USER,
     ];
     for (const role of ROLE_PRIORITY) {
@@ -194,7 +189,7 @@ export class UsersService {
    * completeClientOnboarding()
    *
    * Mirrors SellerProfilesService.update() for the client side.
-   * Saves employer profile data and — if the profile is complete —
+   * Saves client profile data to ClientProfile and — if the profile is complete —
    * atomically grants the CLIENT role via RoleService inside the
    * same MongoDB transaction.
    *
@@ -222,7 +217,11 @@ export class UsersService {
       throw new ConflictException('Client onboarding already completed.');
     }
 
-    const isProfileComplete = !!dto.companyName?.trim();
+    const sanitizedCompanyName = sanitizeHtml(dto.companyName || '', {
+      allowedTags: [],
+      allowedAttributes: {},
+    }).trim();
+    const isProfileComplete = !!sanitizedCompanyName;
 
     let session: mongoose.ClientSession | null = null;
     let useTransaction = false;
@@ -238,32 +237,49 @@ export class UsersService {
     }
 
     try {
-      // Merge employer data onto user document
-      const employerPatch: Record<string, any> = {};
-      if (dto.companyName) employerPatch['employerData.companyName'] = sanitizeHtml(dto.companyName, { allowedTags: [], allowedAttributes: {} });
-      if (dto.industry) employerPatch['employerData.industry'] = dto.industry;
-      if (dto.companyWebsite) employerPatch['employerData.companyWebsite'] = dto.companyWebsite;
-      if (dto.aboutCompany) employerPatch['employerData.aboutCompany'] = dto.aboutCompany;
-      if (dto.companyLogo) {
-        employerPatch['employerData.companyLogo'] = dto.companyLogo;
-        employerPatch['avatar'] = dto.companyLogo;
+      const userObjId = new Types.ObjectId(userId);
+
+      // Update ClientProfile inside the transaction
+      try {
+        const clientProfileModel = this.connection.model('ClientProfile');
+        await clientProfileModel.findOneAndUpdate(
+          { userId: userObjId } as any,
+          {
+            $set: {
+              ...(sanitizedCompanyName && { companyName: sanitizedCompanyName }),
+              ...(dto.industry && { industry: dto.industry }),
+              ...(dto.companyWebsite && { companyWebsite: dto.companyWebsite }),
+              ...(dto.aboutCompany && { aboutCompany: dto.aboutCompany }),
+              ...(dto.companyLogo && { companyLogo: dto.companyLogo }),
+              'onboarding.profileComplete': isProfileComplete,
+            },
+          },
+          { upsert: true, new: true, session: session || undefined },
+        );
+      } catch (err: any) {
+        this.logger.warn(
+          `[ClientOnboarding] Direct ClientProfile upsert skipped: ${err?.message || err}`,
+        );
       }
-      // Switch jobBoardMode to employer
-      employerPatch['jobBoardMode'] = 'employer';
 
-      const updatedUser = await this.userModel.findOneAndUpdate(
-        { _id: new Types.ObjectId(userId) },
-        { $set: employerPatch },
-        { new: true, session: session || undefined },
-      );
-
-      if (!updatedUser) {
-        throw new NotFoundException('User not found');
+      if (dto.companyLogo) {
+        await this.userModel.findOneAndUpdate(
+          { _id: userObjId },
+          { $set: { avatar: dto.companyLogo } },
+          { session: session || undefined },
+        );
       }
 
       if (isProfileComplete) {
         // Grant CLIENT role inside the same transaction
         await this.roleService.grantRole(userId, Role.CLIENT, session || undefined);
+      }
+
+      const updatedUser = await this.userModel
+        .findById(userObjId)
+        .session(session || null);
+      if (!updatedUser) {
+        throw new NotFoundException('User not found');
       }
 
       if (useTransaction && session) {
@@ -275,7 +291,7 @@ export class UsersService {
 
       this.eventEmitter.emit('client.onboarding.completed', {
         userId,
-        companyName: dto.companyName,
+        companyName: sanitizedCompanyName || dto.companyName,
         industry: dto.industry,
         companyWebsite: dto.companyWebsite,
         aboutCompany: dto.aboutCompany,
@@ -317,7 +333,6 @@ export class UsersService {
       user.emailHash
         ? this.redisService.del(`user:email:${user.emailHash}`)
         : Promise.resolve(),
-      this.suggestionsService.invalidateCache(id),
     ]).catch((err) =>
       this.logger.error(`Cache invalidation failed: ${err.message}`),
     );
@@ -329,7 +344,7 @@ export class UsersService {
   async getTeamMembers() {
     const teamMembers = await this.userModel
       .find({
-        roles: { $in: ['SUPER_ADMIN', 'ADMIN', 'TEACHER', 'MONITOR', 'HOST'] },
+        roles: { $in: ['SUPER_ADMIN', 'ADMIN'] },
       })
       .select('firstName lastName email roles avatar createdAt')
       .sort({ createdAt: -1 });
@@ -666,69 +681,6 @@ export class UsersService {
       }));
   }
 
-  // Close Friends
-  async addCloseFriend(currentUserId: string, targetUserId: string) {
-    if (!isValidObjectId(targetUserId))
-      throw new BadRequestException('Invalid ID');
-    return this.userModel
-      .findByIdAndUpdate(
-        currentUserId,
-        {
-          $addToSet: { closeFriends: new Types.ObjectId(targetUserId) } as any,
-        },
-        { new: true },
-      )
-      .select('closeFriends');
-  }
-
-  async removeCloseFriend(currentUserId: string, targetUserId: string) {
-    if (!isValidObjectId(targetUserId))
-      throw new BadRequestException('Invalid ID');
-    return this.userModel
-      .findByIdAndUpdate(
-        currentUserId,
-        { $pull: { closeFriends: new Types.ObjectId(targetUserId) } as any },
-        { new: true },
-      )
-      .select('closeFriends');
-  }
-
-  async getCloseFriends(currentUserId: string) {
-    const user = await this.userModel
-      .findById(currentUserId)
-      .populate('closeFriends', 'firstName lastName username avatar');
-    return user?.closeFriends || [];
-  }
-
-  // Mute Stories
-  async muteStory(currentUserId: string, targetUserId: string) {
-    if (!isValidObjectId(targetUserId))
-      throw new BadRequestException('Invalid ID');
-    return this.userModel
-      .findByIdAndUpdate(
-        currentUserId,
-        {
-          $addToSet: {
-            mutedStoryUsers: new Types.ObjectId(targetUserId),
-          } as any,
-        },
-        { new: true },
-      )
-      .select('mutedStoryUsers');
-  }
-
-  async unmuteStory(currentUserId: string, targetUserId: string) {
-    if (!isValidObjectId(targetUserId))
-      throw new BadRequestException('Invalid ID');
-    return this.userModel
-      .findByIdAndUpdate(
-        currentUserId,
-        { $pull: { mutedStoryUsers: new Types.ObjectId(targetUserId) } as any },
-        { new: true },
-      )
-      .select('mutedStoryUsers');
-  }
-
   async updateNotificationPreferences(userId: any, partialPrefs: any) {
     const cleanUserId = (userId && typeof userId === 'object' && userId.buffer && Buffer.isBuffer(userId.buffer))
       ? userId.buffer.toString('hex')
@@ -857,9 +809,9 @@ export class UsersService {
 
     await this.userModel.findByIdAndUpdate(userId, { $set: setFields });
 
-    // Sync to SellerProfile if user is a seller
+    // Sync to FreelancerProfile if user is a freelancer
     try {
-      const sellerColl = this.connection.db?.collection('sellerprofiles');
+      const sellerColl = this.connection.db?.collection('freelancerprofiles');
       if (sellerColl) {
         const isObjectId = mongoose.Types.ObjectId.isValid(userId);
         const filter = isObjectId ? { userId: new mongoose.Types.ObjectId(userId) } : { userId };
@@ -897,7 +849,7 @@ export class UsersService {
     });
 
     try {
-      const sellerColl = this.connection.db?.collection('sellerprofiles');
+      const sellerColl = this.connection.db?.collection('freelancerprofiles');
       if (sellerColl) {
         const isObjectId = mongoose.Types.ObjectId.isValid(userId);
         const filter = isObjectId ? { userId: new mongoose.Types.ObjectId(userId) } : { userId };
@@ -1000,213 +952,6 @@ export class UsersService {
       $push: { sessions: session } as any,
     });
     return session;
-  }
-
-  // ── Resume file upload ────────────────────────────────────────────────────────
-
-  async uploadResumeFile(
-    userId: string,
-    fileBuffer: Buffer,
-    mimetype: string,
-    filename: string,
-  ): Promise<{ url: string; resumes: any[]; candidateData?: any; user?: any }> {
-    const hasCloudinary =
-      process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET;
-
-    if (!hasCloudinary)
-      throw new BadRequestException('File storage not configured');
-
-    const user = await this.userModel
-      .findById(userId)
-      .lean();
-    let currentResumes = (user as any)?.candidateData?.resumes || [];
-    const oldResumeUrl = (user as any)?.candidateData?.resumeUrl;
-    const oldResumeName = (user as any)?.candidateData?.resumeName;
-
-    // Migrate old resume if it exists but resumes array is empty
-    if (currentResumes.length === 0 && oldResumeUrl) {
-      currentResumes = [
-        {
-          url: oldResumeUrl,
-          name: oldResumeName || 'Resume.pdf',
-          uploadedAt: new Date(Date.now() - 86400000), // Yesterday, as a fallback
-        },
-      ];
-    }
-
-    if (currentResumes.length >= 50) {
-      throw new BadRequestException('Maximum of 50 resumes can be uploaded. Please delete an existing resume to upload a new one.');
-    }
-
-    const result: any = await this.cloudinaryService.uploadFile(
-      fileBuffer,
-      'resumes',
-      'raw',
-    );
-    const url: string = result.secure_url;
-
-    currentResumes.push({
-      url,
-      name: filename,
-      uploadedAt: new Date(),
-    });
-    const parsedFields: Record<string, any> = {};
-
-    const updateQuery: any = {
-      $set: {
-        'candidateData.resumeUrl': url,
-        'candidateData.resumes': currentResumes,
-        ...parsedFields,
-      },
-    };
-
-    const updatedUser = await this.userModel.findByIdAndUpdate(
-      userId,
-      updateQuery,
-      { new: true },
-    );
-
-    // Invalidate Redis profile L2 cache so GET /users/profile returns fresh data immediately
-    this.redisService.del(`user:profile:${userId}`).catch(() => { });
-
-    return {
-      url,
-      resumes: (updatedUser as any)?.candidateData?.resumes || [],
-      candidateData: (updatedUser as any)?.candidateData,
-      user: updatedUser,
-    };
-  }
-
-  async setPrimaryResume(
-    userId: string,
-    index: number,
-  ): Promise<{ resumes: any[]; primaryUrl: string }> {
-    const user = await this.userModel
-      .findById(userId)
-      .select('candidateData')
-      .lean();
-    const currentResumes = (user as any)?.candidateData?.resumes || [];
-
-    if (index < 0 || index >= currentResumes.length) {
-      throw new BadRequestException('Invalid resume index');
-    }
-
-    const selectedResume = currentResumes[index];
-
-    const updatedUser = await this.userModel.findByIdAndUpdate(
-      userId,
-      {
-        $set: {
-          'candidateData.resumeUrl': selectedResume.url,
-        },
-      },
-      { new: true },
-    );
-
-    this.redisService.del(`user:profile:${userId}`).catch(() => { });
-
-    return {
-      resumes: (updatedUser as any)?.candidateData?.resumes || [],
-      primaryUrl: selectedResume.url,
-    };
-  }
-
-  async getResumeUrl(userId: string, index?: number): Promise<string | null> {
-    const user = await this.userModel
-      .findById(userId)
-      .select('candidateData')
-      .lean();
-    const candidateData: any = (user as any)?.candidateData;
-    if (!candidateData) return null;
-
-    if (
-      index !== undefined &&
-      candidateData.resumes &&
-      candidateData.resumes.length > index
-    ) {
-      return candidateData.resumes[index].url;
-    }
-    return candidateData.resumeUrl ?? null;
-  }
-
-  async getZipDownloadUrl(
-    userId: string,
-    index?: number,
-  ): Promise<string | null> {
-    const url = await this.getResumeUrl(userId, index);
-    if (!url) return null;
-
-    const parsed = this.cloudinaryService.parseUrl(url);
-    if (!parsed) return null;
-
-    // Cloudinary restricts direct PDF delivery on Free Tier, but allows ZIP generation
-    return cloudinary.utils.download_zip_url({
-      public_ids: [parsed.public_id],
-      resource_type: parsed.resource_type as any,
-    });
-  }
-
-  async deleteResume(userId: string, index?: number) {
-    const user = await this.userModel
-      .findById(userId)
-      .select('candidateData')
-      .lean();
-    const candidateData: any = (user as any)?.candidateData;
-    if (!candidateData) return { message: 'No data found' };
-
-    let urlToDelete = null;
-    let newResumes = candidateData.resumes || [];
-
-    if (index !== undefined && newResumes.length > index) {
-      urlToDelete = newResumes[index].url;
-      newResumes.splice(index, 1);
-    } else {
-      urlToDelete = candidateData.resumeUrl;
-      newResumes = [];
-    }
-
-    if (urlToDelete) {
-      const parsed = this.cloudinaryService.parseUrl(urlToDelete);
-      if (parsed) {
-        try {
-          await this.cloudinaryService.deleteFile(
-            parsed.public_id,
-            parsed.resource_type,
-          );
-        } catch (e) {
-          console.error('Failed to delete file from Cloudinary:', e);
-        }
-      }
-    }
-
-    const updates: any = {
-      $set: { 'candidateData.resumes': newResumes },
-    };
-
-    // If we deleted the main resumeUrl or if resumes are empty, clear it
-    if (
-      !index ||
-      newResumes.length === 0 ||
-      urlToDelete === candidateData.resumeUrl
-    ) {
-      if (newResumes.length > 0) {
-        updates.$set['candidateData.resumeUrl'] =
-          newResumes[newResumes.length - 1].url;
-      } else {
-        updates.$unset = {
-          'candidateData.resumeUrl': 1,
-          'candidateData.resumeName': 1,
-        };
-      }
-    }
-
-    await this.userModel.findByIdAndUpdate(userId, updates);
-
-    this.redisService.del(`user:profile:${userId}`).catch(() => { });
-
-    return { message: 'Resume deleted successfully', resumes: newResumes };
   }
 
   async deactivateAccount(userId: string) {

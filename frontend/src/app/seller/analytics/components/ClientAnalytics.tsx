@@ -36,7 +36,7 @@ export function ClientAnalytics({ ordersData, analytics }: ClientAnalyticsProps)
                 ? `${rawClient.firstName} ${rawClient.lastName || ""}`.trim()
                 : rawClient?.name || order.clientName || "Client";
 
-            const companyName = rawClient?.employerData?.companyName || rawClient?.companyName;
+            const companyName = rawClient?.clientProfile?.companyName || rawClient?.companyName;
             const orderDate = new Date(order.createdAt || Date.now());
             const isCompleted = ["completed", "COMPLETED"].includes(order.status);
             const amount = order.totalAmount || 0;

@@ -9,9 +9,13 @@ import {
 } from '../../database/schemas/freelance-order.schema.js';
 import { Gig, GigSchema } from '../../database/schemas/gig.schema.js';
 import {
-  SellerProfile,
-  SellerProfileSchema,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileSchema,
+} from '../../database/schemas/freelancer-profile.schema.js';
+import {
+  ClientProfile,
+  ClientProfileSchema,
+} from '../../database/schemas/client-profile.schema.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { SocketModule } from '../socket/socket.module.js';
 import { NotificationModule } from '../notification/notification.module.js';
@@ -44,7 +48,8 @@ import {
     MongooseModule.forFeature([
       { name: FreelanceOrder.name, schema: FreelanceOrderSchema },
       { name: Gig.name, schema: GigSchema },
-      { name: SellerProfile.name, schema: SellerProfileSchema },
+      { name: FreelancerProfile.name, schema: FreelancerProfileSchema },
+      { name: ClientProfile.name, schema: ClientProfileSchema },
       { name: User.name, schema: UserSchema },
       { name: LedgerTransaction.name, schema: LedgerTransactionSchema },
       { name: FailedRefund.name, schema: FailedRefundSchema },

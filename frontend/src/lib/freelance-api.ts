@@ -17,12 +17,6 @@ export const freelanceApi = {
         dob?: string;
         gender?: string;
         email?: string;
-        employerData?: {
-            companyName?: string;
-            companyWebsite?: string;
-            industry?: string;
-            aboutCompany?: string;
-        };
         privacySettings?: any;
     }) => {
         const response = await apiClient.patch<any>('/users/profile', data);

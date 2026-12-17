@@ -11,9 +11,9 @@ import {
   FreelanceOrderSchema,
 } from '../../database/schemas/freelance-order.schema.js';
 import {
-  SellerProfile,
-  SellerProfileSchema,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileSchema,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import { Gig, GigSchema } from '../../database/schemas/gig.schema.js';
 import { AuthModule } from '../auth/auth.module.js';
 
@@ -22,7 +22,7 @@ import { AuthModule } from '../auth/auth.module.js';
     MongooseModule.forFeature([
       { name: FreelanceReview.name, schema: FreelanceReviewSchema },
       { name: FreelanceOrder.name, schema: FreelanceOrderSchema },
-      { name: SellerProfile.name, schema: SellerProfileSchema },
+      { name: FreelancerProfile.name, schema: FreelancerProfileSchema },
       { name: Gig.name, schema: GigSchema },
     ]),
     AuthModule,

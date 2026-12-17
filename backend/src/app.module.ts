@@ -58,6 +58,7 @@ import { WorkroomModule } from './modules/freelance-workroom/workroom.module.js'
 import { FreelancePublicProfileModule } from './modules/profiles/profiles.module.js';
 import { MainProfileModule } from './modules/main-profile/main-profile.module.js';
 import { ClientProfilesModule } from './modules/client-profiles/client-profiles.module.js';
+import { AdminProfilesModule } from './modules/admin-profiles/admin-profiles.module.js';
 
 @Module({
   imports: [
@@ -149,6 +150,7 @@ import { ClientProfilesModule } from './modules/client-profiles/client-profiles.
     MainProfileModule,
     SellerProfilesModule,
     ClientProfilesModule,
+    AdminProfilesModule,
     FreelancePublicProfileModule,
     RoleModule,
     FreelanceReviewsModule,

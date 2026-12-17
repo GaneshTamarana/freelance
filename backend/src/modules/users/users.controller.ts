@@ -150,159 +150,10 @@ export class UsersController {
     return this.usersService.revokeSession(req.user.userId, sessionId);
   }
 
-  // ── Resume file ───────────────────────────────────────────────────────────────
-
-  @Post('resume')
-  async uploadResume(@Req() req: any) {
-    const data = await req.file();
-    if (!data) throw new NotFoundException('File is required');
-    const buffer = await data.toBuffer();
-
-    if (buffer.length === 0) {
-      throw new BadRequestException('File cannot be empty');
-    }
-
-    return this.usersService.uploadResumeFile(
-      req.user.userId,
-      buffer,
-      data.mimetype,
-      data.filename,
-    );
-  }
-
-  @Get('resume/view')
-  async viewResume(
-    @Req() req,
-    @Res() res: FastifyReply,
-    @Query('index') index?: string,
-  ) {
-    const resumeIndex = index ? parseInt(index, 10) : undefined;
-    const url = await this.usersService.getResumeUrl(req.user.userId, resumeIndex);
-    if (!url) throw new NotFoundException('No resume uploaded');
-
-    try {
-      const response = await fetch(url);
-      if (response.ok) {
-        const arrayBuffer = await response.arrayBuffer();
-        const buffer = Buffer.from(arrayBuffer);
-        res.header('Content-Type', 'application/pdf');
-        res.header('Content-Disposition', 'inline; filename="Resume.pdf"');
-        return res.send(buffer);
-      }
-    } catch (e) {
-      console.error('Failed to stream resume inline:', e);
-    }
-
-    const zipUrl = await this.usersService.getZipDownloadUrl(req.user.userId, resumeIndex);
-    if (zipUrl) {
-      try {
-        const zipResponse = await fetch(zipUrl);
-        if (zipResponse.ok) {
-          const arrayBuffer = await zipResponse.arrayBuffer();
-          const buffer = Buffer.from(arrayBuffer);
-          const AdmZip = (await import('adm-zip')).default;
-          const zip = new AdmZip(buffer);
-          const zipEntries = zip.getEntries();
-          if (zipEntries.length > 0) {
-            const pdfBuffer = zipEntries[0].getData();
-            res.header('Content-Type', 'application/pdf');
-            res.header('Content-Disposition', 'inline; filename="Resume.pdf"');
-            return res.send(pdfBuffer);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to extract PDF from zip for inline view:', err);
-      }
-    }
-
-    res.redirect(url);
-  }
-
-  @Get('resume/download')
-  async downloadResume(
-    @Req() req,
-    @Res() res: FastifyReply,
-    @Query('index') index?: string,
-  ) {
-    const resumeIndex = index ? parseInt(index, 10) : undefined;
-    const zipUrl = await this.usersService.getZipDownloadUrl(
-      req.user.userId,
-      resumeIndex,
-    );
-    if (!zipUrl) throw new NotFoundException('No resume uploaded');
-
-    try {
-      const response = await fetch(zipUrl);
-      if (!response.ok) {
-        throw new Error(
-          `Cloudinary ZIP fetch failed with status: ${response.status}`,
-        );
-      }
-      const arrayBuffer = await response.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
-
-      // Extract the PDF from the ZIP buffer
-      const AdmZip = (await import('adm-zip')).default;
-      const zip = new AdmZip(buffer);
-      const zipEntries = zip.getEntries();
-
-      if (zipEntries.length === 0) {
-        throw new Error('No files found in the downloaded ZIP from Cloudinary');
-      }
-
-      // Get the first entry (the PDF file)
-      const pdfBuffer = zipEntries[0].getData();
-
-      res.header('Content-Type', 'application/pdf');
-      res.header('Content-Disposition', `attachment; filename="Resume.pdf"`);
-      return res.send(pdfBuffer);
-    } catch (error) {
-      console.error('Backend download error:', error);
-      res
-        .status(500)
-        .send({ message: 'Failed to download resume file from storage' });
-    }
-  }
-
-  @Put('resume/primary/:index')
-  async setPrimaryResume(@Req() req: any, @Param('index') index: string) {
-    const idx = parseInt(index, 10);
-    if (isNaN(idx)) throw new BadRequestException('Invalid index');
-
-    const result = await this.usersService.setPrimaryResume(
-      req.user.userId,
-      idx,
-    );
-    return {
-      success: true,
-      resumes: result.resumes,
-      primaryUrl: result.primaryUrl,
-    };
-  }
-
-  @Delete('resume')
-  async deleteResume(@Req() req: any, @Query('index') index?: string) {
-    const resumeIndex = index ? parseInt(index, 10) : undefined;
-    return this.usersService.deleteResume(req.user.userId, resumeIndex);
-  }
-
   @Get('search')
   @SkipThrottle()
   async search(@Query('q') query: string) {
     return this.usersService.search(query);
-  }
-
-  @Get('suggestions')
-  async getSuggestions(
-    @Req() req,
-    @Query('limit') limit?: string,
-    @Query('page') page?: string,
-  ) {
-    return this.suggestionsService.getSuggestions(
-      req.user.userId,
-      limit ? parseInt(limit) : 10,
-      page ? parseInt(page) : 1,
-    );
   }
 
   @Get('blocked')
@@ -388,26 +239,10 @@ export class UsersController {
         requester?.roles?.includes('SUPER_ADMIN');
       if (!isAdmin) {
         const privacy = userObj.privacySettings || {};
-        const requesterId = req.user.userId;
-        const ownerId = id;
-
-        const isFollowing = await this.socialService.isFollowing(
-          requesterId,
-          ownerId,
-        );
-        const isFollowPending = await this.socialService.isFollowPending(
-          requesterId,
-          ownerId,
-        );
-        const hasPendingRequestFromThem = await this.socialService.isFollowPending(
-          ownerId,
-          requesterId,
-        );
-        // Is the user being viewed (ownerId) already following the viewer (requesterId)?
-        const isFollowedByThem = await this.socialService.isFollowing(
-          ownerId,
-          requesterId,
-        );
+        const isFollowing = false;
+        const isFollowPending = false;
+        const hasPendingRequestFromThem = false;
+        const isFollowedByThem = false;
 
         let canViewFullProfile = true;
         if (privacy.profileVisibility === 'private') {
@@ -415,7 +250,6 @@ export class UsersController {
         }
 
         if (!canViewFullProfile) {
-          const counts = await this.socialService.getCounts(ownerId);
           return {
             _id: userObj._id,
             id: userObj._id,
@@ -426,14 +260,11 @@ export class UsersController {
             bannerUrl: userObj.bannerUrl,
             professionalHeadline: userObj.professionalHeadline,
             roles: userObj.roles,
-            candidateData: {
-              skills: userObj.candidateData?.skills?.slice(0, 3) || [],
-            },
             privacySettings: {
               profileVisibility: privacy.profileVisibility,
             },
-            followersCount: counts.followers,
-            followingCount: counts.following,
+            followersCount: 0,
+            followingCount: 0,
             isPrivate: true,
             canViewFullProfile: false,
             isFollowing,
@@ -470,39 +301,20 @@ export class UsersController {
         if (!privacy.showEducation) {
           userObj.education = undefined;
           userObj.educationList = undefined;
-          if (userObj.candidateData) {
-            userObj.candidateData.degree = undefined;
-            userObj.candidateData.university = undefined;
-            userObj.candidateData.graduationYear = undefined;
-          }
         }
         if (!privacy.showExperience) {
           userObj.experience = undefined;
-          if (userObj.candidateData) {
-            userObj.candidateData.currentJobTitle = undefined;
-            userObj.candidateData.currentCompany = undefined;
-            userObj.candidateData.yearsOfExp = undefined;
-          }
         }
         if (!privacy.showCertifications) {
           userObj.certifications = undefined;
-          if (userObj.candidateData) {
-            userObj.candidateData.certifications = undefined;
-          }
         }
 
         // Strip highly private platform fields
         delete userObj.password;
         delete userObj.googleId;
         delete userObj.blockedUsers;
-        delete userObj.closeFriends;
-        delete userObj.mutedStoryUsers;
         delete userObj.notificationPreferences;
         delete userObj.globalPreferences;
-        delete userObj.aiPreferences;
-        delete userObj.conferencingPreferences;
-        delete userObj.learningPreferences;
-        delete userObj.communicationPreferences;
 
         return userObj;
       }
@@ -516,7 +328,6 @@ export class UsersController {
     const updateData: any = {};
     let avatarBuffer: Buffer | null = null;
     let bannerBuffer: Buffer | null = null;
-    let jobsAvatarBuffer: Buffer | null = null;
 
     const contentType = req.headers['content-type'] || '';
     if (contentType.includes('multipart/form-data')) {
@@ -527,8 +338,6 @@ export class UsersController {
             avatarBuffer = await part.toBuffer();
           } else if (part.fieldname === 'banner') {
             bannerBuffer = await part.toBuffer();
-          } else if (part.fieldname === 'jobsAvatar') {
-            jobsAvatarBuffer = await part.toBuffer();
           } else {
             // Must consume the stream even if not using it to prevent ECONNRESET/hangs
             await part.toBuffer();
@@ -546,7 +355,6 @@ export class UsersController {
       updateData,
       avatarBuffer,
       bannerBuffer,
-      jobsAvatarBuffer,
     );
   }
 
@@ -579,33 +387,6 @@ export class UsersController {
   @Post('unblock/:id')
   async unblockUser(@Param('id') id: string, @Req() req) {
     return this.usersService.unblockUser(req.user.userId, id);
-  }
-
-  // Close Friends
-  @Post('close-friends/add')
-  async addCloseFriend(@Req() req, @Body('userId') targetId: string) {
-    return this.usersService.addCloseFriend(req.user.userId, targetId);
-  }
-
-  @Post('close-friends/remove')
-  async removeCloseFriend(@Req() req, @Body('userId') targetId: string) {
-    return this.usersService.removeCloseFriend(req.user.userId, targetId);
-  }
-
-  @Get('close-friends')
-  async getCloseFriends(@Req() req) {
-    return this.usersService.getCloseFriends(req.user.userId);
-  }
-
-  // Mute Stories
-  @Post('mute-story/:targetUserId')
-  async muteStory(@Param('targetUserId') targetUserId: string, @Req() req) {
-    return this.usersService.muteStory(req.user.userId, targetUserId);
-  }
-
-  @Post('unmute-story/:targetUserId')
-  async unmuteStory(@Param('targetUserId') targetUserId: string, @Req() req) {
-    return this.usersService.unmuteStory(req.user.userId, targetUserId);
   }
 
   @Patch('deactivate')

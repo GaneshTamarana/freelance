@@ -57,10 +57,10 @@ describe('User Profile Module (e2e)', () => {
   beforeEach(async () => {
     await cleanDatabase(app);
 
-    // Create primary test user (Student)
+    // Create primary test user (User)
     const userProperties = createUserProperties({
       email: 'profile_test@example.com',
-      roles: ['STUDENT'],
+      roles: ['USER'],
       username: 'profile_test_user',
       firstName: 'OriginalFirstName',
       lastName: 'OriginalLastName',
@@ -70,7 +70,7 @@ describe('User Profile Module (e2e)', () => {
     // Create another user for security boundary checks
     const otherProperties = createUserProperties({
       email: 'other_profile@example.com',
-      roles: ['STUDENT'],
+      roles: ['USER'],
       username: 'other_profile_user',
       firstName: 'OtherFirst',
       lastName: 'OtherLast',
@@ -170,12 +170,11 @@ describe('User Profile Module (e2e)', () => {
       expect(dbUser.professionalHeadline).toBe('Full Stack Engineer');
     });
 
-    it('should update candidate skills and education', async () => {
+    it('should update education', async () => {
       await request(app.getHttpServer())
         .patch('/api/users/profile')
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({
-          skills: ['TypeScript', 'NestJS', 'Docker'],
           education: {
             degree: 'Bachelor of Science',
             university: 'Stanford University',
@@ -185,7 +184,6 @@ describe('User Profile Module (e2e)', () => {
         .expect(200);
 
       const dbUser = await UserModel.findById(testUser._id);
-      expect(dbUser.candidateData.skills).toEqual(expect.arrayContaining(['TypeScript', 'NestJS', 'Docker']));
       expect(dbUser.education).toHaveProperty('degree', 'Bachelor of Science');
       expect(dbUser.education).toHaveProperty('university', 'Stanford University');
       expect(dbUser.education).toHaveProperty('classOf', '2027');
@@ -232,7 +230,7 @@ describe('User Profile Module (e2e)', () => {
       const payload = {
         privacySettings: {
           profileVisibility: 'connections',
-          showCourses: false,
+          showCertificates: false,
         },
       };
 
@@ -250,7 +248,7 @@ describe('User Profile Module (e2e)', () => {
 
       const prefs = await UserPreferencesModel.findOne({ userId: testUser._id });
       expect(prefs.privacy.profileVisibility).toBe('connections');
-      expect(prefs.privacy.showCourses).toBe(false);
+      expect(prefs.privacy.showCertificates).toBe(false);
 
       // Perform another preference update and assert record count remains exactly 1
       await request(app.getHttpServer())
@@ -258,7 +256,7 @@ describe('User Profile Module (e2e)', () => {
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({
           privacySettings: {
-            showCourses: true,
+            showCertificates: true,
           },
         })
         .expect(200);
@@ -269,7 +267,7 @@ describe('User Profile Module (e2e)', () => {
       expect(prefCountAfter).toBe(1);
 
       const prefsAfter = await UserPreferencesModel.findOne({ userId: testUser._id });
-      expect(prefsAfter.privacy.showCourses).toBe(true);
+      expect(prefsAfter.privacy.showCertificates).toBe(true);
     });
 
     it('should support uploading a profile image (avatar) using multipart/form-data', async () => {
@@ -326,21 +324,11 @@ describe('User Profile Module (e2e)', () => {
         .expect(400);
     });
 
-    it('should reject invalid website and company website URLs', async () => {
+    it('should reject invalid website URLs', async () => {
       await request(app.getHttpServer())
         .patch('/api/users/profile')
         .set('Authorization', `Bearer ${testUserToken}`)
         .send({ website: 'invalid_domain_format' })
-        .expect(400);
-
-      await request(app.getHttpServer())
-        .patch('/api/users/profile')
-        .set('Authorization', `Bearer ${testUserToken}`)
-        .send({
-          employerData: {
-            companyWebsite: 'http://[invalid-url',
-          },
-        })
         .expect(400);
     });
 
@@ -394,7 +382,7 @@ describe('User Profile Module (e2e)', () => {
         .expect(200);
 
       const dbUser = await UserModel.findById(testUser._id);
-      expect(dbUser.roles).toEqual(['STUDENT']); // Roles remain STUDENT
+      expect(dbUser.roles).toEqual(['USER']); // Roles remain USER
     });
 
     it('should hide sensitive database fields from public responses', async () => {

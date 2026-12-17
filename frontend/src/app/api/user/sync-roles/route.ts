@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
       try {
         const userProfileRaw = await userProfileRes.json();
         const userDoc = userProfileRaw?.data || userProfileRaw;
-        freshAvatar = userDoc?.avatar || userDoc?.employerData?.companyLogo || null;
+        freshAvatar = userDoc?.avatar || null;
         freshFirstName = userDoc?.firstName || null;
         freshLastName = userDoc?.lastName || null;
         freshName = userDoc?.name || (freshFirstName || freshLastName ? `${freshFirstName || ''} ${freshLastName || ''}`.trim() : null);

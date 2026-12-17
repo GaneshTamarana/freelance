@@ -2,6 +2,10 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { User, UserDocument } from '../../database/schemas/user.schema.js';
+import {
+  AdminProfile,
+  AdminProfileDocument,
+} from '../../database/schemas/admin-profile.schema.js';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { blindIndex } from '../../shared/utils/encryption.util.js';
@@ -10,6 +14,8 @@ import { blindIndex } from '../../shared/utils/encryption.util.js';
 export class SeedService implements OnModuleInit {
   constructor(
     @InjectModel(User.name) private userModel: Model<UserDocument>,
+    @InjectModel(AdminProfile.name)
+    private adminProfileModel: Model<AdminProfileDocument>,
     private configService: ConfigService,
   ) { }
 
@@ -44,6 +50,7 @@ export class SeedService implements OnModuleInit {
         roles: ['SUPER_ADMIN'],
       });
       await admin.save();
+      await this.ensureAdminProfile(admin._id, true);
       console.log(`Super Admin account seeded successfully: ${adminEmail}`);
     } else {
       console.log(`Super Admin account already exists: ${adminExists.email}`);
@@ -54,6 +61,24 @@ export class SeedService implements OnModuleInit {
         await adminExists.save();
         console.log('Role updated to SUPER_ADMIN successfully.');
       }
+      await this.ensureAdminProfile(adminExists._id, true);
     }
+  }
+
+  private async ensureAdminProfile(userId: any, isSuperAdmin: boolean) {
+    await this.adminProfileModel.findOneAndUpdate(
+      { userId },
+      {
+        $setOnInsert: {
+          userId,
+          displayName: isSuperAdmin ? 'Super Admin' : 'Admin',
+          title: isSuperAdmin ? 'Super Administrator' : 'Platform Administrator',
+          department: 'Operations',
+          isSuperAdmin,
+          isActive: true,
+        },
+      },
+      { upsert: true },
+    );
   }
 }

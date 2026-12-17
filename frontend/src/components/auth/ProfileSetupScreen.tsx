@@ -197,12 +197,10 @@ export default function ProfileSetupScreen({ isVisible }: ProfileSetupScreenProp
                 const dashboardMap: Record<string, string> = {
                     SUPER_ADMIN: '/dashboard/admin',
                     ADMIN: '/dashboard/admin',
-                    TEACHER: '/dashboard/teacher',
-                    MONITOR: '/dashboard/monitor',
-                    STUDENT: '/freelance',
+                    CLIENT: '/client/marketplace',
                     FREELANCER: '/freelance/seller/onboarding',
                 };
-                window.location.href = dashboardMap[role || 'STUDENT'] || '/freelance';
+                window.location.href = dashboardMap[role || 'USER'] || '/freelance';
             } else {
                 setError('Something went wrong. Please try again.');
             }

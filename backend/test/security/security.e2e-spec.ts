@@ -19,8 +19,8 @@ import {
 
 describe('Security & Authorization Testing Suite (E2E)', () => {
   let app: NestFastifyApplication;
-  let studentUser: any;
-  let teacherUser: any;
+  let baseUser: any;
+  let clientUser: any;
   let adminUser: any;
   let sessionService: ResilientSessionService;
 
@@ -39,29 +39,26 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
 
     const UserModel = app.get<any>(getModelToken('User'));
 
-    // Create student user (with username set to get a full access token)
-    studentUser = await new UserModel(
+    baseUser = await new UserModel(
       createUserProperties({
-        email: 'student@example.com',
-        roles: ['STUDENT'],
-        username: 'student_user',
+        email: 'user@example.com',
+        roles: ['USER'],
+        username: 'base_user',
       }),
     ).save();
 
-    // Create teacher user
-    teacherUser = await new UserModel(
+    clientUser = await new UserModel(
       createUserProperties({
-        email: 'teacher@example.com',
-        roles: ['TEACHER'],
-        username: 'teacher_user',
+        email: 'client@example.com',
+        roles: ['USER', 'CLIENT'],
+        username: 'client_user',
       }),
     ).save();
 
-    // Create admin user
     adminUser = await new UserModel(
       createUserProperties({
         email: 'admin@example.com',
-        roles: ['ADMIN'],
+        roles: ['USER', 'ADMIN'],
         username: 'admin_user',
       }),
     ).save();
@@ -69,11 +66,10 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
 
   describe('JWT Authentication Guard (JwtAuthGuard)', () => {
     it('should grant access to a protected route with a valid JWT', async () => {
-      // 1. Login to retrieve valid JWT
       const loginResponse = await request(app.getHttpServer())
         .post('/api/auth/login')
         .send({
-          email: 'student@example.com',
+          email: 'user@example.com',
           password: 'Password123!',
         })
         .expect(201);
@@ -81,14 +77,13 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
       const token = loginResponse.body.data.access_token;
       expect(token).toBeDefined();
 
-      // 2. Access profile using valid JWT
       const response = await request(app.getHttpServer())
         .get('/api/users/profile')
         .set('Authorization', `Bearer ${token}`)
         .expect(200);
 
       expect(response.body.success).toBe(true);
-      expect(response.body.data.email).toBe('student@example.com');
+      expect(response.body.data.email).toBe('user@example.com');
     });
 
     it('should reject access with 401 Unauthorized if JWT is missing', async () => {
@@ -107,28 +102,24 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
     });
 
     it('should reject access with 401 if session is expired or revoked in Redis', async () => {
-      // 1. Login to establish a Redis session
       const loginResponse = await request(app.getHttpServer())
         .post('/api/auth/login')
         .send({
-          email: 'student@example.com',
+          email: 'user@example.com',
           password: 'Password123!',
         })
         .expect(201);
 
       const token = loginResponse.body.data.access_token;
-      const studentId = studentUser._id.toString();
+      const userId = baseUser._id.toString();
 
-      // Verify token initially works
       await request(app.getHttpServer())
         .get('/api/users/profile')
         .set('Authorization', `Bearer ${token}`)
         .expect(200);
 
-      // 2. Simulate session expiration/revocation by deleting the Redis session
-      await sessionService.deleteSession(studentId);
+      await sessionService.deleteSession(userId);
 
-      // 3. Attempt access after revocation — should be rejected with 401
       await request(app.getHttpServer())
         .get('/api/users/profile')
         .set('Authorization', `Bearer ${token}`)
@@ -137,21 +128,20 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
   });
 
   describe('Role-Based Authorization (RolesGuard)', () => {
-    let studentToken: string;
-    let teacherToken: string;
+    let userToken: string;
+    let clientToken: string;
     let adminToken: string;
 
     beforeEach(async () => {
-      // Fetch valid tokens for student, teacher, and admin
-      const studentLogin = await request(app.getHttpServer())
+      const userLogin = await request(app.getHttpServer())
         .post('/api/auth/login')
-        .send({ email: 'student@example.com', password: 'Password123!' });
-      studentToken = studentLogin.body.data.access_token;
+        .send({ email: 'user@example.com', password: 'Password123!' });
+      userToken = userLogin.body.data.access_token;
 
-      const teacherLogin = await request(app.getHttpServer())
+      const clientLogin = await request(app.getHttpServer())
         .post('/api/auth/login')
-        .send({ email: 'teacher@example.com', password: 'Password123!' });
-      teacherToken = teacherLogin.body.data.access_token;
+        .send({ email: 'client@example.com', password: 'Password123!' });
+      clientToken = clientLogin.body.data.access_token;
 
       const adminLogin = await request(app.getHttpServer())
         .post('/api/auth/login')
@@ -159,49 +149,49 @@ describe('Security & Authorization Testing Suite (E2E)', () => {
       adminToken = adminLogin.body.data.access_token;
     });
 
-    describe('Student Role Validation', () => {
-      it('should allow student to access their own profile', async () => {
+    describe('Base User Role Validation', () => {
+      it('should allow user to access their own profile', async () => {
         await request(app.getHttpServer())
           .get('/api/users/profile')
-          .set('Authorization', `Bearer ${studentToken}`)
+          .set('Authorization', `Bearer ${userToken}`)
           .expect(200);
       });
 
-      it('should block student from accessing teacher endpoints (403 Forbidden)', async () => {
+      it('should block base user from accessing admin profile endpoints (403 Forbidden)', async () => {
         await request(app.getHttpServer())
-          .get('/api/teacher/stats')
-          .set('Authorization', `Bearer ${studentToken}`)
+          .get('/api/freelance/admins/me/profile')
+          .set('Authorization', `Bearer ${userToken}`)
           .expect(403);
       });
 
-      it('should block student from accessing admin endpoints (403 Forbidden)', async () => {
+      it('should block base user from accessing admin endpoints (403 Forbidden)', async () => {
         await request(app.getHttpServer())
           .get('/api/users')
-          .set('Authorization', `Bearer ${studentToken}`)
+          .set('Authorization', `Bearer ${userToken}`)
           .expect(403);
       });
     });
 
-    describe('Teacher Role Validation', () => {
-      it('should allow teacher to access teacher endpoints', async () => {
+    describe('Client Role Validation', () => {
+      it('should allow client to access client profile endpoint', async () => {
         await request(app.getHttpServer())
-          .get('/api/teacher/stats')
-          .set('Authorization', `Bearer ${teacherToken}`)
+          .get('/api/freelance/clients/me/profile')
+          .set('Authorization', `Bearer ${clientToken}`)
           .expect(200);
       });
 
-      it('should block teacher from accessing admin endpoints (403 Forbidden)', async () => {
+      it('should block client from accessing admin endpoints (403 Forbidden)', async () => {
         await request(app.getHttpServer())
           .get('/api/users')
-          .set('Authorization', `Bearer ${teacherToken}`)
+          .set('Authorization', `Bearer ${clientToken}`)
           .expect(403);
       });
     });
 
     describe('Admin Role Validation', () => {
-      it('should allow admin to access teacher endpoints', async () => {
+      it('should allow admin to access admin profile endpoint', async () => {
         await request(app.getHttpServer())
-          .get('/api/teacher/stats')
+          .get('/api/freelance/admins/me/profile')
           .set('Authorization', `Bearer ${adminToken}`)
           .expect(200);
       });

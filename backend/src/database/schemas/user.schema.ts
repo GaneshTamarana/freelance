@@ -180,146 +180,10 @@ export class User {
   interests: string[];
 
   @Prop({
-    type: {
-      resumeUrl: { type: String },
-      resumes: {
-        type: [
-          {
-            url: { type: String, required: true },
-            name: { type: String, required: true },
-            uploadedAt: { type: Date, default: Date.now },
-          },
-        ],
-        default: [],
-      },
-      skills: { type: [String], default: [] },
-      isActivelySeeking: { type: Boolean, default: true },
-      preferredTitles: { type: [String], default: [] },
-      preferredLocations: { type: [String], default: [] },
-      workMode: {
-        type: String,
-        enum: ['Any', 'Remote', 'Hybrid', 'On-site'],
-        default: 'Any',
-      },
-      noticePeriod: { type: String, default: 'Immediate' },
-      salaryRange: {
-        min: { type: Number, default: 0 },
-        max: { type: Number, default: 0 },
-      },
-      degree: { type: String },
-      university: { type: String },
-      fieldOfStudy: { type: String },
-      graduationYear: { type: String },
-      gpa: { type: String },
-      isFresher: { type: Boolean, default: true },
-      currentJobTitle: { type: String },
-      currentCompany: { type: String },
-      yearsOfExp: { type: String },
-      employmentType: { type: String },
-      jobsPhoto: { type: String },
-      banner: { type: String },
-    },
-    _id: false,
-  })
-  candidateData?: {
-    resumeUrl?: string;
-    resumes?: { url: string; name: string; uploadedAt: Date }[];
-    skills?: string[];
-    isActivelySeeking?: boolean;
-    preferredTitles?: string[];
-    preferredLocations?: string[];
-    workMode?: string;
-    noticePeriod?: string;
-    salaryRange?: { min: number; max: number };
-    degree?: string;
-    university?: string;
-    fieldOfStudy?: string;
-    graduationYear?: string;
-    gpa?: string;
-    isFresher?: boolean;
-    currentJobTitle?: string;
-    currentCompany?: string;
-    yearsOfExp?: string;
-    employmentType?: string;
-    jobsPhoto?: string;
-    banner?: string;
-  };
-
-  @Prop({
-    type: {
-      companyName: String,
-      companyWebsite: String,
-      companyLogo: String,
-      industry: String,
-      isVerifiedEmployer: { type: Boolean, default: false },
-      employerVerificationStatus: {
-        type: String,
-        enum: ['NONE', 'PENDING', 'VERIFIED', 'REJECTED'],
-        default: 'NONE',
-      },
-    },
-    _id: false,
-  })
-  employerData?: {
-    companyName?: string;
-    companyWebsite?: string;
-    companyLogo?: string;
-    industry?: string;
-    aboutCompany?: string;
-    isVerifiedEmployer?: boolean;
-    employerVerificationStatus?: string;
-  };
-
-  @Prop({ default: 'candidate', enum: ['candidate', 'employer'] })
-  jobBoardMode?: string;
-
-  @Prop({
-    type: {
-      level: { type: Number, default: 1 },
-      xp: { type: Number, default: 0 },
-      mistakes: { type: [String], default: [] },
-    },
-    default: { level: 1, xp: 0, mistakes: [] },
-  })
-  communicationProgress: {
-    level: number;
-    xp: number;
-    mistakes: string[];
-  };
-
-  @Prop({
-    type: [{ type: MongooseSchema.Types.ObjectId, ref: 'Course' }],
-    default: [],
-  })
-  wishlist: mongoose.Types.ObjectId[];
-
-  @Prop({
     type: [{ type: MongooseSchema.Types.ObjectId, ref: 'FreelanceProject' }],
     default: [],
   })
   savedProjects: mongoose.Types.ObjectId[];
-
-  @Prop({
-    type: [
-      {
-        courseId: {
-          type: MongooseSchema.Types.ObjectId,
-          ref: 'Course',
-          required: true,
-        },
-        price: { type: Number },
-        title: { type: String },
-        addedAt: { type: Date, default: Date.now },
-      },
-    ],
-    default: [],
-  })
-  cart: {
-    courseId: MongooseSchema.Types.ObjectId;
-    price?: number;
-    title?: string;
-    addedAt?: Date;
-  }[];
 
   @Prop({
     type: [{ type: MongooseSchema.Types.ObjectId, ref: 'Gig' }],
@@ -334,34 +198,10 @@ export class User {
   savedSellers: mongoose.Types.ObjectId[];
 
   @Prop({
-    type: [{ type: MongooseSchema.Types.ObjectId, ref: 'Job' }],
-    default: [],
-  })
-  savedJobs: mongoose.Types.ObjectId[];
-
-  @Prop({
-    type: [{ type: MongooseSchema.Types.ObjectId, ref: 'Job' }],
-    default: [],
-  })
-  appliedJobs: mongoose.Types.ObjectId[];
-
-  @Prop({
     type: [{ type: MongooseSchema.Types.ObjectId, ref: 'User' }],
     default: [],
   })
   blockedUsers: mongoose.Types.ObjectId[];
-
-  @Prop({
-    type: [{ type: MongooseSchema.Types.ObjectId, ref: 'User' }],
-    default: [],
-  })
-  closeFriends: mongoose.Types.ObjectId[];
-
-  @Prop({
-    type: [{ type: MongooseSchema.Types.ObjectId, ref: 'User' }],
-    default: [],
-  })
-  mutedStoryUsers: mongoose.Types.ObjectId[];
 
   @Prop({ type: RefundAccountSchema, default: undefined })
   refundAccount?: {
@@ -375,17 +215,6 @@ export class User {
 
   @Prop({
     type: {
-      current: { type: Number, default: 0 },
-      longest: { type: Number, default: 0 },
-      lastActiveDate: { type: Date },
-    },
-    default: { current: 0, longest: 0 },
-    _id: false,
-  })
-  streak: any;
-
-  @Prop({
-    type: {
       email: { type: Boolean, default: true },
       push: { type: Boolean, default: true },
       sms: { type: Boolean, default: false },
@@ -393,19 +222,13 @@ export class User {
       mentions: { type: Boolean, default: true },
       calls: { type: Boolean, default: true },
       activity: { type: MongooseSchema.Types.Mixed, default: true },
-      learning: { type: MongooseSchema.Types.Mixed, default: true },
       freelance: { type: MongooseSchema.Types.Mixed, default: true },
-      jobs: { type: MongooseSchema.Types.Mixed, default: true },
-      ai: { type: MongooseSchema.Types.Mixed, default: true },
       security: { type: MongooseSchema.Types.Mixed, default: true },
-      mentorship: { type: MongooseSchema.Types.Mixed, default: true },
     },
     default: {
       channels: { email: false, push: false, sms: true },
-      activity: { commentsAndLikes: true, mentionsAndTags: true, directMessages: true },
-      learning: { courseUpdatesAndDeadlines: true },
-      jobs: { jobAndInterviewAlerts: true, interviewVideoCalls: true },
-      aiRecommendations: { aiAndCareerSuggestions: true },
+      activity: { mentionsAndTags: true, directMessages: true },
+      freelance: { orderUpdates: true, contractAlerts: true },
       security: { securityAndLoginAlerts: true },
     },
     _id: false,
@@ -450,43 +273,21 @@ export class User {
         enum: ['public', 'private', 'connections'],
         default: 'public',
       },
-      showCourses: { type: Boolean, default: true },
       showCertificates: { type: Boolean, default: true },
       showOnline: { type: Boolean, default: true },
       showEmail: { type: Boolean, default: false },
       showPhone: { type: Boolean, default: false },
-      clientProfile: { type: MongooseSchema.Types.Mixed },
     },
     default: {
       profileVisibility: 'public',
-      showCourses: true,
       showCertificates: true,
       showOnline: true,
       showEmail: false,
       showPhone: false,
-      clientProfile: {},
     },
     _id: false,
   })
   privacySettings: any;
-
-  @Prop({
-    type: {
-      careerSuggestions: { type: Boolean, default: true },
-      courseRecommendations: { type: Boolean, default: true },
-      learningInsights: { type: Boolean, default: true },
-    },
-    default: {
-      careerSuggestions: true,
-      courseRecommendations: true,
-      learningInsights: true,
-    },
-    _id: false,
-  })
-  aiPreferences: any;
-
-  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'RecruiterApplication' })
-  recruiterApplicationId?: MongooseSchema.Types.ObjectId;
 
   @Prop({ type: [String], default: [] })
   recentSearches: string[];
@@ -546,13 +347,6 @@ export class User {
 
   @Prop({ type: Boolean, default: false })
   isVerified?: boolean;
-
-  @Prop({
-    type: String,
-    enum: ['NONE', 'PENDING', 'VERIFIED', 'REJECTED'],
-    default: 'NONE',
-  })
-  teacherVerificationStatus?: string;
 
   @Prop({
     type: String,

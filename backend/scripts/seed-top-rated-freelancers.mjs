@@ -46,7 +46,7 @@ async function seedTopRatedFreelancers() {
             emailHash: `hash_${email}`,
             username: `toprated_${i}`,
             avatar: f.avatar,
-            roles: ['STUDENT', 'FREELANCER'],
+            roles: ['USER', 'FREELANCER'],
             freelancerVerificationStatus: 'VERIFIED',
             password: defaultPassword,
             isActive: true,
@@ -59,8 +59,8 @@ async function seedTopRatedFreelancers() {
       
       const userId = userRes._id || userRes.value._id;
       
-      // Upsert SellerProfile
-      await db.collection('sellerprofiles').updateOne(
+      // Upsert FreelancerProfile
+      await db.collection('freelancerprofiles').updateOne(
         { userId: userId },
         {
           $set: {

@@ -32,22 +32,21 @@ export class ClientProfilesService implements OnModuleInit {
   async onModuleInit() {
     try {
       const clientUsers = await this.userModel
-        .find({ $or: [{ roles: 'CLIENT' }, { roles: 'client' }, { employerData: { $exists: true } }] })
+        .find({ $or: [{ roles: 'CLIENT' }, { roles: 'client' }] })
         .lean();
 
       for (const u of clientUsers) {
         const existing = await this.clientProfileModel.findOne({ userId: u._id }).lean();
         if (!existing) {
-          const emp = (u as any).employerData || {};
           await this.clientProfileModel.create({
             userId: u._id,
-            companyName: emp.companyName || `${u.firstName || 'Client'}'s Company`,
-            companyWebsite: emp.companyWebsite || '',
-            companyLogo: emp.companyLogo || u.avatar || '',
-            industry: emp.industry || 'General',
-            aboutCompany: emp.aboutCompany || '',
-            isVerifiedEmployer: emp.isVerifiedEmployer ?? false,
-            employerVerificationStatus: emp.employerVerificationStatus || 'UNVERIFIED',
+            companyName: `${u.firstName || 'Client'}'s Company`,
+            companyWebsite: '',
+            companyLogo: u.avatar || '',
+            industry: 'General',
+            aboutCompany: '',
+            isVerifiedEmployer: false,
+            employerVerificationStatus: 'NONE',
             onboarding: { profileComplete: true },
           });
         }
@@ -143,19 +142,13 @@ export class ClientProfilesService implements OnModuleInit {
       { new: true, upsert: true },
     );
 
-    // Keep User.avatar and employerData in sync with client companyLogo and companyName
-    const userUpdate: Record<string, any> = {};
+    // Keep User.avatar in sync with client companyLogo
     if (dto.companyLogo !== undefined) {
-      userUpdate['avatar'] = dto.companyLogo;
-      userUpdate['employerData.companyLogo'] = dto.companyLogo;
-    }
-    if (dto.companyName !== undefined) {
-      userUpdate['employerData.companyName'] = dto.companyName;
-    }
-    if (Object.keys(userUpdate).length > 0) {
-      await this.userModel.updateOne({ _id: objId }, { $set: userUpdate }).catch((err) => {
-        this.logger.warn(`Failed to sync client profile changes to User document: ${err.message}`);
-      });
+      await this.userModel
+        .updateOne({ _id: objId }, { $set: { avatar: dto.companyLogo } })
+        .catch((err) => {
+          this.logger.warn(`Failed to sync client profile changes to User document: ${err.message}`);
+        });
     }
 
     return updated as any;

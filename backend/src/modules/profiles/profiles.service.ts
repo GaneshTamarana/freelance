@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { UsersService } from '../users/users.service.js';
 import { SellerProfilesService } from '../seller-profiles/seller-profiles.service.js';
 import { ClientProfilesService } from '../client-profiles/client-profiles.service.js';
+import { AdminProfilesService } from '../admin-profiles/admin-profiles.service.js';
 import { FreelancerProfileSummaryDto } from './dto/profile-summary.dto.js';
 import { ClientProfileSummaryDto } from '../client-profiles/dto/client-profile.dto.js';
 
@@ -11,6 +12,7 @@ export class FreelancePublicProfileService {
     private readonly usersService: UsersService,
     private readonly sellerProfilesService: SellerProfilesService,
     private readonly clientProfilesService: ClientProfilesService,
+    private readonly adminProfilesService: AdminProfilesService,
   ) {}
 
   async getFreelancerProfile(identifier: string): Promise<FreelancerProfileSummaryDto> {
@@ -69,5 +71,9 @@ export class FreelancePublicProfileService {
     publicProfile.socialCounts = { followers: 0, following: 0 };
 
     return publicProfile;
+  }
+
+  async getAdminProfile(identifier: string) {
+    return this.adminProfilesService.findByUser(identifier);
   }
 }

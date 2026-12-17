@@ -17,7 +17,6 @@ export class UpdateMainProfileDto {
   @IsString() @IsOptional() location?: string;
   
   @IsOptional() languages?: any;
-  @IsOptional() skills?: any;
   @IsOptional() experience?: any;
   @IsOptional() certifications?: any;
   @IsOptional() education?: any;
@@ -26,14 +25,9 @@ export class UpdateMainProfileDto {
   @IsOptional() notificationPreferences?: any;
   @IsOptional() globalPreferences?: any;
   @IsOptional() privacySettings?: any;
-  @IsOptional() aiPreferences?: any;
-  @IsOptional() communicationPreferences?: any;
-  @IsOptional() learningPreferences?: any;
-  @IsOptional() conferencingPreferences?: any;
   
   @IsString() @IsOptional() mobile?: string;
   @IsString() @IsOptional() phoneNumber?: string;
   @IsString() @IsOptional() currentLocation?: string;
   @IsString() @IsOptional() name?: string;
-  @IsOptional() candidateData?: any;
 }

@@ -195,10 +195,10 @@ function deriveCompletion(data: Record<string, any> | null | undefined, sellerDa
         data?.firstName || data?.name,
         data?.bio || sellerData?.bio,
         data?.professionalHeadline || sellerData?.professionalTitle,
-        sellerData?.skills?.length || data?.candidateData?.skills?.length,
+        sellerData?.skills?.length,
         data?.avatar,
         data?.location || sellerData?.location,
-        sellerData?.portfolio?.length || data?.candidateData?.resumes?.length
+        sellerData?.portfolio?.length
     ];
     const filled = fields.filter(Boolean).length;
     return Math.round((filled / fields.length) * 100);

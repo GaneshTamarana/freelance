@@ -136,7 +136,6 @@ const ConversationRowItem = ({
 
     const companyName = isSeller
         ? (otherObj?.companyName ||
-           otherObj?.employerData?.companyName ||
            otherObj?.clientProfile?.companyName ||
            (conv as any).recipient?.companyName ||
            (conv as any).companyName ||
@@ -164,7 +163,6 @@ const ConversationRowItem = ({
     const avatarUrl = isSeller
         ? (otherObj?.sellerAvatar ||
            otherObj?.companyLogo ||
-           otherObj?.employerData?.companyLogo ||
            otherObj?.clientProfile?.companyLogo ||
            (conv as any).recipient?.companyLogo ||
            orderObj?.clientId?.companyLogo ||
@@ -461,7 +459,7 @@ export default function ConversationList({
               const nameStr = isSeller
                   ? (c.name ||
                      otherParticipant?.companyName ||
-                     otherParticipant?.employerData?.companyName ||
+                     otherParticipant?.clientProfile?.companyName ||
                      (c as any)?.freelanceOrderId?.clientId?.companyName ||
                      otherParticipant?.name ||
                      `${otherParticipant?.firstName || ""} ${otherParticipant?.lastName || ""}`)

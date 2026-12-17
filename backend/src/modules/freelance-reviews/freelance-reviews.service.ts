@@ -17,9 +17,9 @@ import {
   FreelanceOrderStatus,
 } from '../../database/schemas/freelance-order.schema.js';
 import {
-  SellerProfile,
-  SellerProfileDocument,
-} from '../../database/schemas/seller-profile.schema.js';
+  FreelancerProfile,
+  FreelancerProfileDocument,
+} from '../../database/schemas/freelancer-profile.schema.js';
 import { Gig, GigDocument } from '../../database/schemas/gig.schema.js';
 import { CreateReviewDto } from './dto/review.dto.js';
 
@@ -30,8 +30,8 @@ export class FreelanceReviewsService {
     private reviewModel: Model<FreelanceReviewDocument>,
     @InjectModel(FreelanceOrder.name)
     private orderModel: Model<FreelanceOrderDocument>,
-    @InjectModel(SellerProfile.name)
-    private profileModel: Model<SellerProfileDocument>,
+    @InjectModel(FreelancerProfile.name)
+    private profileModel: Model<FreelancerProfileDocument>,
     @InjectModel(Gig.name) private gigModel: Model<GigDocument>,
   ) {}
 
@@ -173,7 +173,7 @@ export class FreelanceReviewsService {
 
     const reviews = await this.reviewModel
       .find({ revieweeId: new Types.ObjectId(resolvedUserId) } as any)
-      .populate('reviewerId', 'firstName lastName avatar employerData')
+      .populate('reviewerId', 'firstName lastName avatar')
       .populate('orderId', 'projectTitle orderId')
       .sort({ createdAt: -1 })
       .skip(skip)

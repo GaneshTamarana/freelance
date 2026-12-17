@@ -1,9 +1,9 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Schema as MongooseSchema } from 'mongoose';
 
-export type SellerProfileDocument = SellerProfile & Document;
+export type FreelancerProfileDocument = FreelancerProfile & Document;
 
-export enum SellerLevel {
+export enum FreelancerLevel {
   NEW_SELLER = 'new_seller',
   LEVEL_1 = 'level_1',
   LEVEL_2 = 'level_2',
@@ -30,8 +30,8 @@ export class PortfolioItem {
 }
 const PortfolioItemSchema = SchemaFactory.createForClass(PortfolioItem);
 
-@Schema({ timestamps: true })
-export class SellerProfile {
+@Schema({ timestamps: true, collection: 'freelancerprofiles' })
+export class FreelancerProfile {
   @Prop({
     type: MongooseSchema.Types.ObjectId,
     ref: 'User',
@@ -48,9 +48,9 @@ export class SellerProfile {
   @Prop({ type: [String], default: [] }) skills: string[];
   @Prop({ type: [String], default: [] }) languages: string[];
 
-
-  // Seller level
-  @Prop({ enum: SellerLevel, default: SellerLevel.NEW_SELLER }) level: string;
+  // Freelancer level
+  @Prop({ enum: FreelancerLevel, default: FreelancerLevel.NEW_SELLER })
+  level: string;
 
   // Onboarding tracking (3-step gamified flow)
   @Prop({
@@ -131,6 +131,7 @@ export class SellerProfile {
     period: string;
     desc: string;
   }[];
+
   @Prop({
     type: [
       {
@@ -212,7 +213,8 @@ export class SellerProfile {
   deletionReason?: string;
 }
 
-export const SellerProfileSchema = SchemaFactory.createForClass(SellerProfile);
-SellerProfileSchema.index({ level: 1 });
-SellerProfileSchema.index({ level: 1, avgRating: -1 });
-SellerProfileSchema.index({ isAvailable: 1, availabilityStatus: 1 });
+export const FreelancerProfileSchema =
+  SchemaFactory.createForClass(FreelancerProfile);
+FreelancerProfileSchema.index({ level: 1 });
+FreelancerProfileSchema.index({ level: 1, avgRating: -1 });
+FreelancerProfileSchema.index({ isAvailable: 1, availabilityStatus: 1 });

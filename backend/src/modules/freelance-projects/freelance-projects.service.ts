@@ -253,7 +253,7 @@ export class FreelanceProjectsService {
         { $inc: { viewCount: 1 }, $set: { lastViewedAt: new Date() } },
         { new: true },
       )
-      .populate('clientId', 'firstName lastName avatar city bio employerData')
+      .populate('clientId', 'firstName lastName avatar city bio')
       .lean();
     if (!project) throw new NotFoundException('Project not found');
 
@@ -269,10 +269,8 @@ export class FreelanceProjectsService {
           .catch(() => null);
 
         if (typeof project.clientId === 'object') {
-          const companyName =
-            cp?.companyName || project.clientId.employerData?.companyName;
-          const companyLogo =
-            cp?.companyLogo || project.clientId.employerData?.companyLogo;
+          const companyName = cp?.companyName;
+          const companyLogo = cp?.companyLogo;
           if (companyName) project.clientId.companyName = companyName;
           if (companyLogo) project.clientId.companyLogo = companyLogo;
           if (cp?.location) project.clientId.location = cp.location;

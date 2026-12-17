@@ -52,11 +52,11 @@ export class ReportsController {
 
   /**
    * GET /reports
-   * Admin & Teacher. Optional query params: ?status=pending&type=post
+   * Admin only. Optional query params: ?status=pending&type=post
    */
   @Get()
   @UseGuards(RolesGuard)
-  @Roles('ADMIN', 'SUPER_ADMIN', 'TEACHER')
+  @Roles('ADMIN', 'SUPER_ADMIN')
   async getReports(
     @ReqUser() user: any,
     @Query('status') status?: string,
@@ -67,22 +67,22 @@ export class ReportsController {
 
   /**
    * GET /reports/stats
-   * Admin & Teacher summary statistics.
+   * Admin summary statistics.
    */
   @Get('stats')
   @UseGuards(RolesGuard)
-  @Roles('ADMIN', 'SUPER_ADMIN', 'TEACHER')
+  @Roles('ADMIN', 'SUPER_ADMIN')
   async getStats(@ReqUser() user: any) {
     return this.reportsService.getStats(user.userId, user.role);
   }
 
   /**
    * PATCH /reports/:id/status
-   * Admin & Teacher. Update report status.
+   * Admin only. Update report status.
    */
   @Patch(':id/status')
   @UseGuards(RolesGuard)
-  @Roles('ADMIN', 'SUPER_ADMIN', 'TEACHER')
+  @Roles('ADMIN', 'SUPER_ADMIN')
   async updateReportStatus(
     @Param('id') id: string,
     @Body('status') status: string,

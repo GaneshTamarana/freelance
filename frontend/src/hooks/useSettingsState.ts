@@ -308,11 +308,6 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
                 }
                 return acc;
             }, {}),
-            aiPreferences: {
-                careerSuggestions: advancedPrefs.aiGrammarSuggestions,
-                courseRecommendations: true,
-                learningInsights: true
-            }
         };
         taskList.push({ name: "Account Profile", run: () => apiClient.patch('/users/profile', userPayload) });
 

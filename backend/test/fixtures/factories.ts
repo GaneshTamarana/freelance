@@ -22,7 +22,7 @@ export function createUserProperties(overrides: any = {}) {
     email: encrypt(email),
     emailHash: blindIndex(email),
     password: hashedPassword,
-    roles: overrides.roles || ['STUDENT'],
+    roles: overrides.roles || ['USER'],
     isActive: overrides.isActive !== undefined ? overrides.isActive : true,
     ...restOverrides,
   };
