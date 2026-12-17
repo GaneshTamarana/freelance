@@ -127,14 +127,14 @@ export class EmailService {
                 </div>
 
                 <div style="text-align: center; margin-top: 20px; color: #888; font-size: 12px;">
-                    <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+                    <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
                 </div>
             </div>
         `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
         subject: `Payment Receipt - Order #${order._id.toString().slice(-6).toUpperCase()}`,
         html: html,
@@ -161,30 +161,30 @@ export class EmailService {
     const html = `
             <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6;">
                 <div style="background: linear-gradient(to right, #0066FF, #E056FD); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 24px;">Eduprova Team Access</h1>
+                    <h1 style="color: white; margin: 0; font-size: 24px;">FreelanceHub Team Access</h1>
                 </div>
                 <div style="padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 0 0 12px 12px;">
                     <p style="font-size: 16px;">Hello <strong>${userName}</strong>,</p>
-                    <p>This is an official notice that your account for <strong>${to}</strong> has been removed from the Eduprova team by an administrator.</p>
+                    <p>This is an official notice that your account for <strong>${to}</strong> has been removed from the FreelanceHub team by an administrator.</p>
                     <div style="background: #FFF2F2; border-left: 4px solid #FF4D4F; padding: 15px; margin: 20px 0;">
                         <p style="color: #666; font-size: 14px; margin: 0;">
                             <strong>Immediate Action Taken:</strong> Your account data has been permanently removed from our database, and your access to the dashboard has been revoked.
                         </p>
                     </div>
                     <p>If you believe this action was taken in error or if you have any questions, please contact your team administrator immediately.</p>
-                    <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova System Team</p>
+                    <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub System Team</p>
                 </div>
                 <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
-                    <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+                    <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
                 </div>
             </div>
         `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Admin" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Admin" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
-        subject: 'Account Removal Notice - Eduprova',
+        subject: 'Account Removal Notice - FreelanceHub',
         html: html,
       });
     } catch (error) {
@@ -232,11 +232,11 @@ export class EmailService {
             <body>
                 <div class="container">
                     <div class="header">
-                        <h1>🎓 Welcome to Eduprova</h1>
+                        <h1>🎓 Welcome to FreelanceHub</h1>
                     </div>
                     <div class="content">
                         <h2>You've been invited!</h2>
-                        <p>You have been invited to join Eduprova as <strong>${role}</strong>.</p>
+                        <p>You have been invited to join FreelanceHub as <strong>${role}</strong>.</p>
                         
                         <div class="info-box">
                             <strong>Your Role:</strong> ${roleDescriptions[role as keyof typeof roleDescriptions] || role}
@@ -257,7 +257,7 @@ export class EmailService {
                         </p>
                     </div>
                     <div class="footer">
-                        <p>© 2026 Eduprova. All rights reserved.</p>
+                        <p>© 2026 FreelanceHub. All rights reserved.</p>
                     </div>
                 </div>
             </body>
@@ -266,9 +266,9 @@ export class EmailService {
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Admin" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Admin" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
-        subject: `You're invited to join Eduprova as ${role}`,
+        subject: `You're invited to join FreelanceHub as ${role}`,
         html: html,
       });
     } catch (error) {
@@ -352,14 +352,14 @@ export class EmailService {
                 </div>
 
                 <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
-                    <p>© ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+                    <p>© ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
                 </div>
             </div>
         `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Meetings" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Meetings" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
         subject: `Meeting Invitation: ${meeting.title}`,
         html: html,
@@ -392,7 +392,7 @@ export class EmailService {
     const html = `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6;">
                 <div style="background: #111827; padding: 40px; text-align: center; border-radius: 16px 16px 0 0;">
-                    <h1 style="color: white; margin: 0; font-size: 24px; letter-spacing: -0.025em;">Eduprova Freelance</h1>
+                    <h1 style="color: white; margin: 0; font-size: 24px; letter-spacing: -0.025em;">FreelanceHub</h1>
                 </div>
                 
                 <div style="padding: 40px; background: #fff; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 16px 16px;">
@@ -418,7 +418,7 @@ export class EmailService {
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Freelance" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
         subject: `[Freelance] ${payload.title}`,
         html: html,
@@ -439,7 +439,7 @@ export class EmailService {
 
   async sendAdminNotificationInternal(subject: string, message: string) {
     const adminEmail =
-      this.configService.get('ADMIN_EMAIL') || 'admin@eduprova.com';
+      this.configService.get('ADMIN_EMAIL') || 'admin@freelancehub.com';
     const html = `
         <div style="font-family: sans-serif; padding: 20px;">
             <h2>System Notification: ${subject}</h2>
@@ -449,7 +449,7 @@ export class EmailService {
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova System" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub System" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: adminEmail,
         subject: `[System Notification] ${subject}`,
         html: html,
@@ -484,7 +484,7 @@ export class EmailService {
             <body>
                 <div class="container">
                     <div class="header">
-                        <h1>Eduprova</h1>
+                        <h1>FreelanceHub</h1>
                     </div>
                     <div class="content">
                         <h2>Reset your password</h2>
@@ -500,7 +500,7 @@ export class EmailService {
                         </p>
                     </div>
                     <div class="footer">
-                        <p>© ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+                        <p>© ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
                     </div>
                 </div>
             </body>
@@ -509,9 +509,9 @@ export class EmailService {
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to: to,
-        subject: 'Reset your Eduprova password',
+        subject: 'Reset your FreelanceHub password',
         html: html,
       });
       console.log(`Password reset email sent to ${to}`);
@@ -534,7 +534,7 @@ export class EmailService {
         </div>
         <div style="padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 0 0 12px 12px;">
           <p>Hello <strong>${fullName}</strong>,</p>
-          <p>Thank you for applying for recruiter verification for <strong>${company}</strong> on Eduprova.</p>
+          <p>Thank you for applying for recruiter verification for <strong>${company}</strong> on FreelanceHub.</p>
           <div style="background: #F8F9FF; border-left: 4px solid #1E62FF; padding: 15px; margin: 20px 0; border-radius: 6px;">
             <p style="margin: 0; font-size: 14px; color: #555;">
               <strong>Application Status:</strong> Under Review<br/>
@@ -542,20 +542,20 @@ export class EmailService {
             </p>
           </div>
           <p>Our team, assisted by automated credibility screening, is currently reviewing your credentials. You will receive an email as soon as a decision is made.</p>
-          <p>If you have any questions, feel free to reply to this email or contact support at <a href="mailto:support@eduprova.com" style="color: #1E62FF; text-decoration: none;">support@eduprova.com</a>.</p>
-          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova Team</p>
+          <p>If you have any questions, feel free to reply to this email or contact support at <a href="mailto:support@freelancehub.com" style="color: #1E62FF; text-decoration: none;">support@freelancehub.com</a>.</p>
+          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub Team</p>
         </div>
         <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
-        subject: "We've received your recruiter application — Eduprova",
+        subject: "We've received your recruiter application — FreelanceHub",
         html,
       });
       console.log(`Recruiter confirmation email sent to ${to}`);
@@ -575,25 +575,25 @@ export class EmailService {
         </div>
         <div style="padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 0 0 12px 12px;">
           <p>Hello,</p>
-          <p>Congratulations! Your recruiter application has been approved. You are now a verified recruiter on Eduprova.</p>
+          <p>Congratulations! Your recruiter application has been approved. You are now a verified recruiter on FreelanceHub.</p>
           <p>You now have full access to job posting, applicant tracking, and our recruiter dashboard tools.</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${frontendUrl}/dashboard/jobs" style="background: #22C55E; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Post Your First Job</a>
           </div>
           <p>Please review our <a href="${frontendUrl}/recruiter-guidelines" style="color: #22C55E; text-decoration: none;">Recruiter Code of Conduct and Job Posting Guidelines</a> to ensure a professional and safe environment for candidates.</p>
-          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova Team</p>
+          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub Team</p>
         </div>
         <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
-        subject: "🎉 You're now a verified recruiter on Eduprova",
+        subject: "🎉 You're now a verified recruiter on FreelanceHub",
         html,
       });
       console.log(`Recruiter approved email sent to ${to}`);
@@ -615,7 +615,7 @@ export class EmailService {
         </div>
         <div style="padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 0 0 12px 12px;">
           <p>Hello,</p>
-          <p>Thank you for your interest in posting jobs on Eduprova. We have completed the review of your recruiter verification application.</p>
+          <p>Thank you for your interest in posting jobs on FreelanceHub. We have completed the review of your recruiter verification application.</p>
           <p>Regrettably, your application was not approved at this time due to the following reason(s):</p>
           <div style="background: #FEF2F2; border-left: 4px solid #EF4444; padding: 15px; margin: 20px 0; border-radius: 6px; color: #991B1B;">
             <p style="margin: 0; font-size: 14px; font-weight: 500;">
@@ -627,20 +627,20 @@ export class EmailService {
               ? `<p>You will be eligible to reapply for recruiter verification after <strong>${reapplyDate}</strong>.</p>`
               : ''
           }
-          <p>If you believe this was an error, or if you can provide additional documentation, please contact our support team at <a href="mailto:support@eduprova.com" style="color: #EF4444; text-decoration: none;">support@eduprova.com</a>.</p>
-          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova Team</p>
+          <p>If you believe this was an error, or if you can provide additional documentation, please contact our support team at <a href="mailto:support@freelancehub.com" style="color: #EF4444; text-decoration: none;">support@freelancehub.com</a>.</p>
+          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub Team</p>
         </div>
         <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
-        subject: 'Update on your recruiter application — Eduprova',
+        subject: 'Update on your recruiter application — FreelanceHub',
         html,
       });
       console.log(`Recruiter rejection email sent to ${to}`);
@@ -712,17 +712,17 @@ export class EmailService {
             <a href="${this.configService.get('FRONTEND_URL') || 'http://localhost:3000'}/dashboard/jobs?tab=applied" style="background: #1E62FF; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">View Application</a>
           </div>
 
-          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova Team</p>
+          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub Team</p>
         </div>
         <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Jobs" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Jobs" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
         subject: `Application Update: ${statusLabel} - ${jobTitle} at ${company}`,
         html,
@@ -767,14 +767,14 @@ export class EmailService {
         </div>
         
         <div style="text-align: center; margin-top: 20px; color: #9ca3af; font-size: 12px;">
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Jobs" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Jobs" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
         subject: `Auto-Apply Summary - Applied to ${applied.length} Jobs`,
         html,
@@ -803,7 +803,7 @@ export class EmailService {
         </div>
         <div style="padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 0 0 12px 12px;">
           <p>Hello <strong>${userName}</strong>,</p>
-          <p>Thank you for submitting your <strong>${formattedType}</strong> verification request on Eduprova.</p>
+          <p>Thank you for submitting your <strong>${formattedType}</strong> verification request on FreelanceHub.</p>
           <p>After careful review of your application and submitted documents, we regret to inform you that your verification request has been <strong>rejected</strong>.</p>
           
           <div style="background: #FEF2F2; border-left: 4px solid #EF4444; padding: 15px; margin: 20px 0; border-radius: 6px; color: #991B1B;">
@@ -813,20 +813,20 @@ export class EmailService {
           </div>
           
           <p>Please review the requirements for your specific role and ensure all information is accurate and up to date. You are welcome to submit updated documents once the required changes have been made.</p>
-          <p>If you believe this was an error or need further assistance, please contact our support team at <a href="mailto:support@eduprova.com" style="color: #EF4444; text-decoration: none;">support@eduprova.com</a>.</p>
+          <p>If you believe this was an error or need further assistance, please contact our support team at <a href="mailto:support@freelancehub.com" style="color: #EF4444; text-decoration: none;">support@freelancehub.com</a>.</p>
           
-          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The Eduprova Verification Team</p>
+          <p style="margin-top: 30px; font-size: 14px; color: #888;">Best regards,<br>The FreelanceHub Verification Team</p>
         </div>
         <div style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
           <p>Rejected on: ${new Date().toLocaleDateString()}</p>
-          <p>&copy; ${new Date().getFullYear()} Eduprova. All rights reserved.</p>
+          <p>&copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.</p>
         </div>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Notifications" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Notifications" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
         subject: `Update on your ${formattedType} Verification Request`,
         html,
@@ -842,7 +842,7 @@ export class EmailService {
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; padding: 25px; border: 1px solid #e2e8f0; border-radius: 16px; background-color: #ffffff;">
         <div style="text-align: center; margin-bottom: 25px;">
-          <h2 style="color: #4f46e5; margin: 0; font-size: 24px; font-weight: 800;">Eduprova Platform</h2>
+          <h2 style="color: #4f46e5; margin: 0; font-size: 24px; font-weight: 800;">FreelanceHub Platform</h2>
           <p style="color: #64748b; font-size: 14px; margin-top: 4px;">Security Verification Code</p>
         </div>
         <div style="background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%); padding: 24px; border-radius: 14px; text-align: center; color: white;">
@@ -857,16 +857,16 @@ export class EmailService {
         </p>
         <hr style="border: none; border-top: 1px solid #f1f5f9; margin: 20px 0;" />
         <p style="color: #94a3b8; font-size: 11px; text-align: center; margin: 0;">
-          &copy; ${new Date().getFullYear()} Eduprova. All rights reserved.
+          &copy; ${new Date().getFullYear()} FreelanceHub. All rights reserved.
         </p>
       </div>
     `;
 
     try {
       await this.transporter.sendMail({
-        from: `"Eduprova Verification" <${this.configService.get('MAIL_USER') || 'noreply@eduprova.com'}>`,
+        from: `"FreelanceHub Verification" <${this.configService.get('MAIL_USER') || 'noreply@freelancehub.com'}>`,
         to,
-        subject: `${otp} is your Eduprova verification code`,
+        subject: `${otp} is your FreelanceHub verification code`,
         html,
       });
       console.log(`[EmailService] OTP email successfully sent via Nodemailer to ${to}`);

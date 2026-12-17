@@ -143,7 +143,7 @@ export default function DeliveryPreviewModal({ isOpen, onClose, url, fileName }:
 
                         {/* Footer Info */}
                         <div className="px-8 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] shrink-0">
-                            EDUPROVA SECURE VIEW • END-TO-END ENCRYPTED ASSETS
+                            FREELANCEHUB SECURE VIEW • END-TO-END ENCRYPTED ASSETS
                         </div>
                     </motion.div>
                 </div>

@@ -12,7 +12,6 @@ import { UserPreferences, UserPreferencesDocument } from '../../database/schemas
 import { CloudinaryService } from '../../infrastructure/storage/cloudinary.service.js';
 import { RedisService } from '../../infrastructure/redis/redis.service.js';
 import { blindIndex } from '../../shared/utils/encryption.util.js';
-import { SuggestionsService } from '../social/suggestions.service.js';
 import { UpdateMainProfileDto } from './dto/main-profile.dto.js';
 
 @Injectable()
@@ -25,7 +24,6 @@ export class MainProfileService {
     private readonly preferencesModel: Model<UserPreferencesDocument>,
     private readonly cloudinaryService: CloudinaryService,
     private readonly redisService: RedisService,
-    private readonly suggestionsService: SuggestionsService,
   ) {}
 
   async getMyProfile(userId: string): Promise<UserDocument> {
@@ -532,7 +530,6 @@ export class MainProfileService {
       user.emailHash
         ? this.redisService.del(`user:email:${user.emailHash}`)
         : Promise.resolve(),
-      this.suggestionsService.invalidateCache(id),
     ]).catch((err) =>
       this.logger.error(`Cache invalidation failed: ${err.message}`),
     );

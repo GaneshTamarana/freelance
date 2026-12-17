@@ -7,7 +7,7 @@ export default function EscrowAgreementPage() {
   return (
     <LegalShell
       title="Escrow & Milestone Agreement"
-      subtitle="This Escrow Agreement outlines the operational and financial procedures governing milestone pre-funding, review periods, dispute locks, and disbursement on EduProva Freelance."
+      subtitle="This Escrow Agreement outlines the operational and financial procedures governing milestone pre-funding, review periods, dispute locks, and disbursement on FreelanceHub."
       lastUpdated="August 25, 2026"
       version="2.4"
     >
@@ -17,7 +17,7 @@ export default function EscrowAgreementPage() {
           1. Purpose & Overview of Escrow
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
-          EduProva operates a milestone escrow holding system to ensure fair and risk-free transactions for both clients and freelancers. Client funds are deposited securely in escrow before project work begins, and released only upon satisfactory completion and review of deliverables.
+          FreelanceHub operates a milestone escrow holding system to ensure fair and risk-free transactions for both clients and freelancers. Client funds are deposited securely in escrow before project work begins, and released only upon satisfactory completion and review of deliverables.
         </p>
       </section>
 
@@ -57,7 +57,7 @@ export default function EscrowAgreementPage() {
           4. Escrow Locks During Formal Disputes
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
-          If either party files a dispute, the associated escrow balance is locked. Disputed funds remain securely held in escrow until resolved through mutual agreement or binding determination by EduProva mediation specialists.
+          If either party files a dispute, the associated escrow balance is locked. Disputed funds remain securely held in escrow until resolved through mutual agreement or binding determination by FreelanceHub mediation specialists.
         </p>
       </section>
 
@@ -67,7 +67,7 @@ export default function EscrowAgreementPage() {
           5. Taxes, Invoicing & Tax Deducted at Source (TDS)
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
-          EduProva complies with applicable tax regulations (including GST invoicing and Section 194-O TDS for Indian residents). Statutory withholding amounts are deducted upon disbursement and remitted to government authorities against the verified PAN on file.
+          FreelanceHub complies with applicable tax regulations (including GST invoicing and Section 194-O TDS for Indian residents). Statutory withholding amounts are deducted upon disbursement and remitted to government authorities against the verified PAN on file.
         </p>
       </section>
     </LegalShell>

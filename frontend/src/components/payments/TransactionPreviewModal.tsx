@@ -50,7 +50,7 @@ export async function downloadReceiptFile(item: TransactionData, type: 'transact
         : (item.status?.replace(/_/g, ' ').toUpperCase() || "OPEN");
 
     const receiptContent = `======================================================
-                 EDUPROVA PAYMENT RECEIPT
+                 FREELANCEHUB PAYMENT RECEIPT
 ======================================================
 Receipt Date:     ${dateFormatted}
 Transaction ID:   ${itemId}
@@ -62,23 +62,23 @@ DETAILS
 Description:      ${descStr}
 Amount:           ${amountStr}
 Currency:         INR (₹)
-Escrow Status:    Verified & Protected by EduProva Escrow
+Escrow Status:    Verified & Protected by FreelanceHub Escrow
 
 PAYOUT METHOD & ACCOUNT
 ------------------------------------------------------
-Linked Payout:    ${payoutAccount ? (payoutAccount.accountType === 'bank' ? `Bank Account (${payoutAccount.bankName || 'Linked Bank'})` : `UPI ID (${payoutAccount.upiId || payoutAccount.upi})`) : 'EduProva Escrow Wallet'}
+Linked Payout:    ${payoutAccount ? (payoutAccount.accountType === 'bank' ? `Bank Account (${payoutAccount.bankName || 'Linked Bank'})` : `UPI ID (${payoutAccount.upiId || payoutAccount.upi})`) : 'FreelanceHub Escrow Wallet'}
 Clearance:        5-Day Holding Period
 
 ======================================================
-Thank you for using EduProva Freelance Platform!
-Support: support@eduprova.com | https://eduprova.com
+Thank you for using FreelanceHub Platform!
+Support: support@freelancehub.com | https://freelancehub.com
 ======================================================`;
 
     const blob = new Blob([receiptContent], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `EduProva_Receipt_${itemId}.txt`;
+    link.download = `FreelanceHub_Receipt_${itemId}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -168,7 +168,7 @@ export default function ComposeMessageModal({
                                         }`}
                                     />
                                     <p className="text-[11px] text-slate-500 dark:text-zinc-400 flex items-start gap-1 mt-1 leading-normal">
-                                        💡 <span>To protect your payments, keep communication and contract milestones on EduProva. Contact details can be shared after a project starts.</span>
+                                        💡 <span>To protect your payments, keep communication and contract milestones on FreelanceHub. Contact details can be shared after a project starts.</span>
                                     </p>
                                 </div>
 

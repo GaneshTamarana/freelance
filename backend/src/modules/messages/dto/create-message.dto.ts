@@ -145,26 +145,6 @@ export class CreateMessageDto {
 
   @IsString()
   @IsOptional()
-  doodleUrl?: string;
-
-  @IsNotEmpty()
-  @IsOptional()
-  canvasWidth?: number;
-
-  @IsNotEmpty()
-  @IsOptional()
-  canvasHeight?: number;
-
-  @IsNumber()
-  @IsOptional()
-  doodleScrollOffset?: number;
-
-  @IsArray()
-  @IsOptional()
-  strokes?: any[];
-
-  @IsString()
-  @IsOptional()
   callType?: 'video' | 'voice';
 
   @IsString()

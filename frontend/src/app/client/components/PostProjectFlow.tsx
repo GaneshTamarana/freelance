@@ -1052,7 +1052,7 @@ export default function PostProjectFlow() {
 
                 {/* Page Footer */}
                 <div className="mt-8 mb-4 flex flex-col sm:flex-row items-center justify-between text-[11px] font-medium text-slate-400 w-full px-2">
-                    <span>© 2024 EduProva. All rights reserved.</span>
+                    <span>© 2024 FreelanceHub. All rights reserved.</span>
                     <div className="flex items-center gap-3 mt-3 sm:mt-0">
                         <a href="#" className="hover:text-slate-600 transition-colors">Help Center</a>
                         <span>&middot;</span>

@@ -16,7 +16,7 @@ export default function CTASection() {
               Ready to get the work done?
             </h2>
             <p className="text-[14px] sm:text-[16px] lg:text-[17px] text-white/80 leading-relaxed mb-8 sm:mb-10 max-w-[600px] mx-auto px-2">
-              Join 50,000+ clients who trust EduProva to deliver quality work — on time, on budget, with zero upfront risk.
+              Join 50,000+ clients who trust FreelanceHub to deliver quality work — on time, on budget, with zero upfront risk.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <Link

@@ -509,7 +509,7 @@ export default function MarketplaceHome() {
                   TRUST & GUARANTEE
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-zinc-50 font-plus-jakarta tracking-tight leading-tight">
-                  Why Hire on EduProva Freelance?
+                  Why Hire on FreelanceHub?
                 </h2>
                 <p className="text-xs sm:text-sm font-normal text-slate-500 dark:text-zinc-400 max-w-xl mt-2 leading-relaxed">
                   Everything you need to hire top freelancers with complete confidence, transparent pricing, and escrow protection.

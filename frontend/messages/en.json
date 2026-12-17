@@ -2,7 +2,7 @@
   "settings": {
     "appearance": {
       "title": "Appearance & Media",
-      "subtitle": "Customize how Eduprova looks and works for you.",
+      "subtitle": "Customize how FreelanceHub looks and works for you.",
       "interfaceTheme": "Interface Theme",
       "light": "Light",
       "dark": "Dark",
@@ -64,7 +64,7 @@
       "city": "City",
       "state": "State / Region",
       "pinCode": "Pin Code / Zip",
-      "bioTitle": "Eduprova General Bio",
+      "bioTitle": "FreelanceHub General Bio",
       "bioSubtitle": "Used for your social profile, certificates, and course community.",
       "bioPlaceholder": "Share a bit about yourself for the community...",
       "cancel": "Cancel",
@@ -152,7 +152,7 @@
       "public": "Public",
       "connections": "Connections",
       "private": "Private",
-      "publicDesc": "Public profiles are visible to everyone, including people off Eduprova.",
+      "publicDesc": "Public profiles are visible to everyone, including people off FreelanceHub.",
       "settings": "Privacy Settings & Preferences",
       "showCourses": "Show my courses on profile",
       "showCertificates": "Show my certificates",
@@ -554,7 +554,7 @@
       "communities": "Communities"
     },
     "emptyStates": {
-      "all": "Activity from across Eduprova will appear here.",
+      "all": "Activity from across FreelanceHub will appear here.",
       "social": "New followers and mentions will show up here.",
       "posts": "Likes, comments and shares on your posts appear here.",
       "comments": "Comments on your posts and replies to your comments appear here.",
@@ -913,7 +913,7 @@
     "tabPractice": "PRACTICE",
     "tabNotes": "NOTES",
     "tabResources": "RESOURCES",
-    "eduprovaAssistant": "Eduprova Assistant",
+    "eduprovaAssistant": "FreelanceHub Assistant",
     "aiAssistant": "AI Assistant",
     "noQuestionsYet": "No questions yet",
     "askFirstDoubt": "Ask your first doubt above to get started!",
@@ -1263,7 +1263,7 @@
       "connect_with_us": "Connect With Us",
       "privacy_policy": "Privacy Policy",
       "terms_of_service": "Terms of Service",
-      "copyright": "© {year} EduProva. All rights reserved."
+      "copyright": "© {year} FreelanceHub. All rights reserved."
     }
   },
   "ai_tools": {

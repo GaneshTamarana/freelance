@@ -484,7 +484,7 @@ export default function GigsManagementPage() {
                         <p className="text-body-sm text-slate-500 dark:text-zinc-400 font-medium max-w-md mt-1 mb-6">
                             {search || statusFilter !== "All"
                                 ? "Try adjusting your search terms or status filters to find your service offering."
-                                : "Start offering your skills to clients worldwide by publishing your first gig on EduProva."}
+                                : "Start offering your skills to clients worldwide by publishing your first gig on FreelanceHub."}
                         </p>
                         <button
                             onClick={() => router.push("/seller/create-gig")}

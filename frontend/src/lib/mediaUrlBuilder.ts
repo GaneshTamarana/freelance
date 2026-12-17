@@ -1,5 +1,5 @@
 /**
- * Cloudinary Media URL Builder for Eduprova
+ * Cloudinary Media URL Builder for FreelanceHub
  * Handles transformation and delivery for Images, Videos, and PDFs.
  * 
  * FIX: Robust parser that handles optional transformations and versions.

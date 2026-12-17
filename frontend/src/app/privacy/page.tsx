@@ -7,7 +7,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalShell
       title="Privacy Policy"
-      subtitle="This Privacy Policy explains how EduProva Freelance collects, uses, protects, and discloses your personal, transactional, and collaborative information when using our platform and services."
+      subtitle="This Privacy Policy explains how FreelanceHub collects, uses, protects, and discloses your personal, transactional, and collaborative information when using our platform and services."
       lastUpdated="August 25, 2026"
       version="2.4"
     >
@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           1. Data Controller & Scope
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
-          EduProva Freelance Inc. operates as the Data Controller responsible for your personal information collected through the platform. This policy applies to all clients, freelancers, agency representatives, and visitors interacting with our web applications and mobile experiences.
+          FreelanceHub Inc. operates as the Data Controller responsible for your personal information collected through the platform. This policy applies to all clients, freelancers, agency representatives, and visitors interacting with our web applications and mobile experiences.
         </p>
       </section>
 
@@ -98,7 +98,7 @@ export default function PrivacyPolicyPage() {
           7. Contact Information & Data Protection Officer
         </h2>
         <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-zinc-300">
-          If you have questions about this policy or wish to exercise your data privacy rights, please contact our Data Protection Officer at <strong>privacy@eduprova.com</strong>.
+          If you have questions about this policy or wish to exercise your data privacy rights, please contact our Data Protection Officer at <strong>privacy@freelancehub.com</strong>.
         </p>
       </section>
     </LegalShell>

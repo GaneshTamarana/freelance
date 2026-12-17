@@ -2,7 +2,7 @@
   "settings": {
     "appearance": {
       "title": "Appearance & Media",
-      "subtitle": "Customize how Eduprova looks and works for you.",
+      "subtitle": "Customize how FreelanceHub looks and works for you.",
       "interfaceTheme": "Interface Theme",
       "light": "Light",
       "dark": "Dark",
@@ -30,7 +30,7 @@
       "city": "City",
       "state": "State / Region",
       "pinCode": "Pin Code / Zip",
-      "bioTitle": "Eduprova General Bio",
+      "bioTitle": "FreelanceHub General Bio",
       "bioSubtitle": "Used for your social profile, certificates, and course community.",
       "bioPlaceholder": "Share a bit about yourself for the community...",
       "cancel": "Cancel",
@@ -118,7 +118,7 @@
       "public": "Public",
       "connections": "Connections",
       "private": "Private",
-      "publicDesc": "Public profiles are visible to everyone, including people off Eduprova.",
+      "publicDesc": "Public profiles are visible to everyone, including people off FreelanceHub.",
       "settings": "Privacy Settings & Preferences",
       "showCourses": "Show my courses on profile",
       "showCertificates": "Show my certificates",
@@ -574,7 +574,7 @@
       "communities": "Communitys"
     },
     "emptyStates": {
-      "all": "Aktivitäten aus ganz Eduprova werden hier angezeigt.",
+      "all": "Aktivitäten aus ganz FreelanceHub werden hier angezeigt.",
       "social": "Neue Follower und Erwähnungen werden hier angezeigt.",
       "posts": "Likes, Kommentare und Shares deiner Beiträge erscheinen hier.",
       "comments": "Kommentare zu deinen Beiträgen und Antworten auf deine Kommentare erscheinen hier.",

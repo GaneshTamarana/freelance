@@ -45,7 +45,7 @@ export function AdvancedInsights({ analytics, ordersData, gigs = [] }: AdvancedI
         if (avgRating >= 4.5 && completedOrders > 0) {
             list.push({
                 title: `Strong Quality Rating: ${avgRating.toFixed(1)} ★`,
-                desc: `Your verified client rating is in top standing. High-rated sellers receive priority placement in the Eduprova marketplace search rankings.`,
+                desc: `Your verified client rating is in top standing. High-rated sellers receive priority placement in the FreelanceHub marketplace search rankings.`,
                 type: "quality",
                 icon: Star,
             });

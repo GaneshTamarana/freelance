@@ -139,7 +139,7 @@ export default function EscrowCheckoutModal({ isOpen, onClose, item, onSuccess }
                     key: sessionData.key_id,
                     amount: sessionData.amount,
                     currency: sessionData.currency || "INR",
-                    name: "Eduprova Freelance",
+                    name: "FreelanceHub",
                     description: `Escrow Funding: ${sessionData.description || item.title}`,
                     order_id: sessionData.id,
                     handler: async (response: any) => {
@@ -202,7 +202,7 @@ export default function EscrowCheckoutModal({ isOpen, onClose, item, onSuccess }
                     key: sessionData.key_id,
                     amount: sessionData.amount,
                     currency: sessionData.currency || "INR",
-                    name: "Eduprova Freelance",
+                    name: "FreelanceHub",
                     description: sessionData.description || `Hire: ${item.title}`,
                     order_id: sessionData.id,
                     config: { display: { defaultBlock: 'card' } },
@@ -401,7 +401,7 @@ export default function EscrowCheckoutModal({ isOpen, onClose, item, onSuccess }
                             <div className="space-y-0.5">
                                 <h4 className="text-xs font-bold">100% Escrow Protection Guarantee</h4>
                                 <p className="text-[11px] leading-relaxed text-emerald-800/90 dark:text-emerald-300/90 font-medium">
-                                    Your funds are securely held in Eduprova Escrow. The freelancer is only paid after you review and approve the final completed deliverables.
+                                    Your funds are securely held in FreelanceHub Escrow. The freelancer is only paid after you review and approve the final completed deliverables.
                                 </p>
                             </div>
                         </div>
@@ -415,7 +415,7 @@ export default function EscrowCheckoutModal({ isOpen, onClose, item, onSuccess }
                                 className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 cursor-pointer mt-0.5 shrink-0 transition-all"
                             />
                             <span className="text-xs font-medium text-slate-600 dark:text-zinc-300 group-hover:text-slate-900 dark:group-hover:text-zinc-100 leading-normal transition-colors">
-                                I agree to the <span className="font-bold text-blue-600 dark:text-blue-400 underline decoration-blue-200">Freelance Contract</span>, full IP & Work Ownership transfer upon deliverable approval, and Eduprova Escrow Terms.
+                                I agree to the <span className="font-bold text-blue-600 dark:text-blue-400 underline decoration-blue-200">Freelance Contract</span>, full IP & Work Ownership transfer upon deliverable approval, and FreelanceHub Escrow Terms.
                             </span>
                         </label>
                     </div>

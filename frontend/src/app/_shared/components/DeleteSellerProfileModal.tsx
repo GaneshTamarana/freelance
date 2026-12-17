@@ -133,7 +133,7 @@ export default function DeleteSellerProfileModal({
                 <div>
                   <p className="text-xs font-bold text-slate-900 dark:text-zinc-100">Account Safety Guaranteed</p>
                   <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-                    Your Client profile and primary EduProva credentials remain fully accessible and operational.
+                    Your Client profile and primary FreelanceHub credentials remain fully accessible and operational.
                   </p>
                 </div>
               </div>
@@ -198,7 +198,7 @@ export default function DeleteSellerProfileModal({
             <div className="bg-slate-50 dark:bg-zinc-950/60 rounded-2xl p-3.5 border border-slate-100 dark:border-zinc-800 space-y-2 text-xs font-semibold">
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 size={14} className="shrink-0" />
-                <span>Main EduProva account & login remain 100% active</span>
+                <span>Main FreelanceHub account & login remain 100% active</span>
               </div>
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 size={14} className="shrink-0" />

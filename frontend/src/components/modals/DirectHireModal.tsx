@@ -226,7 +226,7 @@ export default function DirectHireModal({
 **Scope of Work & Deliverables:**
 ${customRequirements.trim()}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-*Sent via EduProva Direct Hire. Please review the brief and send a bound contract offer.*`;
+*Sent via FreelanceHub Direct Hire. Please review the brief and send a bound contract offer.*`;
 
             await apiClient.post("/messages", {
                 conversationId,
@@ -458,7 +458,7 @@ ${customRequirements.trim()}
                                             required
                                         />
                                         <p className="text-[11px] text-slate-400 mt-1">
-                                            This brief will be frozen into Section 1.0 of your official EduProva Statement of Work.
+                                            This brief will be frozen into Section 1.0 of your official FreelanceHub Statement of Work.
                                         </p>
                                     </div>
 
@@ -566,7 +566,7 @@ ${customRequirements.trim()}
                                     <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
                                     <div>
                                         <span className="font-bold text-slate-800 dark:text-zinc-200 block">
-                                            EduProva Escrow & Legal Protection
+                                            FreelanceHub Escrow & Legal Protection
                                         </span>
                                         <span className="text-[11px] text-slate-500 dark:text-zinc-400">
                                             Funds are safely locked in escrow and only released upon your delivery approval.

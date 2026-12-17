@@ -67,7 +67,7 @@ function ClientPaymentsPageContent() {
             : (item.status?.replace(/_/g, ' ').toUpperCase() || "OPEN");
 
         const receiptContent = `======================================================
-                 EDUPROVA PAYMENT RECEIPT
+                 FREELANCEHUB PAYMENT RECEIPT
 ======================================================
 Receipt Date:     ${dateFormatted}
 Transaction ID:   ${itemId}
@@ -79,11 +79,11 @@ DETAILS
 Description:      ${descStr}
 Amount:           ${amountStr}
 Currency:         INR (₹)
-Escrow Status:    Verified & Protected by EduProva Escrow
+Escrow Status:    Verified & Protected by FreelanceHub Escrow
 
 ======================================================
-Thank you for using EduProva Freelance Platform!
-Support: support@eduprova.com | https://eduprova.com
+Thank you for using FreelanceHub Platform!
+Support: support@freelancehub.com | https://freelancehub.com
 ======================================================`;
 
         const blob = new Blob([receiptContent], { type: 'text/plain;charset=utf-8' });
@@ -999,7 +999,7 @@ Support: support@eduprova.com | https://eduprova.com
                                 </div>
                                 <div className="space-y-4">
                                     {[
-                                        { icon: <CheckCircle2 size={14} className="text-emerald-500" />, title: 'Accuracy Check', desc: 'Ensure your UPI ID or Bank details are 100% accurate. Eduprova is not responsible for funds sent to incorrect accounts provided by you.' },
+                                        { icon: <CheckCircle2 size={14} className="text-emerald-500" />, title: 'Accuracy Check', desc: 'Ensure your UPI ID or Bank details are 100% accurate. FreelanceHub is not responsible for funds sent to incorrect accounts provided by you.' },
                                         { icon: <Clock size={14} className="text-brand-primary" />, title: 'Processing Time', desc: 'Refunds are typically processed within 24 hours, but can take up to 3–5 business days to reflect in your bank statement.' },
                                         { icon: <AlertTriangle size={14} className="text-rose-500" />, title: 'Irreversible Action', desc: 'Once a refund is initiated to the stored account, it cannot be reversed. Always keep your primary refund account up to date.' },
                                     ].map(item => (
@@ -1427,7 +1427,7 @@ function FreelanceCheckoutInner() {
                                                     {agreedToTerms && <Check size={14} strokeWidth={3} className="text-white" />}
                                                 </button>
                                                 <p className="text-xs font-medium text-slate-600 dark:text-zinc-400 leading-relaxed">
-                                                    I agree to Eduprova&apos;s <Link href="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer hover:underline">Terms of Service</Link> and confirm my project brief is accurate.
+                                                    I agree to FreelanceHub&apos;s <Link href="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer hover:underline">Terms of Service</Link> and confirm my project brief is accurate.
                                                 </p>
                                             </div>
                                             {errors.terms && <span className="text-xs font-bold text-rose-500 flex items-center gap-1 mt-2 absolute -bottom-5"><AlertCircle size={11} />{errors.terms}</span>}

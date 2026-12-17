@@ -253,7 +253,7 @@ export default function ProjectDetailsModal({ isOpen, onClose, project, onPropos
                                         {/* Security Verification */}
                                         <div className="bg-gradient-to-br from-indigo-700 to-indigo-900 rounded-xl p-5 text-white space-y-3 shadow">
                                             <Award size={24} className="opacity-50" />
-                                            <h4 className="text-[9px] font-bold uppercase tracking-wider">Eduprova Protected</h4>
+                                            <h4 className="text-[9px] font-bold uppercase tracking-wider">FreelanceHub Protected</h4>
                                             <p className="text-[10px] font-medium leading-relaxed text-indigo-100/70">
                                                 Funds for this project will be held in escrow. Work with confidence knowing your payment is secured.
                                             </p>

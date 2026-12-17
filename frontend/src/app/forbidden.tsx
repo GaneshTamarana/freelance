@@ -29,7 +29,7 @@ export default function ForbiddenPage() {
         <div className="mt-5 p-4 bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/30 rounded-xl text-left flex items-start gap-3">
           <ShieldCheck size={18} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed font-medium">
-            Eduprova enforces strict Zero-Trust resource isolation. If you believe this is in error, ensure you are logged into the correct authorized account.
+            FreelanceHub enforces strict Zero-Trust resource isolation. If you believe this is in error, ensure you are logged into the correct authorized account.
           </p>
         </div>
 

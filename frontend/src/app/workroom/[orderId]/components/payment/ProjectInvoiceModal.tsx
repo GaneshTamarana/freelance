@@ -85,7 +85,7 @@ export default function ProjectInvoiceModal({
                                 {/* Brand & Title */}
                                 <div className="flex justify-between items-start">
                                     <div className="space-y-4">
-                                        <img src="/eduprova.png" alt="EduProva Logo" className="h-10 object-contain" />
+                                        <img src="/freelancehub-logo.svg" alt="FreelanceHub Logo" className="h-10 object-contain" />
                                         <div className="space-y-1">
                                             <h1 className="text-4xl font-black text-[#0A1F44] tracking-tighter leading-none">OFFICIAL INVOICE</h1>
                                             <p className="text-gray-400 font-medium tracking-tight">Project: {projectTitle}</p>
@@ -183,7 +183,7 @@ export default function ProjectInvoiceModal({
                                 <div className="pt-12 text-center space-y-2 pb-8">
                                     <p className="text-[9px] font-bold text-gray-300 uppercase tracking-widest leading-loose">
                                         This is a computer-generated invoice and does not require a physical signature.<br />
-                                        EduProva acts as the escrow mediator for this freelance engagement.<br />
+                                        FreelanceHub acts as the escrow mediator for this freelance engagement.<br />
                                         Intellectual property rights are transferred upon final payment release.
                                     </p>
                                 </div>

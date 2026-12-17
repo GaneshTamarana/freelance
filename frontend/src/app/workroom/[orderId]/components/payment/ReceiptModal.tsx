@@ -83,7 +83,7 @@ export default function ReceiptModal({ order, paymentInfo, onClose, autoDownload
             const pdfHeight = (img.height * pdfWidth) / img.width;
             
             pdf.addImage(dataUrl, "PNG", 0, 0, pdfWidth, pdfHeight, undefined, 'FAST');
-            pdf.save(`EduProva-Receipt-${order.orderId.substring(0, 8)}.pdf`);
+            pdf.save(`FreelanceHub-Receipt-${order.orderId.substring(0, 8)}.pdf`);
         } catch (error) {
             console.error("Receipt generation failed:", error);
         } finally {
@@ -100,7 +100,7 @@ export default function ReceiptModal({ order, paymentInfo, onClose, autoDownload
                     className="w-full max-w-[540px] relative bg-white rounded-[24px] sm:rounded-[32px] shadow-[0px_50px_100px_-20px_rgba(0,0,0,0.08)] border border-slate-100 backdrop-blur-[10px] overflow-hidden"
                 >
                     <div ref={receiptRef} className="w-full relative bg-white pb-3 sm:pb-6">
-                        {/* EduProva Logo Bookmark - Top Left */}
+                        {/* FreelanceHub Logo Bookmark - Top Left */}
                         <div 
                             className="absolute top-0 left-6 sm:left-10 bg-[#0A1F44] rounded-b-xl sm:rounded-b-2xl flex items-center justify-center shadow-xl z-20 overflow-hidden"
                             style={isMobile ? {
@@ -117,8 +117,8 @@ export default function ReceiptModal({ order, paymentInfo, onClose, autoDownload
                                 style={isMobile ? { width: '24px', height: '24px' } : { width: '40px', height: '40px' }}
                             >
                                 <NextImage 
-                                    src="/eduprovaE.png" 
-                                    alt="Eduprova" 
+                                    src="/freelancehub-icon.png" 
+                                    alt="FreelanceHub" 
                                     fill
                                     className="object-contain"
                                 />
@@ -342,7 +342,7 @@ export default function ReceiptModal({ order, paymentInfo, onClose, autoDownload
                                 className="text-slate-500 font-bold font-['Manrope'] leading-relaxed tracking-normal"
                                 style={isMobile ? { fontSize: '8px' } : { fontSize: '13px' }}
                             >
-                                This document serves as an official proof of payment and project completion through the EduProva freelance platform.
+                                This document serves as an official proof of payment and project completion through the FreelanceHub platform.
                             </p>
                         </div>
                     </div>

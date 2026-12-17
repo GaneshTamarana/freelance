@@ -8,8 +8,6 @@ export enum MessageType {
   SYSTEM = 'system',
   STORY_REPLY = 'story_reply',
   MEETING_INVITE = 'meeting_invite',
-  VOICE = 'voice',
-  DOODLE = 'doodle',
   POST_SHARE = 'post_share',
   COURSE_SHARE = 'course_share',
   JOB_SHARE = 'job_share',
@@ -129,29 +127,9 @@ export class Message extends Document {
 
   @Prop({ type: String })
   storyThumbnail?: string;
-  @Prop({ type: String })
-  audioUrl?: string;
 
   @Prop({ type: Number })
   duration?: number;
-
-  @Prop({ type: [Number], default: undefined })
-  waveform?: number[];
-
-  @Prop({ type: String })
-  doodleUrl?: string;
-
-  @Prop({ type: Number })
-  canvasWidth?: number;
-
-  @Prop({ type: Number })
-  canvasHeight?: number;
-
-  @Prop({ type: Number })
-  doodleScrollOffset?: number;
-
-  @Prop({ type: [MongooseSchema.Types.Mixed], default: undefined })
-  strokes?: any[];
 
   @Prop({ type: [MessageReactionSchema], default: [] })
   reactions: MessageReaction[];

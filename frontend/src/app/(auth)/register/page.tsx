@@ -328,7 +328,7 @@ function RegisterContent() {
                     Create your account 🚀
                 </h2>
                 <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-5">
-                    Join EduProva to post projects, hire talent, or offer your freelance services.
+                    Join FreelanceHub to post projects, hire talent, or offer your freelance services.
                 </p>
 
                 {/* Social Login Buttons */}

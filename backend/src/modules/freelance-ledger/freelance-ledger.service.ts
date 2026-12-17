@@ -511,7 +511,7 @@ export class FreelanceLedgerService {
           purpose: 'payout',
           queue_if_low_balance: true,
           reference_id: withdrawalId, // Internal tracking ID
-          narration: 'Eduprova earnings withdrawal',
+          narration: 'FreelanceHub earnings withdrawal',
         },
         { headers },
       );

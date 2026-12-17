@@ -70,7 +70,7 @@ export default function PlatformSection() {
             One platform, built for both sides
           </h2>
           <p className="text-slate-500 dark:text-zinc-400 max-w-lg mx-auto text-[14px] sm:text-[16px] px-4">
-            Whether you need expert help or you are the expert — EduProva works for you.
+            Whether you need expert help or you are the expert — FreelanceHub works for you.
           </p>
         </div>
 

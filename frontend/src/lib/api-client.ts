@@ -10,7 +10,7 @@ export const getBaseUrl = () => {
         const isProdDomain = !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1');
 
         if (isProdDomain && isLocal) {
-            console.warn('[EduProva API] NEXT_PUBLIC_API_URL is missing or local. Routing via Frontend Proxy.');
+            console.warn('[FreelanceHub API] NEXT_PUBLIC_API_URL is missing or local. Routing via Frontend Proxy.');
             const pathPrefix = window.location.pathname.startsWith('/freelance') ? '/freelance' : '';
             return `${pathPrefix}/api`;
         }

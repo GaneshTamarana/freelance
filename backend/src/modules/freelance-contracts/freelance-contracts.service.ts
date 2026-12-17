@@ -114,10 +114,10 @@ export class FreelanceContractsService {
         amount: price,
         currency: 'INR',
         direction: 'DEBIT',
-        provider: 'EDUPROVA_ESCROW',
+        provider: 'FREELANCEHUB_ESCROW',
         idempotencyKey: `hold_${contractNumber}`,
         createdAt: new Date(),
-        metadata: { custody: 'Eduprova Banking Vault' }
+        metadata: { custody: 'FreelanceHub Banking Vault' }
       }
     ];
 
@@ -211,7 +211,7 @@ export class FreelanceContractsService {
               amount: 15000,
               currency: 'INR',
               direction: 'DEBIT',
-              provider: 'EDUPROVA_ESCROW',
+              provider: 'FREELANCEHUB_ESCROW',
               createdAt: new Date(),
             }
           ],
@@ -275,7 +275,7 @@ export class FreelanceContractsService {
               amount: 35000,
               currency: 'INR',
               direction: 'CREDIT',
-              provider: 'EDUPROVA_ESCROW',
+              provider: 'FREELANCEHUB_ESCROW',
               createdAt: new Date('2026-07-20'),
             }
           ],
@@ -519,10 +519,10 @@ export class FreelanceContractsService {
         amount: dto.priceDelta,
         currency: 'INR',
         direction: 'DEBIT',
-        provider: 'EDUPROVA_ESCROW',
+        provider: 'FREELANCEHUB_ESCROW',
         idempotencyKey: `hold_amendment_${amendmentNumber}`,
         createdAt: new Date(),
-        metadata: { amendmentNumber, custody: 'Eduprova Banking Vault' }
+        metadata: { amendmentNumber, custody: 'FreelanceHub Banking Vault' }
       } as any);
     }
 

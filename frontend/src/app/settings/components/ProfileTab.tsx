@@ -34,7 +34,7 @@ export function ProfileTab({ state }: ProfileTabProps) {
     const isSellerMode = state?.mode === "seller" || pathname?.startsWith("/seller");
     const editUrl = isSellerMode ? "/seller/profile" : "/client/profile/edit";
 
-    const currentOrigin = typeof window !== "undefined" ? window.location.origin : "https://eduprova.com";
+    const currentOrigin = typeof window !== "undefined" ? window.location.origin : "https://freelancehub.com";
     const userId = (session?.user as any)?.id || (session?.user as any)?._id || (session?.user as any)?.username || "me";
     const profileType = isSellerMode ? "seller" : "client";
     const fullProfileUrl = `${currentOrigin}/profile/${profileType}/${userId}`;

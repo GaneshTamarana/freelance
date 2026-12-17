@@ -274,7 +274,7 @@ export default function HireSellerPage() {
 **Scope of Work & Deliverables:**
 ${customRequirements.trim()}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-*Sent via EduProva Direct Hire. Please review the brief and send a bound contract offer.*`;
+*Sent via FreelanceHub Direct Hire. Please review the brief and send a bound contract offer.*`;
 
             await apiClient.post("/messages", {
                 conversationId,
@@ -797,11 +797,11 @@ ${customRequirements.trim()}
                             </p>
                         </div>
 
-                        {/* EduProva Escrow & Legal Security Box */}
+                        {/* FreelanceHub Escrow & Legal Security Box */}
                         <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-3.5">
                             <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-body-sm">
                                 <ShieldCheck size={18} />
-                                <span>EduProva Escrow & Legal Protection</span>
+                                <span>FreelanceHub Escrow & Legal Protection</span>
                             </div>
 
                             <ul className="space-y-2.5 text-caption text-slate-600 dark:text-zinc-300 font-medium">

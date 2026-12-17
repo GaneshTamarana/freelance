@@ -11,6 +11,7 @@ import SellerProfileDropdown from "./SellerProfileDropdown";
 import SellerWorkspaceMobileMenu from "./SellerWorkspaceMobileMenu";
 import NotificationDrawer from "@/app/_shared/components/navigation/NotificationDrawer";
 import { useNotifications } from "@/hooks/freelance/useNotifications";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 interface SellerWorkspaceHeaderProps {
     isOnboarding?: boolean;
@@ -67,9 +68,7 @@ export default function SellerWorkspaceHeader({ isOnboarding = false }: SellerWo
                             }
                         }}
                     >
-                        <span className="text-lg sm:text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 leading-none">
-                            EduProva
-                        </span>
+                        <FreelanceHubLogo size="sm" />
                         <span className="hidden sm:inline-flex items-center justify-center text-xs font-semibold tracking-normal text-slate-500 dark:text-zinc-400 px-2.5 py-0.5 rounded-md border border-slate-200/80 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900 leading-none my-auto">
                             Experts
                         </span>

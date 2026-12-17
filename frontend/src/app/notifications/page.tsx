@@ -241,7 +241,7 @@ export default function NotificationsPage() {
             _id: 'mock-7',
             type: 'info',
             title: 'System Update Completed',
-            message: 'Eduprova platform has been upgraded to support Next.js 14 optimizations.',
+            message: 'FreelanceHub platform has been upgraded to support Next.js 14 optimizations.',
             isRead: true,
             createdAt: new Date(Date.now() - 5 * 24 * 3600 * 1000).toISOString(), // Past Week
             link: '#'

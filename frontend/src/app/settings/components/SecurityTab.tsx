@@ -55,7 +55,7 @@ export function SecurityTab({ state }: SecurityTabProps) {
                 <div className="p-4 bg-slate-50 dark:bg-zinc-950 border border-slate-100 dark:border-zinc-800 rounded-[9px] space-y-3">
                     <div>
                         <h4 className="text-sm font-bold text-slate-900 dark:text-zinc-100">Active Sessions & Devices</h4>
-                        <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium mt-0.5">Manage devices currently logged into your Eduprova account.</p>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 font-medium mt-0.5">Manage devices currently logged into your FreelanceHub account.</p>
                     </div>
                     <div className="divide-y divide-slate-200 dark:divide-zinc-800">
                         {securityPrefs.devices.length > 0 ? (

@@ -289,7 +289,7 @@ export default function ProjectDetailsDrawer({
                       {isCompleted 
                         ? "Milestone review accepted. All escrow funds have been disbursed to the contractor."
                         : isEscrowFunded 
-                        ? "100% of project funds are held securely in EduProva Escrow. Funds are only released after client approval."
+                        ? "100% of project funds are held securely in FreelanceHub Escrow. Funds are only released after client approval."
                         : "Escrow payment is required before the contractor begins official delivery work."}
                     </p>
                   </div>
@@ -360,7 +360,7 @@ export default function ProjectDetailsDrawer({
                         <span>Dispute Mediation Support</span>
                       </div>
                       <p className="text-[11.5px] text-slate-600 dark:text-zinc-400 leading-relaxed font-medium">
-                        If a disagreement occurs regarding project scope, either party can raise a dispute to freeze escrow funds and involve EduProva resolution staff.
+                        If a disagreement occurs regarding project scope, either party can raise a dispute to freeze escrow funds and involve FreelanceHub resolution staff.
                       </p>
                     </div>
                   </div>
@@ -384,7 +384,7 @@ export default function ProjectDetailsDrawer({
             {/* Footer */}
             <div className="p-4 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50 text-center shrink-0">
               <span className="text-[11px] font-semibold text-slate-400 dark:text-zinc-500">
-                Guaranteed by EduProva Freelance Escrow Protection
+                Guaranteed by FreelanceHub Escrow Protection
               </span>
             </div>
           </motion.div>

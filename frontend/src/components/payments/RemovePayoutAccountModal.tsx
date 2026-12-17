@@ -380,7 +380,7 @@ export default function RemovePayoutAccountModal({
 
                                         <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold text-slate-400 pt-1">
                                             <Lock size={11} />
-                                            <span>Secured by Eduprova Cloud Verification</span>
+                                            <span>Secured by FreelanceHub Cloud Verification</span>
                                         </div>
                                     </>
                                 )}

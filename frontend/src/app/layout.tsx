@@ -52,31 +52,31 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://eduprova.com'),
-  title: "Eduprova | Advanced AI-Powered Learning Platform",
+  metadataBase: new URL('https://freelancehub.com'),
+  title: "FreelanceHub | Find the Right Expert. Pay Only When You're Satisfied.",
   description:
-    "Elite skills, AI-powered tools, and global career opportunities. Join Eduprova to transform your professional journey with community-driven learning.",
+    "Connect with verified freelancers in development, design, writing, and marketing. Pay securely only after work is completed and approved.",
   keywords: [
-    "online learning",
-    "AI education",
-    "professional development",
-    "freelance opportunities",
-    "skill building",
-    "Eduprova",
+    "freelance marketplace",
+    "hire freelancers",
+    "escrow payments",
+    "remote talent",
+    "freelance projects",
+    "FreelanceHub",
   ],
-  authors: [{ name: "Eduprova Team" }],
+  authors: [{ name: "FreelanceHub Team" }],
   openGraph: {
-    title: "Eduprova | Advanced AI-Powered Learning Platform",
+    title: "FreelanceHub | Find the Right Expert. Pay Only When You're Satisfied.",
     description:
-      "Elite skills, AI-powered tools, and global career opportunities. Join Eduprova to transform your professional journey with community-driven learning.",
-    url: "https://eduprova.com",
-    siteName: "Eduprova",
+      "Connect with verified freelancers in development, design, writing, and marketing. Pay securely only after work is completed and approved.",
+    url: "https://freelancehub.com",
+    siteName: "FreelanceHub",
     images: [
       {
-        url: "/eduprova.png",
-        width: 1200,
-        height: 630,
-        alt: "Eduprova Platform Preview",
+        url: "/freelancehub-icon.png",
+        width: 256,
+        height: 256,
+        alt: "FreelanceHub Logo",
       },
     ],
     locale: "en_US",
@@ -84,19 +84,20 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eduprova | Advanced AI-Powered Learning Platform",
+    title: "FreelanceHub | Find the Right Expert. Pay Only When You're Satisfied.",
     description:
-      "Transform your career with AI-powered learning and global opportunities.",
-    images: ["/eduprova.png"],
-    creator: "@eduprova",
+      "Connect with verified freelancers in development, design, writing, and marketing.",
+    images: ["/freelancehub-icon.png"],
+    creator: "@freelancehub",
   },
   icons: {
     icon: [
-      { url: "/eduprovaE.png", type: "image/png", sizes: "any" },
+      { url: "/freelancehub-icon.svg", type: "image/svg+xml" },
+      { url: "/freelancehub-icon.png", type: "image/png", sizes: "256x256" },
     ],
-    shortcut: ["/eduprovaE.png"],
+    shortcut: ["/freelancehub-icon.png"],
     apple: [
-      { url: "/eduprovaE.png", sizes: "180x180", type: "image/png" },
+      { url: "/freelancehub-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   robots: {

@@ -1,5 +1,5 @@
 /**
- * Shared Role enum for EduProva frontend.
+ * Shared Role enum for FreelanceHub frontend.
  * Replaces string literals throughout the application.
  */
 export enum Role {

@@ -16,7 +16,7 @@ export class PaymentDetector implements ModerationDetector {
         matched: true,
         confidence: 0.95,
         action: 'BLOCK',
-        reason: 'Off-platform payment arrangements violate EduProva terms of service.',
+        reason: 'Off-platform payment arrangements violate FreelanceHub terms of service.',
         matchedText: matches,
         detectorName: this.name,
       };

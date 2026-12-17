@@ -16,6 +16,7 @@ import SearchDropdown from "./components/navigation/SearchDropdown";
 import NotificationDrawer from "./components/navigation/NotificationDrawer";
 import { useNotifications } from "@/hooks/freelance/useNotifications";
 import TwoPanelCategoryExplorer from "./components/category/TwoPanelCategoryExplorer";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 const CATEGORY_MAP = [
   { name: "Programming & Tech", slug: "programming-tech", desc: "Web, Software & Coding", icon: Code2 },
@@ -323,9 +324,7 @@ export default function MarketplaceHeader({
                   }}
                   className="flex items-center gap-1.5 sm:gap-2 shrink-0"
                 >
-                  <span className="text-lg sm:text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-purple-600 dark:from-brand-primary-light dark:to-purple-400 leading-none">
-                    EduProva
-                  </span>
+                  <FreelanceHubLogo size="sm" />
                   {session && (
                     <span className="hidden sm:inline-flex items-center justify-center text-xs sm:text-sm font-semibold tracking-normal text-slate-500 dark:text-zinc-400 px-2.5 py-0.5 rounded-md border border-slate-200/80 dark:border-zinc-800 bg-slate-100/70 dark:bg-zinc-900 leading-none my-auto">
                       {badgeLabel}

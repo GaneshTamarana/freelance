@@ -681,7 +681,7 @@ export default function HeroSection({
         item={{
           _id: personal.email || "seller-profile",
           title: `${personal.name} - ${personal.title || "Freelancer Profile"}`,
-          description: `Check out ${personal.name}'s profile on EduProva Freelance Marketplace.`
+          description: `Check out ${personal.name}'s profile on FreelanceHub Marketplace.`
         }}
         type="profile"
         customUrl={typeof window !== 'undefined' ? window.location.href : ''}

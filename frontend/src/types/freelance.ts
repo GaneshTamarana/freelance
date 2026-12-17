@@ -1,7 +1,7 @@
 /**
  * @/types/freelance
  *
- * Shared domain types for the Eduprova Freelance Marketplace.
+ * Shared domain types for the FreelanceHub Marketplace.
  * Derived from API response shapes used across freelance-api.ts,
  * GigCard, seller workspace, and client-facing pages.
  *

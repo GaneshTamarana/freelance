@@ -7,7 +7,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalShell
       title="Cookie Policy"
-      subtitle="This Cookie Policy explains how EduProva Freelance uses cookies, browser local storage, and related tracking technologies to provide secure authentication, maintain sessions, and optimize site performance."
+      subtitle="This Cookie Policy explains how FreelanceHub uses cookies, browser local storage, and related tracking technologies to provide secure authentication, maintain sessions, and optimize site performance."
       lastUpdated="August 25, 2026"
       version="2.4"
     >

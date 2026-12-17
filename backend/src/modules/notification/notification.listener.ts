@@ -93,7 +93,7 @@ export class NotificationListener {
     await this.trySendEmail(
       payload.recipientId,
       'New Proposal Received',
-      `Review the new proposal for "${payload.projectTitle}" on EDUPROVA.`,
+      `Review the new proposal for "${payload.projectTitle}" on FREELANCEHUB.`,
     );
   }
 

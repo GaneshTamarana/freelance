@@ -140,7 +140,7 @@ export default function SellerIntro({ onStart, onBack }: SellerIntroProps) {
                     <div className="flex-1 text-left">
                         <h3 className="text-[26px] sm:text-[36px] font-black text-[#111111] leading-[1.1] mb-4 sm:mb-6 tracking-tight">Everything you need<br className="hidden sm:block" /> to succeed</h3>
                         <p className="text-[14px] sm:text-[16px] font-medium text-gray-400 leading-relaxed max-w-sm mx-auto lg:mx-0">
-                            EduProva handles payments, disputes, and buyer trust — so you can focus on your craft.
+                            FreelanceHub handles payments, disputes, and buyer trust — so you can focus on your craft.
                         </p>
                     </div>
                     <div className="w-full lg:w-[50%] grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-6 sm:gap-y-10">

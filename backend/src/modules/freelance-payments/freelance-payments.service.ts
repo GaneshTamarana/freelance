@@ -106,7 +106,7 @@ export class FreelancePaymentsService {
       currency: options.currency || 'INR',
       key_id:
         this.configService.get<string>('RAZORPAY_KEY_ID') || 'rzp_test_mock',
-      name: 'Eduprova Freelance (Dev Mode)',
+      name: 'FreelanceHub (Dev Mode)',
       description: description,
       isMock: true,
     };
@@ -143,7 +143,7 @@ export class FreelancePaymentsService {
         amount: rzpOrder.amount,
         currency: rzpOrder.currency,
         key_id: this.configService.get<string>('RAZORPAY_KEY_ID'),
-        name: 'Eduprova Freelance',
+        name: 'FreelanceHub',
         description: `Gig Order: ${gig.title}`,
       };
     } catch (error: any) {
@@ -183,7 +183,7 @@ export class FreelancePaymentsService {
         amount: rzpOrder.amount,
         currency: rzpOrder.currency,
         key_id: this.configService.get<string>('RAZORPAY_KEY_ID'),
-        name: 'Eduprova Freelance',
+        name: 'FreelanceHub',
         description: `Project Funding: ${order.projectTitle}`,
       };
     } catch (error: any) {
@@ -245,7 +245,7 @@ export class FreelancePaymentsService {
         amount: rzpOrder.amount,
         currency: rzpOrder.currency,
         key_id: this.configService.get<string>('RAZORPAY_KEY_ID'),
-        name: 'Eduprova Freelance',
+        name: 'FreelanceHub',
         description: `Project Order: ${(proposal.projectId as any)?.title}`,
       };
     } catch (error: any) {

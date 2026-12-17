@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Github, Twitter, Linkedin, Facebook, ShieldCheck, CheckCircle2, ChevronDown, FileText, Cookie } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 const CATEGORIES_LIST = [
   { name: "Programming & Tech", href: "/category/programming-tech" },
@@ -72,9 +73,7 @@ export default function SharedFooter() {
             <div className="lg:col-span-4 flex flex-col justify-between pb-8 lg:pb-0 lg:border-r border-slate-200 dark:border-zinc-800 lg:pr-8">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
-                    EduProva <span className="text-brand-primary">Freelance</span>
-                  </h3>
+                  <FreelanceHubLogo size="md" />
                 </div>
 
                 <p className="max-w-[360px] text-body-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
@@ -302,7 +301,7 @@ export default function SharedFooter() {
         <div className="border-t border-slate-200 dark:border-zinc-800 py-5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <span className="text-caption text-slate-500 dark:text-zinc-500">
-              © {new Date().getFullYear()} EduProva Freelance Inc. All rights reserved.
+              © {new Date().getFullYear()} FreelanceHub Inc. All rights reserved.
             </span>
 
             {/* Desktop Legal Links */}

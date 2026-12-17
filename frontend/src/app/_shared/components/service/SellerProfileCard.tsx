@@ -29,7 +29,7 @@ export default function SellerProfileCard({
   level = "New Seller",
   rating = 0.0,
   reviewCount = 0,
-  bio = "EduProva verified talent pool expert.",
+  bio = "FreelanceHub verified talent pool expert.",
   skills = [],
   location = "India",
   responseTime = "1 hour"

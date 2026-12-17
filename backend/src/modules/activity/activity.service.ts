@@ -261,22 +261,9 @@ export class ActivityService {
       const courseMap = new Map<string, any>(courses.map((c) => [c._id.toString(), c] as [string, any]));
       const parentPostMap = new Map<string, any>(parentPosts.map((p) => [p._id.toString(), p] as [string, any]));
 
-      let socialService: any = null;
-      try {
-        const { SocialService } = await import('../social/social.service.js');
-        socialService = this.moduleRef.get(SocialService, { strict: false });
-      } catch {
-        // Social module removed in freelance backend
-      }
-
       return Promise.all(
         activities.map(async (act) => {
           const doc = (act.toObject ? act.toObject() : act) as any;
-          if ((doc.type === 'follow_request' || doc.type === 'follow') && doc.actorId && doc.actorId._id && socialService) {
-            const senderId = doc.actorId._id.toString();
-            const recipientId = userId;
-            doc.isFollowedByThem = await socialService.isFollowing(recipientId, senderId);
-          }
 
           try {
             if (doc.entityType === 'course' || doc.type === 'course_like') {

@@ -46,10 +46,10 @@ export function SellerRightPanel() {
                 setCompletionPct(pct);
 
                 // Real Verification Status mapping:
-                // 1. Email: All authenticated EduProva accounts require verified email on signup
+                // 1. Email: All authenticated FreelanceHub accounts require verified email on signup
                 const isEmailVerified = !!(data?.email || data?.emailVerified || data?.isEmailVerified);
                 
-                // 2. Phone: All authenticated EduProva accounts require verified mobile OTP on signup
+                // 2. Phone: All authenticated FreelanceHub accounts require verified mobile OTP on signup
                 const isPhoneVerified = !!(data?.phoneNumber || data?.phone || data?.phoneVerified || data?.isPhoneVerified);
                 
                 // 3. Bank / Payout account linked

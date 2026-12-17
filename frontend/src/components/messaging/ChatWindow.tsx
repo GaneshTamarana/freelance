@@ -833,7 +833,7 @@ export default function ChatWindow({ conversationId, onStartCall, onBack, onMess
                                 <div>
                                     <p className="font-extrabold text-amber-900 dark:text-amber-200 text-caption">Security &amp; Moderation Notice</p>
                                     <p className="text-caption text-amber-700 dark:text-amber-400 mt-0.5">
-                                        For your security, keep communication and payments within EduProva. Off-platform work and sharing contact details are not covered by escrow or dispute protection.
+                                        For your security, keep communication and payments within FreelanceHub. Off-platform work and sharing contact details are not covered by escrow or dispute protection.
                                     </p>
                                 </div>
                             </div>

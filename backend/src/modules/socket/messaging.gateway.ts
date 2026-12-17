@@ -1,4 +1,4 @@
-import {
+ import {
   WebSocketGateway,
   WebSocketServer,
   SubscribeMessage,
@@ -735,7 +735,7 @@ export class MessagingGateway
               callerName: payload.callerName,
               callerId: callerId,
               callerAvatar: payload.callerAvatar,
-              icon: payload.callerAvatar || '/Eduprovalogo.svg',
+              icon: payload.callerAvatar || '/freelancehub-icon.png',
             },
             callerId,
           )
@@ -771,224 +771,6 @@ export class MessagingGateway
       roomName: payload.roomName,
     });
   }
-
-    // ─── Doodle Collaboration Events ─────────────────────────────────────────
-
-    /**
-     * Create a new doodle message + canvas and broadcast it.
-     */
-    @SubscribeMessage('doodle:create')
-    async handleDoodleCreate(
-      @ConnectedSocket() client: Socket,
-      @MessageBody()
-    data: { conversationId: string; doodleScrollOffset?: number },
-    ) {
-      const userId = client.data.userId;
-      if (!data.conversationId) return;
-
-      try {
-        // 1. Create the message with type 'doodle'
-        const message = await this.messagesService.create(
-          {
-            conversationId: data.conversationId,
-            type: 'doodle' as any,
-            content: '✏️ Doodle',
-            doodleScrollOffset: data.doodleScrollOffset,
-          },
-          userId,
-        );
-
-        const messageObj = (message as any).toObject
-          ? (message as any).toObject()
-          : message;
-
-        // 2. Create the doodle canvas linked to the message
-        const canvas = await this.doodleService.createCanvas(
-          messageObj._id.toString(),
-          data.conversationId,
-        );
-
-        // 3. Update message with doodleCanvasId
-        const MessageModel = (this.messagesService as any).messageModel;
-        if (MessageModel) {
-          await MessageModel.findByIdAndUpdate(messageObj._id, {
-            $set: { doodleCanvasId: canvas._id },
-          });
-        }
-
-        messageObj.doodleCanvasId = canvas._id;
-
-        // 4. Broadcast the message (same as a normal message)
-        await this.broadcastMessage(messageObj);
-
-        // 5. Send push notification for offline/background users
-        setImmediate(() => {
-          this.sendMessagePushNotification(messageObj, userId, 'message').catch(
-            (e) => this.logger.error('Doodle push notification failed:', e),
-          );
-        });
-
-        this.logger.log(
-          `Doodle canvas ${canvas._id} created for conversation ${data.conversationId}`,
-        );
-
-        return { messageId: messageObj._id, canvasId: canvas._id };
-      } catch (error) {
-        this.logger.error('doodle:create failed:', error);
-      }
-    }
-
-    /**
-     * A user completes a stroke — save it and broadcast to the room.
-     */
-    @SubscribeMessage('doodle:stroke')
-    async handleDoodleStroke(
-      @ConnectedSocket() client: Socket,
-      @MessageBody()
-    data: {
-      canvasId: string;
-      stroke: {
-        strokeId: string;
-        points: Array<{ x: number; y: number; pressure?: number }>;
-        color: string;
-        width: number;
-        tool: 'pen' | 'eraser';
-      };
-    },
-    ) {
-      const userId = client.data.userId;
-      if (!data.canvasId || !data.stroke) return;
-
-      try {
-        // Broadcast IMMEDIATELY — don't wait for DB
-        const strokePayload = {
-          canvasId: data.canvasId,
-          stroke: { ...data.stroke, userId },
-        };
-
-        // Get the canvas to find its conversationId for room broadcast
-        const canvas = await this.doodleService.getCanvas(data.canvasId);
-        if (!canvas) return;
-
-        const convId = canvas.conversationId?.toString();
-        client
-          .to(`conversation:${convId}`)
-          .emit('doodle:stroke:broadcast', strokePayload);
-
-        // Also broadcast to user rooms for participants not in the conversation room
-        const conversation = await this.conversationsService.findById(convId);
-        if (conversation?.participants) {
-          conversation.participants.forEach((p: any) => {
-            const uid = (p.userId?._id || p.userId)?.toString();
-            if (uid && uid !== userId) {
-              this.server
-                .to(`user_${uid}`)
-                .emit('doodle:stroke:broadcast', strokePayload);
-            }
-          });
-        }
-
-        // Save to DB in background
-        this.doodleService
-          .addStroke(data.canvasId, {
-            ...data.stroke,
-            userId,
-          })
-          .catch((e) => this.logger.error('Failed to save stroke:', e));
-      } catch (error) {
-        this.logger.error('doodle:stroke failed:', error);
-      }
-    }
-
-    /**
-     * A user undoes their last stroke.
-     */
-    @SubscribeMessage('doodle:undo')
-    async handleDoodleUndo(
-      @ConnectedSocket() client: Socket,
-      @MessageBody() data: { canvasId: string; strokeId: string },
-    ) {
-      const userId = client.data.userId;
-      if (!data.canvasId || !data.strokeId) return;
-
-      try {
-        const canvas = await this.doodleService.undoStroke(
-          data.canvasId,
-          data.strokeId,
-          userId,
-        );
-        const convId = canvas.conversationId?.toString();
-
-        const undoPayload = {
-          canvasId: data.canvasId,
-          strokeId: data.strokeId,
-          userId,
-        };
-        client
-          .to(`conversation:${convId}`)
-          .emit('doodle:undo:broadcast', undoPayload);
-      } catch (error) {
-        this.logger.error('doodle:undo failed:', error);
-      }
-    }
-
-    /**
-     * A user clears all their own strokes from a canvas.
-     */
-    @SubscribeMessage('doodle:clear')
-    async handleDoodleClear(
-      @ConnectedSocket() client: Socket,
-      @MessageBody() data: { canvasId: string },
-    ) {
-      const userId = client.data.userId;
-      if (!data.canvasId) return;
-
-      try {
-        const canvas = await this.doodleService.clearUserStrokes(
-          data.canvasId,
-          userId,
-        );
-        const convId = canvas.conversationId?.toString();
-
-        const clearPayload = { canvasId: data.canvasId, userId };
-        client
-          .to(`conversation:${convId}`)
-          .emit('doodle:clear:broadcast', clearPayload);
-      } catch (error) {
-        this.logger.error('doodle:clear failed:', error);
-      }
-    }
-
-    /**
-     * Live cursor presence — throttled by the client, just relay to room.
-     */
-    @SubscribeMessage('doodle:cursor')
-    handleDoodleCursor(
-      @ConnectedSocket() client: Socket,
-      @MessageBody()
-    data: {
-      canvasId: string;
-      x: number;
-      y: number;
-      conversationId: string;
-      tool?: string;
-      color?: string;
-      name?: string;
-    },
-    ) {
-      if (!data.conversationId) return;
-      client
-        .to(`conversation:${data.conversationId}`)
-        .emit('doodle:cursor:broadcast', {
-          canvasId: data.canvasId,
-          userId: client.data.userId,
-          x: data.x,
-          y: data.y,
-          tool: data.tool,
-          color: data.color,
-          name: data.name,
-        });
-    }
 
   // ─── Push Notification Helpers ────────────────────────────────────────────
 
@@ -1068,8 +850,6 @@ export class MessagingGateway
         body = preview
           ? (preview.length > 100 ? `${preview.substring(0, 97)}...` : preview)
           : '📨 New message';
-      } else if (message.type === 'voice') {
-        body = '🎙️ Voice message';
       } else if (message.type === 'image') {
         body = '📷 Image';
       } else if (message.type === 'file') {

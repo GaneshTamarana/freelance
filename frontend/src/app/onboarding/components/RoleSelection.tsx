@@ -7,6 +7,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
 import { IoCheckmark } from "react-icons/io5";
 import apiClient from "@/lib/api-client";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 export default function RoleSelection() {
   const router = useRouter();
@@ -75,16 +76,7 @@ export default function RoleSelection() {
     <div className="h-screen w-full bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-white flex flex-col items-center justify-between p-4 sm:p-6 lg:p-8 font-plus-jakarta select-none overflow-hidden">
       {/* Top Header */}
       <div className="w-full max-w-6xl flex items-center justify-between pt-2 px-4 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-md text-white">
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-            </svg>
-          </div>
-          <span className="text-heading-h4 font-extrabold tracking-tight text-slate-900 dark:text-white">
-            EduProva
-          </span>
-        </div>
+        <FreelanceHubLogo size="lg" />
 
         <button
           onClick={handleExit}
@@ -99,7 +91,7 @@ export default function RoleSelection() {
         {/* Title & Subtitle */}
         <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8">
           <h1 className="text-heading-h2 sm:text-heading-h1 font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-            How do you want to use EduProva?
+            How do you want to use FreelanceHub?
           </h1>
           <p className="text-body-sm text-slate-500 dark:text-zinc-400 font-medium mt-2">
             Choose your role to get a tailored experience.

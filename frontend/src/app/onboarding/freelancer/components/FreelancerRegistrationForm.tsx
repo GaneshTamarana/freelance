@@ -527,9 +527,9 @@ export default function FreelancerRegistrationForm() {
         key: razorpayKey,
         amount: 19900, // ₹199 in paise
         currency: "INR",
-        name: "EduProva Freelance",
+        name: "FreelanceHub",
         description: "Marketplace Verification Activation Fee",
-        image: "/eduprovaE.png",
+        image: "/freelancehub-icon.png",
         handler: async (response: any) => {
           setIsPaying(true);
           try {
@@ -1255,7 +1255,7 @@ export default function FreelancerRegistrationForm() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Instant Scan & Pay</span>
-                    <span className="block text-xs font-bold text-slate-700 dark:text-slate-200">eduprova@paytm</span>
+                    <span className="block text-xs font-bold text-slate-700 dark:text-slate-200">freelancehub@paytm</span>
                     <span className="text-[9px] text-emerald-600 font-semibold block mt-0.5">⚡ Autodetects upon transfer completion</span>
                   </div>
                 </div>
@@ -1317,7 +1317,7 @@ export default function FreelancerRegistrationForm() {
 
         {/* Footer info */}
         <div className="text-center text-[11px] text-slate-400 mt-4 shrink-0">
-          © {new Date().getFullYear()} EduProva Inc. All rights reserved.
+          © {new Date().getFullYear()} FreelanceHub Inc. All rights reserved.
         </div>
       </div>
 

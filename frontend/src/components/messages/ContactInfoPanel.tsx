@@ -538,7 +538,7 @@ export default function ContactInfoPanel({ chatId: propChatId, asModal = true, o
     const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.name || "User";
     const initial = fullName.charAt(0).toUpperCase();
     const email = user?.email;
-    const headline = user?.professionalHeadline || user?.bio || "Eduprova Member";
+    const headline = user?.professionalHeadline || user?.bio || "FreelanceHub Member";
 
     const isAnnouncementGroup = chatType === "announcement";
     const isCommunityChat = chatType === "community_group" || isAnnouncementGroup;
@@ -818,7 +818,7 @@ export default function ContactInfoPanel({ chatId: propChatId, asModal = true, o
                                                     <span className="text-[9px] font-black uppercase tracking-widest text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">Group Admin</span>
                                                 ) : null}
                                             </div>
-                                            <p className="text-[12px] text-slate-400 line-clamp-1">{u.bio || "Eduprova Member"}</p>
+                                            <p className="text-[12px] text-slate-400 line-clamp-1">{u.bio || "FreelanceHub Member"}</p>
                                         </div>
                                         {isAdmin && !isMe && (
                                             <button
@@ -1173,7 +1173,7 @@ export default function ContactInfoPanel({ chatId: propChatId, asModal = true, o
                                                                 </div>
                                                                 <div className="flex-1 min-w-0">
                                                                     <p className="font-bold text-[13px] text-slate-900 truncate">{isMe ? "You" : name}</p>
-                                                                    <p className="text-[11px] text-slate-400 truncate">{u.bio || "Eduprova Member"}</p>
+                                                                    <p className="text-[11px] text-slate-400 truncate">{u.bio || "FreelanceHub Member"}</p>
                                                                 </div>
                                                                 {p.role === "admin" && <span className="text-[9px] font-black uppercase tracking-widest text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100 shrink-0">Admin</span>}
                                                             </div>
@@ -1296,7 +1296,7 @@ export default function ContactInfoPanel({ chatId: propChatId, asModal = true, o
                                                                         <span className="text-[9px] font-black uppercase tracking-widest text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">Group Admin</span>
                                                                     ) : null}
                                                                 </div>
-                                                                <p className="text-[12px] text-slate-400 line-clamp-1">{u.bio || "Eduprova Member"}</p>
+                                                                <p className="text-[12px] text-slate-400 line-clamp-1">{u.bio || "FreelanceHub Member"}</p>
                                                             </div>
                                                         </div>
                                                     );

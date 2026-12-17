@@ -36,7 +36,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-[14px] sm:text-[15px] text-slate-500 max-w-[420px] mb-8 sm:mb-10 leading-[1.65]">
-              EduProva connects businesses with pre-vetted freelancers in design, development, writing, and marketing. Post a project for free — your payment stays in escrow until you approve the work.
+              FreelanceHub connects businesses with pre-vetted freelancers in design, development, writing, and marketing. Post a project for free — your payment stays in escrow until you approve the work.
             </p>
 
             <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-3 mb-10 sm:mb-14 relative z-30 w-full sm:w-auto">

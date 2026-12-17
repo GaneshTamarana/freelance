@@ -80,7 +80,7 @@ const REVIEWS_A = [
 
 const REVIEWS_B = [
     { id: 1, name: "Priya Menon", avatar: "https://i.pravatar.cc/150?u=60", role: "Head of Design, Razorpay", rating: 5, date: "3 weeks ago", text: "Exceptional designer. Clean, modern output with a great eye for spacing and hierarchy. Will hire again." },
-    { id: 2, name: "Liam O'Brien", avatar: "https://i.pravatar.cc/150?u=61", role: "CTO, NovaSaaS", rating: 4.9, date: "5 weeks ago", text: "Delivered ahead of schedule with stunning results. Best freelancer I've worked with on Eduprova." },
+    { id: 2, name: "Liam O'Brien", avatar: "https://i.pravatar.cc/150?u=61", role: "CTO, NovaSaaS", rating: 4.9, date: "5 weeks ago", text: "Delivered ahead of schedule with stunning results. Best freelancer I've worked with on FreelanceHub." },
     { id: 3, name: "Aisha Khan", avatar: "https://i.pravatar.cc/150?u=62", role: "Marketing Lead", rating: 5, date: "2 months ago", text: "Proactive, communicative, and extremely talented. The deliverables exceeded our expectations." },
 ];
 

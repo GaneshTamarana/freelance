@@ -619,7 +619,7 @@ export const ChatSocketProvider = ({ children }: { children: React.ReactNode }) 
             if (activity.type !== 'direct_message') {
                 const actorName = activity.actorId?.firstName
                     ? `${activity.actorId.firstName} ${activity.actorId.lastName || ''}`.trim()
-                    : activity.actorId?.name || activity.actorId?.username || 'Eduprova';
+                    : activity.actorId?.name || activity.actorId?.username || 'FreelanceHub';
                 toast(actorName, {
                     description: activity.content || `New ${activity.type.replace(/_/g, ' ')}`,
                     icon: '🔔'

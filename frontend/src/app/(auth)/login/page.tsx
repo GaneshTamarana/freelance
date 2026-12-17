@@ -223,9 +223,9 @@ const LoginContent: React.FC = () => {
                         </button>
 
                         <h2 className="text-2xl sm:text-[28px] font-bold text-gray-900 mb-1 tracking-tight">Welcome back, 👋</h2>
-                        <p className="text-gray-500 text-xs sm:text-sm mb-1">Login to your EduProva account to continue.</p>
+                        <p className="text-gray-500 text-xs sm:text-sm mb-1">Login to your FreelanceHub account to continue.</p>
                         <p className="text-[#6366F1] font-semibold text-[11px] sm:text-xs mb-4 sm:mb-5">
-                            Already have an EduProva account? Sign in using your existing email and password.
+                            Already have an FreelanceHub account? Sign in using your existing email and password.
                         </p>
 
                         <button

@@ -120,9 +120,9 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
     const [accountPrefs, setAccountPrefs] = useState<AccountPrefs>({
         firstName: "Super",
         lastName: "Admin",
-        email: "admin@eduprova.com",
+        email: "admin@freelancehub.com",
         phone: "+91 98765 43210",
-        username: "superadmin_eduprova",
+        username: "superadmin_freelancehub",
         language: "English (US)",
         timezone: "GMT+05:30 (IST)"
     });
@@ -130,7 +130,7 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
     const [profilePrefs, setProfilePrefs] = useState<ProfilePrefs>({
         showEmail: false,
         showPhone: false,
-        profileUrl: "eduprova.com/p/superadmin",
+        profileUrl: "freelancehub.com/p/superadmin",
         portfolioVisibility: "Public"
     });
 
@@ -479,7 +479,7 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
 
             if (profileRes.status === 'fulfilled' && profileRes.value?.data) {
                 const u = profileRes.value.data.user || profileRes.value.data;
-                const fetchedEmail = (u.email || "admin@eduprova.com").trim();
+                const fetchedEmail = (u.email || "admin@freelancehub.com").trim();
                 const fetchedPhone = (u.phoneNumber || "+91 98765 43210").trim();
 
                 setAccountPrefs(prev => ({
@@ -733,7 +733,7 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `eduprova-user-data-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `freelancehub-user-data-${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);

@@ -58,7 +58,7 @@ export default function ClientPaymentView({ orderId, totalAmount, onStatusChange
                 key: sessionData.key_id,
                 amount: sessionData.amount,
                 currency: sessionData.currency,
-                name: "Eduprova Freelance",
+                name: "FreelanceHub",
                 description: `Escrow Funding: ${sessionData.description}`,
                 order_id: sessionData.id,
                 config: {

@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 const FOOTER_SECTIONS = [
   {
@@ -57,9 +58,7 @@ export default function Footer() {
           {/* Brand Block (col-span-4) */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
-                EduProva <span className="text-blue-600">Freelance</span>
-              </span>
+              <FreelanceHubLogo size="md" />
             </div>
             <p className="text-body-sm text-slate-500 dark:text-zinc-400 leading-relaxed max-w-[320px]">
               The premium freelance marketplace with AI project scoping, live collaborative workrooms, and guaranteed milestone escrow protection.
@@ -101,7 +100,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-slate-100 dark:border-zinc-800 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <span className="text-caption text-slate-500 dark:text-zinc-500">
-            © {new Date().getFullYear()} EduProva Freelance Inc. All rights reserved.
+            © {new Date().getFullYear()} FreelanceHub Inc. All rights reserved.
           </span>
           <div className="flex flex-wrap justify-center sm:justify-end gap-5 sm:gap-7">
             <Link

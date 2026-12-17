@@ -19,7 +19,6 @@ import { ConversationStatus, ConversationType, FreelanceConversationStatus } fro
 import { CloudinaryService } from '../../infrastructure/storage/cloudinary.service.js';
 import { ActivityService } from '../activity/activity.service.js';
 import { UsersService } from '../users/users.service.js';
-import { DoodleService } from '../doodle/doodle.service.js';
 import { ModerationEngineService } from './moderation/moderation-engine.service.js';
 import { Logger } from '@nestjs/common';
 
@@ -36,7 +35,6 @@ export class MessagesService implements OnModuleInit {
     private cloudinaryService: CloudinaryService,
     private usersService: UsersService,
     @Optional() @InjectQueue('messaging') private messagingQueue: Queue | null,
-    private doodleService: DoodleService,
   ) { }
 
   onModuleInit() {
@@ -70,7 +68,6 @@ export class MessagesService implements OnModuleInit {
       'chat-images',
       'chat-attachments',
       'workroom-shared-files',
-      'doodles',
       'group_avatars',
       'community_avatars',
       'live-streams',
@@ -388,10 +385,6 @@ export class MessagesService implements OnModuleInit {
         `[MessagesService] Message saved successfully: ${savedMessage._id}`,
       );
 
-      // ── Handle Doodle Canvas Creation (Disabled for Instagram-style static image drawings) ──
-      // Collaborative canvases are no longer saved or tracked. Only the generated PNG image is stored.
-      // ────────────────────────────────────────────────────────────────────────
-
       // Attempt to update last message in conversation
       if (this.conversationsService) {
         try {
@@ -678,17 +671,6 @@ export class MessagesService implements OnModuleInit {
             this.logger.error(`Failed to delete attachment from Cloudinary: ${e.message}`);
           }
         }
-      }
-    }
-
-    if (message.doodleUrl) {
-      try {
-        const parsed = this.cloudinaryService.parseUrl(message.doodleUrl);
-        if (parsed && parsed.public_id) {
-          await this.cloudinaryService.deleteFile(parsed.public_id, 'image');
-        }
-      } catch (e) {
-        this.logger.error(`Failed to delete doodle from Cloudinary: ${e.message}`);
       }
     }
 

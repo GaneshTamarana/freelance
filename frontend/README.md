@@ -1,18 +1,18 @@
-# Eduprova — Freelance Platform Architecture (`freelance-web`)
+# FreelanceHub — Freelance Platform Architecture (`freelance-web`)
 
-The **Eduprova Freelance Platform** is a full-stack freelance marketplace and contract execution OS built on **Next.js 16 (App Router)** and **NestJS 11**. It orchestrates contract-driven project delivery, escrow-backed multi-milestone payments, append-only double-entry financial accounting, real-time collaboration workrooms, and cryptographically verifiable contractual artifacts.
+The **FreelanceHub Platform** is a full-stack freelance marketplace and contract execution OS built on **Next.js 16 (App Router)** and **NestJS 11**. It orchestrates contract-driven project delivery, escrow-backed multi-milestone payments, append-only double-entry financial accounting, real-time collaboration workrooms, and cryptographically verifiable contractual artifacts.
 
 ---
 
 ### 🛡️ Production Readiness Status: `✅ Production Ready — Application Layer`
-> **Audit Scope**: Verified against comprehensive application-level production criteria covering contract aggregate immutability, canonical SHA-256 verification, dynamic milestone tracking, official multi-page PDF generation with EduProva digital seal, Razorpay webhook idempotency, double-entry ledger balancing, zero-trust IDOR authorization, failure recovery, and cross-domain business consistency. *(External infrastructure/DevOps orchestration managed independently).*
+> **Audit Scope**: Verified against comprehensive application-level production criteria covering contract aggregate immutability, canonical SHA-256 verification, dynamic milestone tracking, official multi-page PDF generation with FreelanceHub digital seal, Razorpay webhook idempotency, double-entry ledger balancing, zero-trust IDOR authorization, failure recovery, and cross-domain business consistency. *(External infrastructure/DevOps orchestration managed independently).*
 
 ---
 
 ## 🏛️ High-Level System Architecture
 
 ```
-                               EDUPROVA FREELANCE OS
+                               FREELANCEHUB OS
                                          │
                    ┌─────────────────────┴─────────────────────┐
                    │                                           │
@@ -69,7 +69,7 @@ The **Eduprova Freelance Platform** is a full-stack freelance marketplace and co
 
 ## 📦 Domain Ownership & Architectural Boundaries
 
-To prevent the monolithic "order page" anti-pattern where a single record manages negotiations, contracts, chat, payments, and settlements, Eduprova strictly separates responsibilities into distinct domain aggregates:
+To prevent the monolithic "order page" anti-pattern where a single record manages negotiations, contracts, chat, payments, and settlements, FreelanceHub strictly separates responsibilities into distinct domain aggregates:
 
 | Domain Aggregate | Backend Authority | Frontend Boundary | Core Responsibility |
 | :--- | :--- | :--- | :--- |
@@ -88,7 +88,7 @@ To prevent the monolithic "order page" anti-pattern where a single record manage
 
 ## 🔄 Decoupled Orthogonal State Machines
 
-Traditional marketplaces collapse execution, contract, and financial state into a single overloaded status flag. Eduprova models four independent, orthogonal state dimensions:
+Traditional marketplaces collapse execution, contract, and financial state into a single overloaded status flag. FreelanceHub models four independent, orthogonal state dimensions:
 
 ```mermaid
 graph TD
@@ -150,7 +150,7 @@ The contract subsystem delivers an executive, enterprise-grade legal workflow:
       │    Verification API      │ │  Multi-Page Vector PDF   │
       │ GET /contracts/:id/verify│ │ • Complete MSA Terms     │
       │  Live Dynamic Recheck    │ │ • IP Assignment & NDA    │
-      │                          │ │ • EduProva Digital Seal  │
+      │                          │ │ • FreelanceHub Digital Seal  │
       └──────────────────────────┘ └──────────────────────────┘
 ```
 
@@ -159,10 +159,10 @@ The contract subsystem delivers an executive, enterprise-grade legal workflow:
    - **`1.0 Statement of Work & Project Scope`**: Immutable snapshot of requirements and deliverables.
    - **`2.0 Intellectual Property & Ownership Rights`**: Full work-for-hire assignment with real-time transfer tracking (`✓ Transferred` / `Pending Release`).
    - **`3.0 Standard Legal Terms & Platform Governance`**: Expandable provisions for escrow holds, revision limits, and dispute guarantees.
-2. **Multi-Page Signed PDF with EduProva Digital Seal**: Executive vector PDF generated via `jsPDF`:
+2. **Multi-Page Signed PDF with FreelanceHub Digital Seal**: Executive vector PDF generated via `jsPDF`:
    - Comprehensive legal terms, 72-hour auto-acceptance rules, and mutual NDA covenants.
    - First Party (Client) and Second Party (Contractor) digital signatures with auth IDs.
-   - **Official Digital Seal of EduProva Escrow & Trustee Services** with cryptographic canonical hash and IT Act 2000 compliance.
+   - **Official Digital Seal of FreelanceHub Escrow & Trustee Services** with cryptographic canonical hash and IT Act 2000 compliance.
    - Dynamic page number tracking (`Page X of Y`) and canonical running footers.
 3. **Dynamic Milestone Binding**: Connected directly to backend order records (`freelance-orders`), dynamically mapping titles, prices, descriptions, due dates, and live status badges.
 4. **Deterministic Serialization (`calculateCanonicalHash`)**: Normalized, key-sorted fields (`agreedPrice`, `clientId`, `contractNumber`, `currency`, `description`, `freelancerId`, `title`) prevent metadata drift.
@@ -263,4 +263,4 @@ npm run dev
 - [Platform Documentation](../documentation.md)
 
 ---
-*Maintained by the EduProva Engineering Team. Verified for production excellence.*
+*Maintained by the FreelanceHub Engineering Team. Verified for production excellence.*

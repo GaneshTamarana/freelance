@@ -2,7 +2,7 @@
   "settings": {
     "appearance": {
       "title": "दिखावट और मीडिया",
-      "subtitle": "अनुकूलित करें कि Eduprova आपके लिए कैसा दिखता है और काम करता है।",
+      "subtitle": "अनुकूलित करें कि FreelanceHub आपके लिए कैसा दिखता है और काम करता है।",
       "interfaceTheme": "इंटरफ़ेस थीम",
       "light": "लाइट",
       "dark": "डार्क",
@@ -64,7 +64,7 @@
       "city": "शहर",
       "state": "राज्य / क्षेत्र",
       "pinCode": "पिन कोड / ज़िप",
-      "bioTitle": "Eduprova सामान्य बायो",
+      "bioTitle": "FreelanceHub सामान्य बायो",
       "bioSubtitle": "आपकी सामाजिक प्रोफ़ाइल, प्रमाणपत्रों और पाठ्यक्रम समुदाय के लिए उपयोग किया जाता है।",
       "bioPlaceholder": "समुदाय के लिए अपने बारे में कुछ साझा करें...",
       "cancel": "रद्द करें",
@@ -152,7 +152,7 @@
       "public": "सार्वजनिक",
       "connections": "कनेक्शन",
       "private": "निजी",
-      "publicDesc": "सार्वजनिक प्रोफ़ाइलें सभी को दिखाई देती हैं, Eduprova के बाहर के लोगों को भी।",
+      "publicDesc": "सार्वजनिक प्रोफ़ाइलें सभी को दिखाई देती हैं, FreelanceHub के बाहर के लोगों को भी।",
       "settings": "गोपनीयता सेटिंग्स और प्राथमिकताएं",
       "showCourses": "प्रोफ़ाइल पर मेरे कोर्स दिखाएं",
       "showCertificates": "मेरे प्रमाणपत्र दिखाएं",
@@ -592,7 +592,7 @@
       "communities": "समुदाय"
     },
     "emptyStates": {
-      "all": "Eduprova के सभी गतिविधियां यहां दिखाई देंगी।",
+      "all": "FreelanceHub के सभी गतिविधियां यहां दिखाई देंगी।",
       "social": "नए फॉलोअर्स और मेंशन यहां दिखेंगे।",
       "posts": "आपकी पोस्ट पर लाइक, टिप्पणियां और शेयर यहां दिखेंगे।",
       "comments": "आपकी पोस्ट और टिप्पणियों पर जवाब यहां दिखेंगे।",
@@ -948,7 +948,7 @@
     "tabPractice": "अभ्यास",
     "tabNotes": "नोट्स",
     "tabResources": "संसाधन",
-    "eduprovaAssistant": "Eduprova सहायक",
+    "eduprovaAssistant": "FreelanceHub सहायक",
     "aiAssistant": "AI सहायक",
     "noQuestionsYet": "अभी तक कोई प्रश्न नहीं",
     "askFirstDoubt": "शुरू करने के लिए ऊपर अपना पहला संदेह पूछें!",
@@ -1140,7 +1140,7 @@
       "connect_with_us": "हमसे जुड़ें",
       "privacy_policy": "गोपनीयता नीति",
       "terms_of_service": "सेवा की शर्तें",
-      "copyright": "© {year} EduProva. सर्वाधिकार सुरक्षित।"
+      "copyright": "© {year} FreelanceHub. सर्वाधिकार सुरक्षित।"
     },
     "shared": {
       "view_all": "सभी देखें",

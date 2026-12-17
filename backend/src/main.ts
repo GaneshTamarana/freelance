@@ -1,4 +1,4 @@
-// Eduprova Backend Entry Point
+// FreelanceHub Backend Entry Point
 // ─── DNS Fix: Force Google DNS for mongodb+srv:// SRV record resolution ──────
 // Root cause: local router DNS (192.168.1.1) does not support SRV record queries.
 // This must be set before any mongoose/mongodb connection is attempted.
@@ -247,8 +247,8 @@ async function bootstrap() {
   });
 
   const config = new DocumentBuilder()
-    .setTitle('Eduprova API')
-    .setDescription('The Eduprova API description')
+    .setTitle('FreelanceHub API')
+    .setDescription('The FreelanceHub API description')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

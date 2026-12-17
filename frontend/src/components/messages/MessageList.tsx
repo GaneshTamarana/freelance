@@ -68,7 +68,7 @@ const EncryptionModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                             Your chats and calls are private
                         </h2>
                         <p className="text-[14px] text-slate-500 dark:text-slate-400 leading-relaxed mb-8 px-2 tracking-tight">
-                            End-to-end encryption keeps your personal messages and calls between you and the people you choose. No one outside of the chat, not even Eduprova, can read, listen to, or share them. This includes your:
+                            End-to-end encryption keeps your personal messages and calls between you and the people you choose. No one outside of the chat, not even FreelanceHub, can read, listen to, or share them. This includes your:
                         </p>
                         <div className="w-full space-y-4 mb-10 text-left px-2">
                             {[

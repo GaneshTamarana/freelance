@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Project Details | EDUPROVA Freelance",
-  description: "View project requirements, submit proposals, and collaborate with clients on EDUPROVA.",
+  title: "Project Details | FreelanceHub",
+  description: "View project requirements, submit proposals, and collaborate with clients on FREELANCEHUB.",
 };
 
 export default function ProjectDetailsLayout({

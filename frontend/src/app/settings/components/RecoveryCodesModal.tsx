@@ -54,7 +54,7 @@ export function RecoveryCodesModal({ isOpen, onClose }: RecoveryCodesModalProps)
         const element = document.createElement("a");
         const file = new Blob([codes.join("\n")], { type: 'text/plain' });
         element.href = URL.createObjectURL(file);
-        element.download = "eduprova-recovery-codes.txt";
+        element.download = "freelancehub-recovery-codes.txt";
         document.body.appendChild(element);
         element.click();
         toast.success("recovery-codes.txt downloaded successfully!");

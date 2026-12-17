@@ -55,7 +55,7 @@ export default function FreelancerPrivateProfile() {
   const [isVideoEditing, setIsVideoEditing] = useState(false);
 
   useEffect(() => {
-    document.title = "Private Profile | EduProva Seller";
+    document.title = "Private Profile | FreelanceHub Seller";
   }, []);
 
   const fetchAllData = async () => {

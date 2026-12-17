@@ -208,7 +208,7 @@ export default function WorkroomDetailsView({
               {isCompleted 
                 ? "Milestone review accepted. All escrow funds have been disbursed to the contractor."
                 : isEscrowFunded 
-                ? "100% of project funds are held securely in EduProva Escrow. Funds are only released after client review and approval."
+                ? "100% of project funds are held securely in FreelanceHub Escrow. Funds are only released after client review and approval."
                 : "Escrow payment is required before the contractor begins official delivery work."}
             </p>
           </div>
@@ -224,7 +224,7 @@ export default function WorkroomDetailsView({
                 <span className="font-bold font-mono text-slate-900 dark:text-zinc-100">₹{budgetNum.toLocaleString("en-IN")}</span>
               </div>
               <div className="py-2.5 flex items-center justify-between text-slate-600 dark:text-zinc-400">
-                <span className="font-medium">EduProva Escrow Protection & Trust Fee</span>
+                <span className="font-medium">FreelanceHub Escrow Protection & Trust Fee</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">Included (₹0)</span>
               </div>
               <div className="py-3 flex items-center justify-between text-slate-900 dark:text-zinc-50 font-black text-sm">
@@ -238,7 +238,7 @@ export default function WorkroomDetailsView({
           <div className="p-4 rounded-xl bg-slate-50/70 dark:bg-zinc-850/50 border border-slate-200/70 dark:border-zinc-800 flex items-center gap-3">
             <ShieldCheck size={18} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
             <p className="text-[11.5px] font-medium text-slate-600 dark:text-zinc-400 leading-snug">
-              EduProva Escrow guarantees funds are securely held and only released when both parties confirm satisfactory milestone delivery.
+              FreelanceHub Escrow guarantees funds are securely held and only released when both parties confirm satisfactory milestone delivery.
             </p>
           </div>
         </motion.div>
@@ -293,7 +293,7 @@ export default function WorkroomDetailsView({
                 <span>Dispute Mediation Support</span>
               </div>
               <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed font-normal pl-6">
-                If a disagreement occurs regarding project scope, either party can raise a dispute to freeze escrow funds and involve EduProva resolution staff.
+                If a disagreement occurs regarding project scope, either party can raise a dispute to freeze escrow funds and involve FreelanceHub resolution staff.
               </p>
             </div>
           </div>

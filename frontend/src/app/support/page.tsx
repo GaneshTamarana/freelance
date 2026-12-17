@@ -76,7 +76,7 @@ function SupportPageContent() {
 
     React.useEffect(() => {
         if (isChatOpen && chatMessages.length === 0) {
-            setChatMessages([{ id: 1, text: "Hello there! I'm an Agent from the Eduprova team. How can I assist you today?", sender: "agent", time: new Date().toLocaleTimeString() }]);
+            setChatMessages([{ id: 1, text: "Hello there! I'm an Agent from the FreelanceHub team. How can I assist you today?", sender: "agent", time: new Date().toLocaleTimeString() }]);
         }
     }, [isChatOpen, chatMessages.length]);
 
@@ -126,7 +126,7 @@ function SupportPageContent() {
 
     const faqs = [
         { q: "How do I hire a freelancer?", a: "To hire a freelancer, browse our services or post a project brief. Once you find a freelancer you like, click 'Contact' or 'Hire' to start the process.", cat: "I'M A CLIENT" },
-        { q: "Is my payment secure?", a: "Yes, Eduprova uses institutional-grade security for all transactions. Funds are held in escrow and only released when you approve the work.", cat: "BILLING & PAYMENTS" },
+        { q: "Is my payment secure?", a: "Yes, FreelanceHub uses institutional-grade security for all transactions. Funds are held in escrow and only released when you approve the work.", cat: "BILLING & PAYMENTS" },
         { q: "How can I become a seller?", a: "Click on your avatar and select 'Become a Seller'. Follow the onboarding steps to set up your profile and start offering services.", cat: "I'M A SELLER" },
         { q: "How do I withdraw my earnings?", a: "Go to your Earnings dashboard. Once your pending clears (typically 3-7 days), you can withdraw via Bank Transfer or UPI.", cat: "BILLING & PAYMENTS" },
         { q: "What should I do in a dispute?", a: "If you have a disagreement, try to resolve it through the workroom first. If that fails, click 'Raise a Dispute' to involve our mediation team.", cat: "TRUST AND SAFETY" },
@@ -394,7 +394,7 @@ function SupportPageContent() {
                                     Choose the best way to reach our support team. We're dedicated to providing you with the best possible assistance for any issues or questions you might have.
                                 </p>
                                 <p className="text-slate-500 dark:text-zinc-400 text-base font-medium leading-relaxed">
-                                    Whether you need immediate help via live chat or prefer to send a detailed email, our expert team is ready and waiting to ensure your Eduprova experience is seamless and successful.
+                                    Whether you need immediate help via live chat or prefer to send a detailed email, our expert team is ready and waiting to ensure your FreelanceHub experience is seamless and successful.
                                 </p>
                             </div>
 
@@ -515,7 +515,7 @@ function SupportPageContent() {
                                             </div>
                                             <div>
                                                 <label className="block text-[13px] font-bold text-slate-800 dark:text-zinc-200 mb-2">Email address</label>
-                                                <input type="email" placeholder="j.smith@eduprova.com" required className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-md px-4 py-2.5 text-slate-900 dark:text-zinc-50 text-sm font-medium outline-none focus:border-indigo-500 transition-all shadow-sm" />
+                                                <input type="email" placeholder="j.smith@freelancehub.com" required className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-md px-4 py-2.5 text-slate-900 dark:text-zinc-50 text-sm font-medium outline-none focus:border-indigo-500 transition-all shadow-sm" />
                                             </div>
                                         </div>
 

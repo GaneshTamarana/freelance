@@ -1,4 +1,5 @@
 import React from 'react';
+import { FreelanceHubLogo } from '@/components/ui/FreelanceHubLogo';
 
 const Authlayout: React.FC<{ children: React.ReactNode }> = ({ children }: { children: React.ReactNode }) => {
     return (
@@ -8,15 +9,14 @@ const Authlayout: React.FC<{ children: React.ReactNode }> = ({ children }: { chi
                 <img
                     src="/freelance/loginleft.png?v=4"
                     className="w-full h-full object-cover object-center select-none"
-                    alt="EduProva workspace"
+                    alt="FreelanceHub workspace"
                 />
-                {/* CSS Overlay for EduProva Logo on Laptop Screen */}
+                {/* CSS Overlay for FreelanceHub Logo on Laptop Screen */}
                 <div 
                     className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center select-none pointer-events-none tracking-tight font-sans"
-                    style={{ left: '68.77%', top: '57.1%', fontSize: '28px' }}
+                    style={{ left: '68.77%', top: '57.1%' }}
                 >
-                    <span className="font-semibold text-[#0091FF]">Edu</span>
-                    <span className="font-semibold text-[#EE2E95]">Prova</span>
+                    <FreelanceHubLogo size="sm" variant="dark" />
                 </div>
             </div>
 

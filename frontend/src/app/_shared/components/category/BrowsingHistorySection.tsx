@@ -117,7 +117,7 @@ export default function BrowsingHistorySection() {
           }
         }
         if (!sellerNameVal) {
-          sellerNameVal = g.sellerName || g.freelancerName || "EduProva Specialist";
+          sellerNameVal = g.sellerName || g.freelancerName || "FreelanceHub Specialist";
         }
 
         // Extract seller avatar with fallbacks

@@ -13,7 +13,7 @@ import TrustFeaturesSection from "./freelance-landing/components/TrustFeaturesSe
 import Footer from "./freelance-landing/components/Footer";
 
 export const metadata = {
-    title: "EduProva Freelance – Find the Right Expert. Pay Only When You're Satisfied.",
+    title: "FreelanceHub – Find the Right Expert. Pay Only When You're Satisfied.",
     description: "Connect with verified freelancers in development, design, writing, and marketing. Pay securely only after work is completed and approved.",
 };
 

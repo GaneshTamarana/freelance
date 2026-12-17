@@ -56,8 +56,8 @@ export default function GigCard({
 
   const isOwner = session?.user?.id === (seller?._id || seller?.id);
   const sellerName = seller
-    ? (seller.name || `${seller.firstName || ''} ${seller.lastName || ''}`.trim() || seller.username || "EduProva Specialist")
-    : "EduProva Specialist";
+    ? (seller.name || `${seller.firstName || ''} ${seller.lastName || ''}`.trim() || seller.username || "FreelanceHub Specialist")
+    : "FreelanceHub Specialist";
   const sellerAvatarUrl = seller?.avatar || seller?.image || seller?.profileImage || null;
 
   const [saved, setSaved] = useState(isInitiallySaved);

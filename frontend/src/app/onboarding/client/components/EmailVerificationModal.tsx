@@ -53,7 +53,7 @@ export default function EmailVerificationModal({
             // Push browser notification if allowed
             if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
               try {
-                new Notification("Eduprova Email Verification", {
+                new Notification("FreelanceHub Email Verification", {
                   body: msg,
                   icon: "/favicon.ico"
                 });
@@ -168,7 +168,7 @@ export default function EmailVerificationModal({
 
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         try {
-          new Notification("Eduprova Email Verification", {
+          new Notification("FreelanceHub Email Verification", {
             body: msg,
             icon: "/favicon.ico"
           });

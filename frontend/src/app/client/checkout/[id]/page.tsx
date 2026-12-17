@@ -158,7 +158,7 @@ export default function ContractCheckoutPage() {
                     key: sessionData.key_id,
                     amount: sessionData.amount,
                     currency: sessionData.currency || "INR",
-                    name: "Eduprova Freelance",
+                    name: "FreelanceHub",
                     description: `Escrow Funding: ${projectTitle}`,
                     order_id: sessionData.id,
                     handler: async (response: any) => {
@@ -222,7 +222,7 @@ export default function ContractCheckoutPage() {
                     key: sessionData.key_id,
                     amount: sessionData.amount,
                     currency: sessionData.currency || "INR",
-                    name: "Eduprova Freelance",
+                    name: "FreelanceHub",
                     description: `Hire: ${projectTitle}`,
                     order_id: sessionData.id,
                     config: { display: { defaultBlock: 'card' } },
@@ -625,7 +625,7 @@ export default function ContractCheckoutPage() {
                                                 exit={{ height: 0, opacity: 0 }}
                                                 className="p-4 bg-white dark:bg-zinc-900 text-xs text-slate-600 dark:text-zinc-400 space-y-2 border-t border-slate-100 dark:border-zinc-800 leading-relaxed"
                                             >
-                                                <p>Funds are deposited into Eduprova's secure banking escrow and are not immediately disbursed to the Freelancer. Funds will only be transferred to the Freelancer once the Client explicitly reviews and approves the deliverable in the Workroom, or after the 3-day acceptance window lapses without dispute.</p>
+                                                <p>Funds are deposited into FreelanceHub's secure banking escrow and are not immediately disbursed to the Freelancer. Funds will only be transferred to the Freelancer once the Client explicitly reviews and approves the deliverable in the Workroom, or after the 3-day acceptance window lapses without dispute.</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -676,7 +676,7 @@ export default function ContractCheckoutPage() {
                                                 exit={{ height: 0, opacity: 0 }}
                                                 className="p-4 bg-white dark:bg-zinc-900 text-xs text-slate-600 dark:text-zinc-400 space-y-2 border-t border-slate-100 dark:border-zinc-800 leading-relaxed"
                                             >
-                                                <p>Both parties agree to submit unresolved disagreements to Eduprova's Dispute Center. Escrow funds will remain safely locked during mediation until an amicable resolution is reached or arbitrated.</p>
+                                                <p>Both parties agree to submit unresolved disagreements to FreelanceHub's Dispute Center. Escrow funds will remain safely locked during mediation until an amicable resolution is reached or arbitrated.</p>
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -720,7 +720,7 @@ export default function ContractCheckoutPage() {
                                     className="w-5 h-5 rounded border-slate-300 dark:border-zinc-700 text-brand-primary focus:ring-brand-primary cursor-pointer mt-0.5 shrink-0 transition-all"
                                 />
                                 <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-zinc-200 group-hover:text-slate-900 dark:group-hover:text-zinc-100 leading-relaxed transition-colors">
-                                    I have reviewed the contract scope, deliverables schedule, IP transfer clauses, cancellation terms, and 3-day acceptance criteria. I authorize Eduprova to fund ₹{totalAmount.toLocaleString('en-IN')} into escrow.
+                                    I have reviewed the contract scope, deliverables schedule, IP transfer clauses, cancellation terms, and 3-day acceptance criteria. I authorize FreelanceHub to fund ₹{totalAmount.toLocaleString('en-IN')} into escrow.
                                 </span>
                             </label>
                         </div>
@@ -830,7 +830,7 @@ export default function ContractCheckoutPage() {
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <span className="w-5 h-5 rounded-full bg-brand-primary/10 text-brand-primary font-bold flex items-center justify-center text-[10px] shrink-0">2</span>
-                                    <span>Funds remain locked in <strong>Eduprova Escrow</strong>.</span>
+                                    <span>Funds remain locked in <strong>FreelanceHub Escrow</strong>.</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <span className="w-5 h-5 rounded-full bg-brand-primary/10 text-brand-primary font-bold flex items-center justify-center text-[10px] shrink-0">3</span>

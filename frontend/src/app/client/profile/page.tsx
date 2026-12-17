@@ -132,7 +132,7 @@ export default function ClientProfileDashboardPage() {
   });
 
   useEffect(() => {
-    document.title = "Client Dashboard | EduProva Professional";
+    document.title = "Client Dashboard | FreelanceHub Professional";
   }, []);
 
   useEffect(() => {

@@ -2,7 +2,6 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { UsersService } from '../users/users.service.js';
 import { SellerProfilesService } from '../seller-profiles/seller-profiles.service.js';
 import { ClientProfilesService } from '../client-profiles/client-profiles.service.js';
-import { SocialService } from '../social/social.service.js';
 import { FreelancerProfileSummaryDto } from './dto/profile-summary.dto.js';
 import { ClientProfileSummaryDto } from '../client-profiles/dto/client-profile.dto.js';
 
@@ -12,7 +11,6 @@ export class FreelancePublicProfileService {
     private readonly usersService: UsersService,
     private readonly sellerProfilesService: SellerProfilesService,
     private readonly clientProfilesService: ClientProfilesService,
-    private readonly socialService: SocialService,
   ) {}
 
   async getFreelancerProfile(identifier: string): Promise<FreelancerProfileSummaryDto> {
@@ -23,10 +21,10 @@ export class FreelancePublicProfileService {
 
     const userIdStr = user._id.toString();
 
-    const [sellerProfileResult, socialCounts] = await Promise.all([
-      this.sellerProfilesService.findByUser(userIdStr).catch(() => null),
-      this.socialService.getCounts(userIdStr).catch(() => ({ followers: 0, following: 0 })),
-    ]);
+    const sellerProfileResult = await this.sellerProfilesService
+      .findByUser(userIdStr)
+      .catch(() => null);
+    const socialCounts = { followers: 0, following: 0 };
 
     const sellerProfile = sellerProfileResult ? { ...sellerProfileResult, portfolio: [] } : null;
 
@@ -68,10 +66,7 @@ export class FreelancePublicProfileService {
 
   async getClientProfile(identifier: string): Promise<ClientProfileSummaryDto> {
     const publicProfile = await this.clientProfilesService.getClientPublicProfile(identifier);
-    const userIdStr = publicProfile.user._id;
-
-    const socialCounts = await this.socialService.getCounts(userIdStr).catch(() => ({ followers: 0, following: 0 }));
-    publicProfile.socialCounts = socialCounts;
+    publicProfile.socialCounts = { followers: 0, following: 0 };
 
     return publicProfile;
   }

@@ -186,7 +186,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
     }
   };
 
-  // PDF Export Generation (Complete Legal Agreement & EduProva Digital Seal)
+  // PDF Export Generation (Complete Legal Agreement & FreelanceHub Digital Seal)
   const handleDownloadContract = async (contract: any) => {
     const loadJsPDF = () => {
       return new Promise((resolve) => {
@@ -236,7 +236,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
           doc.setFont("helvetica", "normal");
           doc.setFontSize(7.5);
           doc.setTextColor(148, 163, 184);
-          doc.text(`EDUPROVA FREELANCE ESCROW PLATFORM  |  CONTRACT ${contractNumber}`, 20, 15);
+          doc.text(`FREELANCEHUB ESCROW PLATFORM  |  CONTRACT ${contractNumber}`, 20, 15);
           doc.setDrawColor(226, 232, 240);
           doc.setLineWidth(0.3);
           doc.line(20, 18, 190, 18);
@@ -245,7 +245,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
 
       // ─── PAGE 1: HEADER & PRIMARY PARTICULARS ────────────────────────────────
       // Brand Header
-      doc.setFillColor(37, 99, 235); // EduProva Blue
+      doc.setFillColor(37, 99, 235); // FreelanceHub Blue
       doc.rect(20, currentY, 7, 7, "F");
       doc.setFillColor(99, 102, 241); // Indigo
       doc.rect(28, currentY, 3.5, 7, "F");
@@ -253,7 +253,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
       doc.setTextColor(15, 23, 42);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13);
-      doc.text("EDUPROVA", 35, currentY + 5.5);
+      doc.text("FREELANCEHUB", 35, currentY + 5.5);
 
       doc.setFontSize(8);
       doc.setTextColor(99, 102, 241);
@@ -367,7 +367,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
       doc.setFontSize(8.5);
       doc.setFont("helvetica", "normal");
       doc.setTextColor(71, 85, 105);
-      const ipText = "3.1 Work Made for Hire: Upon full disbursement of agreed milestone funds from EduProva Escrow, all worldwide copyright, title, patent, commercial, and moral rights in custom deliverables transfer exclusively and irrevocably to the Client.\n3.2 Pre-Existing Frameworks: Any pre-existing libraries, toolkits, or open-source components remain licensed to the Client on a perpetual, irrevocable, worldwide, royalty-free basis.";
+      const ipText = "3.1 Work Made for Hire: Upon full disbursement of agreed milestone funds from FreelanceHub Escrow, all worldwide copyright, title, patent, commercial, and moral rights in custom deliverables transfer exclusively and irrevocably to the Client.\n3.2 Pre-Existing Frameworks: Any pre-existing libraries, toolkits, or open-source components remain licensed to the Client on a perpetual, irrevocable, worldwide, royalty-free basis.";
       const splitIp = doc.splitTextToSize(ipText, 170);
       doc.text(splitIp, 20, currentY);
 
@@ -418,13 +418,13 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
       doc.setFontSize(8.5);
       doc.setFont("helvetica", "normal");
       doc.setTextColor(71, 85, 105);
-      const disputeText = "6.1 Locked Escrow: 100% of contract funds are held in neutral escrow until deliverable verification.\n6.2 Arbitration: In the event of a dispute regarding scope fulfillment, funds remain frozen, and EduProva Arbitration Services acts as the binding mediator pursuant to Platform Escrow Terms.";
+      const disputeText = "6.1 Locked Escrow: 100% of contract funds are held in neutral escrow until deliverable verification.\n6.2 Arbitration: In the event of a dispute regarding scope fulfillment, funds remain frozen, and FreelanceHub Arbitration Services acts as the binding mediator pursuant to Platform Escrow Terms.";
       const splitDispute = doc.splitTextToSize(disputeText, 170);
       doc.text(splitDispute, 20, currentY);
 
       currentY += splitDispute.length * 4.2 + 10;
 
-      // ─── SIGNATURE BLOCK WITH EDUPROVA DIGITAL SEAL ─────────────────────────
+      // ─── SIGNATURE BLOCK WITH FREELANCEHUB DIGITAL SEAL ─────────────────────────
       checkPageBreak(65);
       doc.setFontSize(10);
       doc.setFont("helvetica", "bold");
@@ -464,7 +464,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
 
       currentY += 33;
 
-      // ─── OFFICIAL EDUPROVA DIGITAL TRUST SEAL ───────────────────────────────
+      // ─── OFFICIAL FREELANCEHUB DIGITAL TRUST SEAL ───────────────────────────────
       doc.setFillColor(238, 242, 252); // Soft brand tint
       doc.setDrawColor(199, 210, 254);
       doc.roundedRect(20, currentY, 170, 24, 2, 2, "FD");
@@ -480,7 +480,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
       doc.setFontSize(8.5);
       doc.setFont("helvetica", "bold");
       doc.setTextColor(30, 58, 138); // Navy blue
-      doc.text("OFFICIALLY SEALED & VERIFIED BY EDUPROVA ESCROW TRUSTEE", 40, currentY + 7);
+      doc.text("OFFICIALLY SEALED & VERIFIED BY FREELANCEHUB ESCROW TRUSTEE", 40, currentY + 7);
 
       doc.setFontSize(7.5);
       doc.setFont("helvetica", "normal");
@@ -500,11 +500,11 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
         doc.setDrawColor(226, 232, 240);
         doc.setLineWidth(0.3);
         doc.line(20, 284, 190, 284);
-        doc.text(`Secured by EduProva Escrow & Legal Trust Protocol  |  Verification: https://eduprova.com/verify/${contractNumber}`, 20, 289);
+        doc.text(`Secured by FreelanceHub Escrow & Legal Trust Protocol  |  Verification: https://freelancehub.com/verify/${contractNumber}`, 20, 289);
         doc.text(`Page ${i} of ${totalPages}`, 175, 289);
       }
 
-      doc.save(`EduProva-Contract-${contractNumber}.pdf`);
+      doc.save(`FreelanceHub-Contract-${contractNumber}.pdf`);
       toast.success("Complete Signed Contract PDF downloaded successfully!");
     } catch (err: any) {
       toast.error("Failed to generate PDF: " + (err?.message || "Unknown error"));
@@ -914,7 +914,7 @@ export default function SharedContractsView({ role = 'freelancer' }: SharedContr
                             { key: 'commercial', title: '01. Commercial Terms & Escrow Hold', content: 'Funds are securely locked in banking escrow. No disbursements occur until client approves final work or 3-day acceptance window elapses.' },
                             { key: 'revisions', title: '02. Revision Limits & Scope Creep Protection', content: 'Revisions cover refinements and adjustments to agreed deliverables. New feature requests require a formal contract amendment.' },
                             { key: 'ip', title: '03. Intellectual Property & Pre-Existing Code', content: 'Custom work created under this agreement transfers exclusively to Client. Pre-existing frameworks remain licensed to Client royalty-free.' },
-                            { key: 'cancellation', title: '04. Cancellation & Dispute Guarantee', content: '100% refund eligible if cancelled prior to work start. In case of disagreement, funds remain locked during Eduprova dispute mediation.' }
+                            { key: 'cancellation', title: '04. Cancellation & Dispute Guarantee', content: '100% refund eligible if cancelled prior to work start. In case of disagreement, funds remain locked during FreelanceHub dispute mediation.' }
                           ].map((c) => (
                             <div key={c.key} className="border border-slate-200/70 dark:border-zinc-800 rounded-xl overflow-hidden">
                               <button

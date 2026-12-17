@@ -76,7 +76,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         {/* Support helper */}
         <p className="text-xs text-slate-400 dark:text-zinc-500 mt-6 flex items-center justify-center gap-1">
           <ShieldAlert size={13} aria-hidden="true" />
-          <span>If this persists, contact Eduprova Support.</span>
+          <span>If this persists, contact FreelanceHub Support.</span>
         </p>
       </div>
     </div>

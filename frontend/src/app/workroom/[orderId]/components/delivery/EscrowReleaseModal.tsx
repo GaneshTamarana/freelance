@@ -216,7 +216,7 @@ export default function EscrowReleaseModal({ isOpen, onClose, onSuccess, milesto
                             <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 rounded-xl p-3.5 flex gap-2.5 text-amber-800 dark:text-amber-300 text-left">
                                 <Info size={16} className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
                                 <p className="text-xs font-medium leading-relaxed">
-                                    Once payment is released, funds are immediately disbursed to the freelancer. If any dispute arises later, it must be submitted through Eduprova Mediation.
+                                    Once payment is released, funds are immediately disbursed to the freelancer. If any dispute arises later, it must be submitted through FreelanceHub Mediation.
                                 </p>
                             </div>
 

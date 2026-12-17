@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import HeaderAvatarSidebar from "@/app/_shared/HeaderAvatarSidebar";
+import { FreelanceHubLogo } from "@/components/ui/FreelanceHubLogo";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -71,15 +72,8 @@ export default function Navbar() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 h-[64px] sm:h-[72px] lg:h-[80px] flex items-center justify-between">
 
         {/* LOGO */}
-        <Link href={homeUrl} className="flex items-center gap-2.5 flex-shrink-0 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0052ff] via-indigo-600 to-blue-500 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-            </svg>
-          </div>
-          <span className="text-slate-900 dark:text-white text-[20px] sm:text-[22px] font-bold tracking-tight">
-            Edu<span className="text-[#0052ff]">Prova</span>
-          </span>
+        <Link href={homeUrl} className="flex items-center shrink-0 group">
+          <FreelanceHubLogo size="md" iconClassName="group-hover:scale-105 transition-transform" />
         </Link>
 
         {/* DESKTOP NAV */}

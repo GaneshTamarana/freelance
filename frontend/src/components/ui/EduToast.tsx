@@ -1,5 +1,5 @@
 /**
- * EduToast — Custom toast system for EduProva
+ * EduToast — Custom toast system for FreelanceHub
  *
  * Usage anywhere in the app:
  *   import { showToast } from "@/components/ui/EduToast";

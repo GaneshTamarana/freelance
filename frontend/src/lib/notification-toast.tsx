@@ -10,7 +10,7 @@ interface NotificationData {
 }
 
 export function showInAppToast(payload: any, router: any): void {
-  const title = payload.notification?.title || payload.data?.title || 'Eduprova';
+  const title = payload.notification?.title || payload.data?.title || 'FreelanceHub';
   const body = payload.notification?.body || payload.data?.body || '';
   const data = (payload.data || {}) as NotificationData;
 

@@ -293,7 +293,7 @@ export default function AddParticipantsPanel({
                 </div>
                 {!isSearching && (
                     <p className="text-[10.5px] text-slate-400 mt-2 px-1">
-                        Showing your followers & following. Search to find anyone on Eduprova.
+                        Showing your followers & following. Search to find anyone on FreelanceHub.
                     </p>
                 )}
             </div>
@@ -340,7 +340,7 @@ export default function AddParticipantsPanel({
                                 <Users size={30} className="opacity-30" />
                                 <p className="text-sm text-center px-8">
                                     You have no followers/following yet.{" "}
-                                    <span className="text-blue-500">Search above</span> to find anyone on Eduprova.
+                                    <span className="text-blue-500">Search above</span> to find anyone on FreelanceHub.
                                 </p>
                             </motion.div>
                         )}

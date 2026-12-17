@@ -631,7 +631,7 @@ export class UsersController {
     res.header('Content-Type', 'application/json');
     res.header(
       'Content-Disposition',
-      'attachment; filename=my-eduprova-data.json',
+      'attachment; filename=my-freelancehub-data.json',
     );
     return res.send(data);
   }

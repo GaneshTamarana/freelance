@@ -55,7 +55,7 @@ export default function PhoneVerificationModal({
             // Push browser notification if allowed
             if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
               try {
-                new Notification("Eduprova Phone Verification", {
+                new Notification("FreelanceHub Phone Verification", {
                   body: msg,
                   icon: "/favicon.ico"
                 });
@@ -170,7 +170,7 @@ export default function PhoneVerificationModal({
 
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         try {
-          new Notification("Eduprova Phone Verification", {
+          new Notification("FreelanceHub Phone Verification", {
             body: msg,
             icon: "/favicon.ico"
           });

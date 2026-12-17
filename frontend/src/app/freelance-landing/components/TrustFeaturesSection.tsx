@@ -21,7 +21,7 @@ const FEATURES = [
   {
     icon: Clock,
     title: "93% on-time delivery rate",
-    desc: "The majority of EduProva projects are delivered on or before the agreed deadline."
+    desc: "The majority of FreelanceHub projects are delivered on or before the agreed deadline."
   },
 ];
 
@@ -31,10 +31,10 @@ export default function TrustFeaturesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <span className="inline-block text-[#0052ff] dark:text-blue-400 text-xs sm:text-[13px] font-extrabold tracking-wider uppercase mb-3 px-3 py-1 bg-white/80 dark:bg-zinc-800 rounded-full border border-blue-100 dark:border-zinc-700 shadow-2xs">
-            Why EduProva
+            Why FreelanceHub
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
-            Why Choose EduProva Freelance?
+            Why Choose FreelanceHub?
           </h2>
           <p className="text-slate-600 dark:text-zinc-400 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto font-medium">
             Built for modern businesses that need reliable, high-quality talent — fast.

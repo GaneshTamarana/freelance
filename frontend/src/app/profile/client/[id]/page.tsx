@@ -162,7 +162,7 @@ export default function ClientPublicProfile() {
 
   useEffect(() => {
     if (coreData) {
-      document.title = `${coreData.user.firstName}'s Profile | EduProva`;
+      document.title = `${coreData.user.firstName}'s Profile | FreelanceHub`;
       fetchFollowingIds();
     }
   }, [coreData, fetchFollowingIds]);
