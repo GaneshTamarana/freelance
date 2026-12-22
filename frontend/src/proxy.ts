@@ -52,7 +52,7 @@ export default async function proxy(req: NextRequest) {
     if (secret) {
         try {
             token = await getToken({
-                req,
+                req: req as any,
                 secret,
                 cookieName: sessionCookieName,
                 secureCookie: isProduction,
