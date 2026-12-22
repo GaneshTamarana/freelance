@@ -69,10 +69,6 @@ Thumbs.db
 # K8s Secrets
 k8s/backend-secrets.yaml
 
-# Local package configuration overrides
-backend/package.json
-apps/freelance-web/package.json
-
 /1.Docsguide
 /1.Doscguide
 
