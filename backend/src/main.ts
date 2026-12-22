@@ -118,7 +118,7 @@ async function bootstrap() {
 
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ bodyLimit: 52 * 1024 * 1024 }),
+    new FastifyAdapter({ bodyLimit: 52 * 1024 * 1024, trustProxy: true }),
     { rawBody: true },
   );
   logger.log('✅ Nest application created, configuring plugins...');

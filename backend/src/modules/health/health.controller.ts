@@ -14,14 +14,24 @@ export class HealthController {
   async check() {
     const mongoStatus = this.connection.readyState === 1 ? 'up' : 'down';
 
-    let redisStatus = 'down';
-    try {
-      const redisPing = await this.redisService.ping();
-      if (redisPing === 'PONG') {
-        redisStatus = 'up';
+    const redisConfigured = Boolean(
+      (process.env.REDIS_URL && process.env.REDIS_URL !== 'PLACEHOLDER') ||
+        (process.env.UPSTASH_REDIS_REST_URL &&
+          process.env.UPSTASH_REDIS_REST_URL !== 'PLACEHOLDER'),
+    );
+
+    let redisStatus: 'up' | 'down' | 'disabled' = redisConfigured
+      ? 'down'
+      : 'disabled';
+    if (redisConfigured) {
+      try {
+        const redisPing = await this.redisService.ping();
+        if (redisPing === 'PONG') {
+          redisStatus = 'up';
+        }
+      } catch (e) {
+        redisStatus = 'down';
       }
-    } catch (e) {
-      redisStatus = 'down';
     }
 
     // Memory Check
@@ -33,7 +43,9 @@ export class HealthController {
     const isMemoryHealthy = heapUsedMB < 800;
 
     const isUp =
-      mongoStatus === 'up' && redisStatus === 'up' && isMemoryHealthy;
+      mongoStatus === 'up' &&
+      (!redisConfigured || redisStatus === 'up') &&
+      isMemoryHealthy;
 
     const response = {
       status: isUp ? 'ok' : 'error',
