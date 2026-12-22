@@ -19,26 +19,15 @@ export class Activity {
   @Prop({
     type: String,
     enum: [
-      // Social
+      // Core messaging / system
       'mention',
-      'post_mention',
       'reply',
-      'meeting_invite',
-      'meeting_update',
-      'meeting_reminder',
-      'community_added',
       'group_added',
-      'post_like',
-      'post_comment',
-      'post_share',
-      'story_like',
-      'story_comment',
       'direct_message',
       'system_alert',
       'follow',
       'follow_request',
       'follow_request_accepted',
-      'course_like',
       // Freelance
       'freelance_order_placed',
       'freelance_order_accepted',
@@ -49,15 +38,13 @@ export class Activity {
       'freelance_payment_released',
       'freelance_dispute_raised',
       'freelance_proposal_accepted',
-      // Jobs
-      'job_status_update',
     ],
     required: true,
   })
   type: string;
 
   @Prop({ type: String, required: true })
-  entityType: string; // 'message', 'post', 'meeting', 'community', etc.
+  entityType: string; // 'message', 'conversation', 'order', 'proposal', 'contract', etc.
 
   @Prop({ type: MongooseSchema.Types.ObjectId, required: true })
   entityId: string; // ID of the related entity

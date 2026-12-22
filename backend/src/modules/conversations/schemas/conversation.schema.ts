@@ -4,8 +4,6 @@ import { Document, Schema as MongooseSchema, Types } from 'mongoose';
 export enum ConversationType {
   DIRECT = 'direct',
   GROUP = 'group',
-  COMMUNITY_GROUP = 'community_group',
-  ANNOUNCEMENT = 'announcement',
   GENERAL_CHAT = 'general_chat',
   SERVICE_INQUIRY = 'service_inquiry',
   DIRECT_HIRE = 'direct_hire',
@@ -32,10 +30,9 @@ export enum MemberRole {
 }
 
 /**
- * Identifies which product module this conversation belongs to.
- * Used to isolate main-web (student/teacher) chats from freelance chats.
- * - 'main'      — DMs, Groups, Community chats (used by apps/main-web)
- * - 'freelance' — Inquiries, Direct Hires, Workrooms (used by apps/freelance-web)
+ * Identifies which scope this conversation belongs to.
+ * - 'main'      — General DMs and group chats
+ * - 'freelance' — Inquiries, Direct Hires, Workrooms
  */
 export enum ModuleScope {
   MAIN = 'main',
@@ -116,13 +113,6 @@ export class Conversation extends Document {
   createdBy: Types.ObjectId;
 
   @Prop({
-    type: MongooseSchema.Types.ObjectId,
-    ref: 'Community',
-    default: null,
-  })
-  communityId?: Types.ObjectId;
-
-  @Prop({
     type: [{ type: MongooseSchema.Types.ObjectId, ref: 'Message' }],
     default: [],
   })
@@ -170,9 +160,6 @@ export class Conversation extends Document {
 
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', default: null, index: true })
   sellerUserId?: Types.ObjectId;
-
-  @Prop({ type: Boolean, default: false })
-  isMeetingGroup?: boolean;
 
   @Prop({
     type: {

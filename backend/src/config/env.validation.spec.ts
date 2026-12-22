@@ -14,7 +14,6 @@ describe('Environment Validation', () => {
     AI_TIMEOUT_MS: '30000',
     JWT_SECRET: 'test-secret',
     FRONTEND_URL: 'http://localhost:3000',
-    DEEPGRAM_API_KEY: 'test-key',
     CLOUDINARY_CLOUD_NAME: 'test',
     CLOUDINARY_API_KEY: 'test',
     CLOUDINARY_API_SECRET: 'test',

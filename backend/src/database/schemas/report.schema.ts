@@ -8,19 +8,11 @@ export class Report {
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', required: true })
   reporterId: MongooseSchema.Types.ObjectId;
 
-  @Prop({ required: true, enum: ['user', 'group', 'post', 'story', 'course', 'gig'] })
+  @Prop({ required: true, enum: ['user', 'gig', 'project', 'order'] })
   reportedEntityType: string;
 
   @Prop({ required: true, type: MongooseSchema.Types.ObjectId })
   reportedEntityId: MongooseSchema.Types.ObjectId;
-
-  /** For post reports — populated from Posts collection */
-  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Post' })
-  postId: MongooseSchema.Types.ObjectId;
-
-  /** For story reports — populated from Stories collection */
-  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Story' })
-  storyId: MongooseSchema.Types.ObjectId;
 
   @Prop({ required: true })
   reason: string;

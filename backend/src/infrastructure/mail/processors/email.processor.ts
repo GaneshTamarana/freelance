@@ -16,12 +16,6 @@ export class EmailProcessor extends WorkerHost {
 
     try {
       switch (job.name) {
-        case 'order-receipt':
-          return await this.emailService.sendOrderReceiptInternal(
-            job.data.to,
-            job.data.order,
-            job.data.user,
-          );
         case 'account-removal':
           return await this.emailService.sendAccountRemovalNoticeInternal(
             job.data.to,
@@ -32,12 +26,6 @@ export class EmailProcessor extends WorkerHost {
             job.data.to,
             job.data.role,
             job.data.inviteLink,
-          );
-        case 'meeting-invite':
-          return await this.emailService.sendMeetingInviteInternal(
-            job.data.to,
-            job.data.meeting,
-            job.data.host,
           );
         case 'freelance-notification':
           return await this.emailService.sendFreelanceNotificationInternal(

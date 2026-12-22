@@ -43,10 +43,6 @@ export class ReportsService {
       reporterId,
       reportedEntityType,
       reportedEntityId,
-      // If it's a post, also store the postId for easy population
-      postId: reportedEntityType === 'post' ? reportedEntityId : undefined,
-      // If it's a story, also store the storyId for easy population
-      storyId: reportedEntityType === 'story' ? reportedEntityId : undefined,
       reason,
       description,
       status: 'pending',
@@ -75,22 +71,6 @@ export class ReportsService {
     const reports = await this.reportModel
       .find(filter)
       .populate('reporterId', 'firstName lastName email avatar username')
-      .populate({
-        path: 'postId',
-        select: 'caption media fileType authorId createdAt',
-        populate: {
-          path: 'authorId',
-          select: 'firstName lastName avatar username',
-        },
-      })
-      .populate({
-        path: 'storyId',
-        select: 'mediaUrl mediaUrls mediaType userId createdAt',
-        populate: {
-          path: 'userId',
-          select: 'firstName lastName avatar username',
-        },
-      })
       .sort({ createdAt: -1 })
       .exec();
 

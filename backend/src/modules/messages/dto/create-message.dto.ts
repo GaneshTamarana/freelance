@@ -77,18 +77,6 @@ export class CreateMessageDto {
   @IsOptional()
   replyTo?: string;
 
-  @IsString()
-  @IsOptional()
-  storyId?: string;
-
-  @IsString()
-  @IsOptional()
-  storyThumbnail?: string;
-
-  @IsString()
-  @IsOptional()
-  meetingId?: string;
-
   @IsBoolean()
   @IsOptional()
   isEncrypted?: boolean;
@@ -117,23 +105,7 @@ export class CreateMessageDto {
 
   @IsString()
   @IsOptional()
-  postId?: string;
-
-  @IsString()
-  @IsOptional()
-  courseId?: string;
-
-  @IsString()
-  @IsOptional()
-  jobId?: string;
-
-  @IsString()
-  @IsOptional()
   gigId?: string;
-
-  @IsString()
-  @IsOptional()
-  snippetId?: string;
 
   @IsString()
   @IsOptional()

@@ -68,11 +68,6 @@ export class MessagesService implements OnModuleInit {
       'chat-images',
       'chat-attachments',
       'workroom-shared-files',
-      'group_avatars',
-      'community_avatars',
-      'live-streams',
-      'recruiter_verifications',
-      'course-library',
     ];
 
     if (folder && !ALLOWED_FOLDERS.includes(folder)) {
@@ -116,23 +111,9 @@ export class MessagesService implements OnModuleInit {
       );
     }
     try {
-      // ── Announcement group guard ─────────────────────────────────────────────
-      // Only admins can post in announcement-type conversations.
       const conversation = await this.conversationsService.findById(
         createMessageDto.conversationId,
       );
-      if (conversation && (conversation as any).type === 'announcement') {
-        const isAdmin = (conversation as any).participants?.some(
-          (p: any) =>
-            (p.userId?._id?.toString() ?? p.userId?.toString()) === senderId &&
-            p.role === 'admin',
-        );
-        if (!isAdmin) {
-          throw new ForbiddenException(
-            'Only admins can post in announcement groups.',
-          );
-        }
-      }
 
       // ── Group Permissions guard ──────────────────────────────────────────────
       if (conversation && (conversation as any).settings?.groupPermissions) {
@@ -340,40 +321,15 @@ export class MessagesService implements OnModuleInit {
             Types.ObjectId.isValid(createMessageDto.replyTo)
             ? new Types.ObjectId(createMessageDto.replyTo)
             : null,
-        meetingId:
-          createMessageDto.meetingId &&
-            Types.ObjectId.isValid(createMessageDto.meetingId)
-            ? new Types.ObjectId(createMessageDto.meetingId)
-            : null,
         orderId:
           createMessageDto.orderId &&
             Types.ObjectId.isValid(createMessageDto.orderId)
             ? new Types.ObjectId(createMessageDto.orderId)
             : null,
-        postId:
-          createMessageDto.postId &&
-            Types.ObjectId.isValid(createMessageDto.postId)
-            ? new Types.ObjectId(createMessageDto.postId)
-            : null,
-        courseId:
-          createMessageDto.courseId &&
-            Types.ObjectId.isValid(createMessageDto.courseId)
-            ? new Types.ObjectId(createMessageDto.courseId)
-            : null,
-        jobId:
-          createMessageDto.jobId &&
-            Types.ObjectId.isValid(createMessageDto.jobId)
-            ? new Types.ObjectId(createMessageDto.jobId)
-            : null,
         gigId:
           createMessageDto.gigId &&
             Types.ObjectId.isValid(createMessageDto.gigId)
             ? new Types.ObjectId(createMessageDto.gigId)
-            : null,
-        snippetId:
-          createMessageDto.snippetId &&
-            Types.ObjectId.isValid(createMessageDto.snippetId)
-            ? new Types.ObjectId(createMessageDto.snippetId)
             : null,
         milestoneId: createMessageDto.milestoneId || null,
         role: createMessageDto.role || null,

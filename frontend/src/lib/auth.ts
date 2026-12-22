@@ -145,7 +145,6 @@ export const authOptions: NextAuthOptions = {
                 httpOnly: true,
                 sameSite: 'lax',
                 path: '/',
-                domain: process.env.NODE_ENV === 'production' ? '.eduprova.tech' : undefined,
                 secure: process.env.NODE_ENV === 'production',
             }
         }
@@ -299,6 +298,6 @@ export const authOptions: NextAuthOptions = {
         strategy: "jwt",
         maxAge: 15 * 24 * 60 * 60,
     },
-    secret: process.env.NEXTAUTH_SECRET!,
+    secret: process.env.NEXTAUTH_SECRET,
     debug: process.env.NODE_ENV === "development",
 };

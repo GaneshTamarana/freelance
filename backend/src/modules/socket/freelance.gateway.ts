@@ -10,7 +10,7 @@ import { Logger, UseGuards } from '@nestjs/common';
 import { WsException } from '@nestjs/websockets';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { WsJwtGuard } from '../auth/guards/ws-jwt.guard.js';
+import { WsJwtGuard } from '../../shared/guards/ws-jwt.guard.js';
 import { getAllowedOrigins } from '../../config/cors.config.js';
 import {
   FreelanceOrder,

@@ -1,4 +1,4 @@
-import { getServerSession } from "next-auth";
+import { getServerSession, type Session } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Navbar from "./freelance-landing/components/Navbar";
@@ -18,7 +18,12 @@ export const metadata = {
 };
 
 export default async function Home() {
-    const session = await getServerSession(authOptions);
+    let session: Session | null = null;
+    try {
+        session = await getServerSession(authOptions);
+    } catch (err) {
+        console.error("[Home] Failed to resolve server session:", err);
+    }
 
     if (session) {
         const roles: string[] = (session.user as any)?.roles ?? [];

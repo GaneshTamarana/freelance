@@ -14,12 +14,17 @@
  */
 
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
+import { getServerSession, type Session } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { freelanceApi } from "@/lib/freelance-api";
 
 export default async function SettingsRedirectPage() {
-    const session = await getServerSession(authOptions);
+    let session: Session | null = null;
+    try {
+        session = await getServerSession(authOptions);
+    } catch (err) {
+        console.error("[SettingsRedirectPage] Failed to resolve server session:", err);
+    }
 
     if (!session) {
         // Unauthenticated — proxy.ts will catch this, but be explicit

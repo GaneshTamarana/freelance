@@ -143,8 +143,6 @@ async function bootstrap() {
           `'self'`,
           'https://*.cloudinary.com',
           'https://api.razorpay.com',
-          'https://test.eduprova.tech',
-          'wss://test.eduprova.tech',
           'ws:',
           'wss:',
         ],
@@ -178,9 +176,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
-  const { AllExceptionsFilter } = await import('./all-exceptions.filter.js');
-  app.useGlobalFilters(new AllExceptionsFilter());
 
   // Register multipart with increased limits
   // 50MB to support gig video uploads — stored on Cloudinary under freelance-gig-videos/

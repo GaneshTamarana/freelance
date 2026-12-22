@@ -49,6 +49,17 @@ const LoginContent: React.FC = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const callbackUrl = searchParams.get('callbackUrl');
+    const authError = searchParams.get('error');
+
+    useEffect(() => {
+        if (authError === 'Configuration') {
+            setError('Authentication is temporarily misconfigured on the server. Please contact support or try again shortly.');
+        } else if (authError === 'AccessDenied') {
+            setError('Access denied. Please sign in with an authorized account.');
+        } else if (authError && authError !== 'CredentialsSignin') {
+            setError('Unable to complete sign-in. Please try again.');
+        }
+    }, [authError]);
 
     const {
         register,

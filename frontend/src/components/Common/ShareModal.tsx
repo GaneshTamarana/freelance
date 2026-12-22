@@ -228,21 +228,13 @@ const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose, item, type = '
                         const cleanCaption = stripHtml(rawCaption);
                         const displayCaption = cleanCaption.length > 50 ? cleanCaption.substring(0, 50) + '...' : cleanCaption;
 
-                        let messageType = 'post_share';
-                        if (type === 'course') messageType = 'course_share';
-                        if (type === 'job') messageType = 'job_share';
-                        if (type === 'gig') messageType = 'gig_share';
-                        if (type === 'story') messageType = 'story_share';
+                        const messageType = type === 'gig' ? 'gig_share' : 'text';
 
                         await sendMessage({
                             conversationId: conversation._id,
-                            content: `Shared a ${type === 'job' ? 'Job' : type === 'gig' ? 'Freelance Gig' : type === 'course' ? 'Course' : type}: ${displayCaption || 'Check this out'}\n\n${shareUrl}`,
+                            content: `Shared a ${type === 'gig' ? 'Freelance Gig' : type}: ${displayCaption || 'Check this out'}\n\n${shareUrl}`,
                             type: messageType,
-                            postId: type === 'post' ? item._id : undefined,
-                            courseId: type === 'course' ? item._id : undefined,
-                            jobId: type === 'job' ? item._id : undefined,
                             gigId: type === 'gig' ? item._id : undefined,
-                            storyId: type === 'story' ? item._id : undefined,
                         } as any);
                         successCount++;
                     } else {

@@ -10,7 +10,7 @@ import {
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { Logger, UseGuards } from '@nestjs/common';
-import { WsJwtGuard } from '../auth/guards/ws-jwt.guard.js';
+import { WsJwtGuard } from '../../shared/guards/ws-jwt.guard.js';
 import { getAllowedOrigins } from '../../config/cors.config.js';
 
 @WebSocketGateway({

@@ -854,8 +854,6 @@ export class MessagingGateway
         body = '📷 Image';
       } else if (message.type === 'file') {
         body = '📎 File attachment';
-      } else if (message.type === 'meeting_invite') {
-        body = '📅 Meeting invitation';
       } else {
         // Truncate long message text
         const text = message.content || '';

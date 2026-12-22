@@ -14,9 +14,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private sessionService: ResilientSessionService,
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
   ) {
-    const secret =
-      configService.get<string>('JWT_SECRET') ||
-      'eduprova-jwt-development-secret-key-2024';
+    const secret = configService.get<string>('JWT_SECRET');
+    if (!secret) {
+      throw new Error('JWT_SECRET environment variable is required');
+    }
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,

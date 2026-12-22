@@ -22,7 +22,8 @@ async function handler(req: NextRequest, context: any) {
     const setCookieHeader = res.headers.getSetCookie?.() ?? [];
     if (!setCookieHeader.length) return res;
 
-    const secret = process.env.NEXTAUTH_SECRET!;
+    const secret = process.env.NEXTAUTH_SECRET;
+    if (!secret) return res;
     // Find the session token value from the Set-Cookie headers so we can decode it.
     // NextAuth uses __Secure-next-auth.session-token when NEXTAUTH_URL is HTTPS, and next-auth.session-token otherwise.
     let sessionTokenValue: string | null = null;

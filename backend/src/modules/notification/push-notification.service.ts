@@ -19,7 +19,6 @@ export interface PushNotificationPayload {
   entityId?: string;
   chatId?: string;
   callId?: string;
-  meetingId?: string;
   activityId?: string;
   conversationType?: string;
   callerName?: string;
@@ -134,7 +133,6 @@ export class NotificationsService {
       payload.activityId ||
       payload.chatId ||
       payload.callId ||
-      payload.meetingId ||
       payload.entityId ||
       'fallback';
     const notificationKey = `notif:${payload.type}:${uniqueId}:${recipientId}`;
@@ -192,13 +190,10 @@ export class NotificationsService {
       if (prefs) {
         const channels = prefs.channels || {};
         const activity = prefs.activity || {};
-        const jobs = prefs.jobs || {};
 
         if (channels.push === false) continue;
         if (payload.type === 'message' && activity.directMessages === false) continue;
         if (payload.type === 'mention' && activity.mentionsAndTags === false) continue;
-        if (payload.type === 'call' && jobs.interviewVideoCalls === false) continue;
-        if (payload.type === 'comment' && activity.commentsAndLikes === false) continue;
       }
 
       const tokens = (user as any).fcmTokens || [];
@@ -217,7 +212,6 @@ export class NotificationsService {
               ...finalPayload.data,
               chatId: payload.chatId || '',
               callId: payload.callId || '',
-              meetingId: payload.meetingId || '',
               activityId: payload.activityId || '',
               entityId: payload.entityId || '',
               icon: payload.icon || '',
@@ -249,13 +243,10 @@ export class NotificationsService {
       if (pref) {
         const channels = pref.channels || {};
         const activity = pref.activity || {};
-        const jobs = pref.jobs || {};
 
         if (channels.push === false) return;
         if (payload.type === 'message' && activity.directMessages === false) return;
         if (payload.type === 'mention' && activity.mentionsAndTags === false) return;
-        if (payload.type === 'call' && jobs.interviewVideoCalls === false) return;
-        if (payload.type === 'comment' && activity.commentsAndLikes === false) return;
       }
 
       // Skip push notification if user is actively viewing this conversation
@@ -307,7 +298,6 @@ export class NotificationsService {
           entityId: payload.entityId || payload.data?.entityId || '',
           chatId: payload.chatId || payload.data?.chatId || '',
           callId: payload.callId || payload.data?.callId || '',
-          meetingId: payload.meetingId || payload.data?.meetingId || '',
           activityId: payload.activityId || payload.data?.activityId || '',
           conversationType: payload.conversationType || '',
           callerName: payload.callerName || '',
@@ -339,7 +329,6 @@ export class NotificationsService {
                 entityId: payload.entityId || payload.data?.entityId || '',
                 chatId: payload.chatId || payload.data?.chatId || '',
                 callId: payload.callId || payload.data?.callId || '',
-                meetingId: payload.meetingId || payload.data?.meetingId || '',
                 activityId: payload.activityId || payload.data?.activityId || '',
               },
             },
@@ -356,7 +345,7 @@ export class NotificationsService {
               color: '#6366f1',
               sound: 'default',
               clickAction: 'FLUTTER_NOTIFICATION_CLICK',
-              channelId: 'eduprova_messages',
+              channelId: 'freelancehub_messages',
             },
           }),
         },

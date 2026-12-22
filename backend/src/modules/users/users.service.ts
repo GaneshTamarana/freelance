@@ -697,10 +697,8 @@ export class UsersService {
 
     const defaultPrefs = {
       channels: { email: false, push: false, sms: true },
-      activity: { commentsAndLikes: true, mentionsAndTags: true, directMessages: true },
-      learning: { courseUpdatesAndDeadlines: true },
-      jobs: { jobAndInterviewAlerts: true, interviewVideoCalls: true },
-      aiRecommendations: { aiAndCareerSuggestions: true },
+      activity: { mentionsAndTags: true, directMessages: true },
+      freelance: { orderUpdates: true, contractAlerts: true },
       security: { securityAndLoginAlerts: true },
     };
 

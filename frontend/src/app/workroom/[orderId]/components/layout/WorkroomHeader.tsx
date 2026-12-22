@@ -104,8 +104,6 @@ export default function WorkroomHeader({
 
         if (returnUrl) {
             router.push(decodeURIComponent(returnUrl));
-        } else if (isAdmin) {
-            window.location.href = 'https://app.eduprova.tech/dashboard/admin/freelance-disputes';
         } else if (window.history.length > 2) {
             router.back();
         } else if (isClient) {

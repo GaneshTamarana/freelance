@@ -6,7 +6,7 @@ import { ServerOptions } from 'socket.io';
  *
  * Root cause of "xhr poll error" / "Transport unknown":
  *
- *  When @WebSocketGateway({ namespace: '/interview' }) is used WITHOUT an explicit
+ *  When @WebSocketGateway({ namespace: '/messaging' }) is used WITHOUT an explicit
  *  port, NestJS passes the app listen-port (4000) to adapter.create(). The base
  *  IoAdapter.createIOServer() branch:
  *

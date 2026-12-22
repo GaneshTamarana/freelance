@@ -63,7 +63,7 @@ export class ConversationsService implements OnModuleInit {
     createConversationDto: CreateConversationDto,
     creatorId: string,
   ): Promise<Conversation> {
-    const { type, participantIds, name, avatar, description, communityId, subject, moduleScope: dtoModuleScope, isMeetingGroup } =
+    const { type, participantIds, name, avatar, description, subject, moduleScope: dtoModuleScope } =
       createConversationDto;
 
     // Auto-assign moduleScope based on ConversationType.
@@ -134,7 +134,6 @@ export class ConversationsService implements OnModuleInit {
             'firstName lastName username avatar email',
           )
           .populate('lastMessage')
-          .populate('communityId', 'name avatar')
           .exec();
         if (existing) {
           // If existing freelance conversation doesn't have role markers, update them if known
@@ -206,9 +205,7 @@ export class ConversationsService implements OnModuleInit {
       moduleScope,
       clientUserId,
       sellerUserId,
-      isMeetingGroup: isMeetingGroup || false,
       createdBy: new Types.ObjectId(creatorId),
-      communityId: communityId ? new Types.ObjectId(communityId) : undefined,
       settings: createConversationDto.settings,
       status:
         this.isDirectLike(type) && participantIds[0] !== creatorId
@@ -225,7 +222,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && populated) {
@@ -275,7 +271,7 @@ export class ConversationsService implements OnModuleInit {
     };
 
     // ─── Module scope filtering ──────────────────────────────────────────────
-    // Isolates main-web conversations from freelance-web conversations.
+    // Isolates general conversations from freelance conversations.
     // Uses $or to handle backward compat: existing docs without moduleScope
     // are classified by their ConversationType.
     if (scope === 'main') {
@@ -290,8 +286,6 @@ export class ConversationsService implements OnModuleInit {
                 $in: [
                   ConversationType.DIRECT,
                   ConversationType.GROUP,
-                  ConversationType.COMMUNITY_GROUP,
-                  ConversationType.ANNOUNCEMENT,
                 ],
               },
             },
@@ -324,10 +318,6 @@ export class ConversationsService implements OnModuleInit {
 
     if (type) {
       query.type = type;
-    } else {
-      query.type = {
-        $nin: [ConversationType.COMMUNITY_GROUP, ConversationType.ANNOUNCEMENT],
-      };
     }
 
     // Apply specific filter conditions to the participant subdocument
@@ -446,7 +436,6 @@ export class ConversationsService implements OnModuleInit {
         'participants.userId',
         'firstName lastName username avatar email roles role',
       )
-      .populate('communityId', 'name avatar')
       .populate({
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
@@ -590,7 +579,7 @@ export class ConversationsService implements OnModuleInit {
     // Deduplicate in-memory to ensure only the most active direct conversation with each user is displayed
     const seenDirectRecipients = new Set<string>();
     const deduplicatedConversations = processedConversations.filter((c) => {
-      const isGroup = c.isGroup || c.type === 'group' || c.type === 'community_group' || c.type === 'announcement';
+      const isGroup = c.isGroup || c.type === 'group';
       const isWorkroom = c.type === 'workroom_chat' || !!c.freelanceOrderId;
       if (isGroup || isWorkroom) {
         return true;
@@ -653,7 +642,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     return updated as any;
@@ -714,7 +702,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email roles role',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     return updated as any;
@@ -731,7 +718,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email roles role',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .populate({
         path: 'freelanceOrderId',
         select: 'title status totalAmount currency orderDisplayId milestones gigId clientId freelancerId',
@@ -1001,7 +987,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
   }
 
@@ -1071,7 +1056,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && updated) {
@@ -1116,7 +1100,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && updated) {
@@ -1148,7 +1131,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && updated) {
@@ -1375,7 +1357,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (!populated)
@@ -1394,9 +1375,8 @@ export class ConversationsService implements OnModuleInit {
       });
     }
 
-    // Emit activity + notification for each new member added to a non-community group
-    const isCommunityRelated = !!conv.communityId;
-    if (!isCommunityRelated && toAdd.length > 0 && this.activityService) {
+    // Emit activity + notification for each new member added to a group
+    if (toAdd.length > 0 && this.activityService) {
       for (const userId of toAdd) {
         try {
           await this.activityService.create({
@@ -1421,147 +1401,6 @@ export class ConversationsService implements OnModuleInit {
       this.messagingGateway.server
         .to(`conversation:${conversationId}`)
         .emit('conversation:updated', populatedObj);
-    }
-
-    // If this conversation belongs to a community, handle community membership synchronization
-    const communityId = conv.communityId;
-    if (communityId && toAdd.length > 0) {
-      try {
-        const communityModel = this.conversationModel.db.model('Community');
-
-        if (communityModel) {
-          // Add them to the community members list
-          await communityModel.findByIdAndUpdate(communityId, {
-            $addToSet: {
-              members: { $each: toAdd.map((id) => new Types.ObjectId(id)) },
-            },
-          });
-
-          const communityObj = await communityModel.findById(communityId);
-
-          // Recursive call for announcement group synchronization
-          // Skip if this already IS the announcement group to prevent infinite loop
-          if (
-            communityObj &&
-            communityObj.announcementGroupId &&
-            communityObj.announcementGroupId.toString() !== conversationId
-          ) {
-            await this.addParticipants(
-              communityObj.announcementGroupId.toString(),
-              toAdd,
-              requesterId,
-            );
-          }
-
-          // Fetch fully populated community to notify members
-          const updatedCommunity = await communityModel
-            .findById(communityId)
-            .populate({
-              path: 'groups',
-              populate: [
-                {
-                  path: 'lastMessage',
-                  populate: {
-                    path: 'senderId',
-                    select: 'firstName lastName name',
-                  },
-                },
-                {
-                  path: 'participants.userId',
-                  select: 'firstName lastName username avatar email',
-                },
-              ],
-            })
-            .populate('members', 'firstName lastName username avatar email')
-            .exec();
-
-          if (updatedCommunity) {
-            const communityJson = updatedCommunity.toObject
-              ? updatedCommunity.toObject()
-              : updatedCommunity;
-
-            // 1. Notify the NEW members that they joined a community
-            if (this.messagingGateway?.server) {
-              toAdd.forEach((userId) => {
-                this.messagingGateway.server
-                  .to(`user_${userId}`)
-                  .emit('community:joined', communityJson);
-              });
-            }
-
-            // 2. Create activity + notification for each new community member
-            if (this.activityService) {
-              const communityName = updatedCommunity.name || 'a community';
-              const groupName = conv.name || 'a group';
-              const isAnnouncementGroup =
-                communityObj?.announcementGroupId?.toString() ===
-                conversationId;
-
-              for (const userId of toAdd) {
-                // community_added: added to the community itself
-                if (!isAnnouncementGroup) {
-                  try {
-                    await this.activityService.create({
-                      userId,
-                      actorId: requesterId,
-                      type: 'community_added',
-                      entityType: 'community',
-                      entityId: communityId.toString(),
-                      content: `You have been added to the community "${communityName}"`,
-                      metadata: {
-                        communityId: communityId.toString(),
-                        communityName,
-                      },
-                    });
-                  } catch (e) {
-                    this.logger.error(
-                      `Failed to create community_added activity: ${e.message}`,
-                    );
-                  }
-                }
-
-                // group_added: notify them they were added to this specific group
-                try {
-                  await this.activityService.create({
-                    userId,
-                    actorId: requesterId,
-                    type: 'group_added',
-                    entityType: 'conversation',
-                    entityId: conversationId,
-                    content: `You have been added to the group "${groupName}" in "${communityName}"`,
-                    metadata: {
-                      conversationId,
-                      conversationName: groupName,
-                      communityId: communityId.toString(),
-                      communityName,
-                    },
-                  });
-                } catch (e) {
-                  this.logger.error(
-                    `Failed to create group_added activity: ${e.message}`,
-                  );
-                }
-              }
-            }
-
-            // 3. Notify ALL existing members that the community was updated (e.g. member count)
-            if (this.messagingGateway?.server) {
-              updatedCommunity.members.forEach((member: any) => {
-                const mId = member._id?.toString() || member.toString();
-                if (!toAdd.includes(mId)) {
-                  this.messagingGateway.server
-                    .to(`user_${mId}`)
-                    .emit('community:updated', communityJson);
-                }
-              });
-            }
-          }
-        }
-      } catch (err) {
-        this.logger.error(
-          `Error syncing community membership in addParticipants: ${err.message}`,
-        );
-      }
     }
 
     return populatedObj;
@@ -1602,7 +1441,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (!populated) {
@@ -1781,7 +1619,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     // Notify participants via socket
@@ -1802,34 +1639,19 @@ export class ConversationsService implements OnModuleInit {
     return populated;
   }
 
-  async joinCommunityGroup(
+  async joinGroup(
     conversationId: string,
     userId: string,
   ): Promise<Conversation> {
     const conv = await this.conversationModel.findById(conversationId).exec();
     if (!conv) throw new NotFoundException('Group not found');
 
-    const isGroupChat =
-      conv.type === ConversationType.GROUP ||
-      conv.type === ConversationType.COMMUNITY_GROUP ||
-      conv.type === ConversationType.ANNOUNCEMENT;
+    const isGroupChat = conv.type === ConversationType.GROUP;
 
     if (!isGroupChat) {
       throw new ForbiddenException(
         'Only group conversations can be joined via invite link',
       );
-    }
-
-    // If this group belongs to a community, auto-add user to community members as well
-    if (conv.communityId) {
-      try {
-        const communityModel = this.conversationModel.db.model('Community');
-        await communityModel.findByIdAndUpdate(conv.communityId, {
-          $addToSet: { members: new Types.ObjectId(userId) },
-        });
-      } catch (err) {
-        // Ignore community update error if non-fatal
-      }
     }
 
     const normUserId = userId.toString();
@@ -1845,7 +1667,6 @@ export class ConversationsService implements OnModuleInit {
           'firstName lastName username avatar email',
         )
         .populate('lastMessage')
-        .populate('communityId', 'name avatar')
         .exec();
       return populated as any;
     }
@@ -1869,7 +1690,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && populated) {
@@ -1907,7 +1727,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     // Broadcast update only to this user
@@ -1955,7 +1774,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && updated) {
@@ -2016,7 +1834,6 @@ export class ConversationsService implements OnModuleInit {
         'firstName lastName username avatar email',
       )
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server) {
@@ -2157,7 +1974,6 @@ export class ConversationsService implements OnModuleInit {
       .findById(conversationId)
       .populate('participants.userId', 'firstName lastName username avatar email')
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && populated) {
@@ -2195,7 +2011,6 @@ export class ConversationsService implements OnModuleInit {
       .findById(conversationId)
       .populate('participants.userId', 'firstName lastName username avatar email')
       .populate('lastMessage')
-      .populate('communityId', 'name avatar')
       .exec();
 
     if (this.messagingGateway?.server && populated) {

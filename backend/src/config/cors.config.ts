@@ -5,7 +5,7 @@
  * backend .env (comma-separated list). No code changes required.
  *
  * Example:
- *   CORS_ORIGIN=https://test.eduprova.tech,https://freelance.eduprova.tech
+ *   CORS_ORIGIN=https://app.freelancehub.com,https://freelancehub.com
  */
 export function getAllowedOrigins(): string[] {
   const fromEnv = process.env.CORS_ORIGIN
@@ -28,7 +28,7 @@ export function getAllowedOrigins(): string[] {
 /**
  * Returns a Socket.IO / CORS function-based origin validator that reads from
  * the centralized allowed-origins list. Use this for gateways that need
- * dynamic validation (e.g. messaging, interview).
+ * dynamic validation (e.g. messaging, workroom, freelance).
  */
 export function makeOriginValidator() {
   return (

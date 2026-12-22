@@ -6,14 +6,7 @@ export enum MessageType {
   IMAGE = 'image',
   FILE = 'file',
   SYSTEM = 'system',
-  STORY_REPLY = 'story_reply',
-  MEETING_INVITE = 'meeting_invite',
-  POST_SHARE = 'post_share',
-  COURSE_SHARE = 'course_share',
-  JOB_SHARE = 'job_share',
   GIG_SHARE = 'gig_share',
-  STORY_SHARE = 'story_share',
-  SNIPPET_SHARE = 'snippet_share',
   CALL_LOG = 'call_log',
 }
 
@@ -124,9 +117,6 @@ export class Message extends Document {
 
   @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'Gig', default: null })
   gigId?: Types.ObjectId;
-
-  @Prop({ type: String })
-  storyThumbnail?: string;
 
   @Prop({ type: Number })
   duration?: number;

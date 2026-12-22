@@ -4,7 +4,6 @@ import {
   IsOptional,
   IsString,
   IsArray,
-  IsBoolean,
 } from 'class-validator';
 import { ConversationType, ModuleScope } from '../schemas/conversation.schema.js';
 
@@ -30,15 +29,7 @@ export class CreateConversationDto {
 
   @IsOptional()
   @IsString()
-  communityId?: string;
-
-  @IsOptional()
-  @IsString()
   subject?: string;
-
-  @IsOptional()
-  @IsBoolean()
-  isMeetingGroup?: boolean;
 
   /**
    * Which product module this conversation belongs to.

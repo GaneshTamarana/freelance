@@ -62,16 +62,9 @@ export function formatLastMessagePreview(
 
   // Handle structured/JSON payloads
   const parsedPayload = text ? tryParseJson(text) : null;
-  const msgType = message.type || (parsedPayload && parsedPayload.type);
 
-  if (msgType === 'meeting_invite') {
-    if (parsedPayload) {
-      text = `📅 Meeting: ${parsedPayload.title || 'Meeting Invite'}`;
-    } else {
-      text = '📅 Meeting Invite';
-    }
-  } else if (parsedPayload) {
-    // Generic fallback for any other structured/JSON content (e.g. polls, unrecognized future formats)
+  if (parsedPayload) {
+    // Generic fallback for any structured/JSON content (e.g. unrecognized formats)
     text = "Sent a message";
   }
 

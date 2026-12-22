@@ -9,7 +9,7 @@ import { InfrastructureModule } from '../../infrastructure/infrastructure.module
 import { UsersModule } from '../users/users.module.js';
 import { NotificationModule } from '../notification/notification.module.js';
 import { AuthModule } from '../auth/auth.module.js';
-import { WsJwtGuard } from '../auth/guards/ws-jwt.guard.js';
+import { WsJwtGuard } from '../../shared/guards/ws-jwt.guard.js';
 import {
   FreelanceOrder,
   FreelanceOrderSchema,

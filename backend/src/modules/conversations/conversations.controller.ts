@@ -217,7 +217,7 @@ export class ConversationsController {
   @Post(':id/join')
   join(@Param('id') id: string, @Request() req) {
     const userId = req.user?.userId || req.user?.id || req.user?._id || req.user?.sub;
-    return this.conversationsService.joinCommunityGroup(id, userId);
+    return this.conversationsService.joinGroup(id, userId);
   }
 
   @Patch(':id/accept')

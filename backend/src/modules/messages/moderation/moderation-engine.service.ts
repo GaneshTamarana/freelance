@@ -43,7 +43,7 @@ export class ModerationEngineService {
       };
     }
 
-    // 1. Scope Guard: Enforce moderation on pre-hire channels (active workrooms and main-web DMs are excluded)
+    // 1. Scope Guard: Enforce moderation on pre-hire channels (active workrooms and direct DMs are excluded)
     const isWorkroom = context?.conversationType === 'workroom_chat';
     const isMainWebDM = context?.moduleScope === 'main';
 

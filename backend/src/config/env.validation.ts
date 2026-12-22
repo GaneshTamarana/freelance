@@ -90,9 +90,6 @@ const _envSchema = z.object({
   // Upstash Redis
   UPSTASH_REDIS_REST_URL: cleanStringSchema(z.string().url()),
   UPSTASH_REDIS_REST_TOKEN: cleanStringSchema(),
-
-  // Deepgram
-  DEEPGRAM_API_KEY: cleanStringSchema().default(''),
 });
 
 // Enforce environment-aware dependency validation using a unified superRefine block

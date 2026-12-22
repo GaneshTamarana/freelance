@@ -13,10 +13,9 @@ export interface Activity {
         avatar?: string;
         username?: string;
     };
-    type: 'mention' | 'reply' | 'follow' | 'meeting_invite' | 'meeting_update' | 'meeting_reminder' | 'community_added' | 'group_added' | 'post_like' | 'post_comment' | 'post_share' | 'direct_message' | 'system_alert'
+    type: 'mention' | 'reply' | 'follow' | 'group_added' | 'direct_message' | 'system_alert'
     | 'freelance_order_placed' | 'freelance_order_accepted' | 'freelance_order_declined' | 'freelance_order_completed' | 'freelance_order_cancelled'
-    | 'freelance_milestone_done' | 'freelance_payment_released' | 'freelance_dispute_raised' | 'freelance_proposal_accepted'
-    | 'live_upcoming' | 'live_started';
+    | 'freelance_milestone_done' | 'freelance_payment_released' | 'freelance_dispute_raised' | 'freelance_proposal_accepted';
     entityType: string;
     entityId: string;
     content?: string;
