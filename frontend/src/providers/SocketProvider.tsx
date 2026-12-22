@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { useActivityStore } from "@/stores/useActivityStore";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { getSocketUrl } from "@/lib/api-client";
 
 interface SocketContextType {
     socket: Socket | null;
@@ -32,7 +33,7 @@ export default function SocketProvider({
     const setUnreadCountFromSocket = useActivityStore(s => s.setUnreadCountFromSocket);
 
     useEffect(() => {
-        if (!session?.user?.id) {
+        if (!session?.user?.id || !(session as any)?.accessToken) {
             if (socket) {
                 socket.disconnect();
                 setSocket(null);
@@ -41,28 +42,7 @@ export default function SocketProvider({
             return;
         }
 
-        // Resolve socket URL: connect directly to backend on local dev to bypass
-        // Turbopack/Next.js dev proxy (which drops long-lived polling connections).
-        // In production use the same-origin URL so traffic goes through the
-        // reverse-proxy / load-balancer (no CORS, no mixed-content issues).
-        const envUrl = process.env.NEXT_PUBLIC_API_URL;
-        const isLocalDev = !envUrl || envUrl.includes('localhost') || envUrl.includes('127.0.0.1');
-        const isProdDomain = typeof window !== 'undefined'
-            && !window.location.hostname.includes('localhost')
-            && !window.location.hostname.includes('127.0.0.1');
-
-        let url: string;
-        if (!isLocalDev || isProdDomain) {
-            // Production: same-origin so NGINX/load-balancer routes the WS upgrade.
-            url = typeof window !== 'undefined'
-                ? `${window.location.protocol}//${window.location.host}`
-                : (envUrl || 'http://localhost:3000');
-        } else {
-            // Local dev: bypass Next.js proxy, hit backend directly.
-            url = (envUrl || 'http://127.0.0.1:4000')
-                .replace(/\/api\/v1\/?$/, '')
-                .replace(/\/api\/?$/, '');
-        }
+        const url = getSocketUrl() || 'http://127.0.0.1:4000';
 
         const socketInstance = io(url, {
             auth: {

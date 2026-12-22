@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { CheckCircle2, Users } from "lucide-react";
 import { useVoicePlaybackStore } from "@/hooks/useVoicePlaybackStore";
+import { getSocketUrl } from "@/lib/api-client";
 
 export interface PresenceInfo {
     status: 'online' | 'away' | 'offline';
@@ -175,27 +176,7 @@ export const ChatSocketProvider = ({ children }: { children: React.ReactNode }) 
     useEffect(() => {
         if (!session?.accessToken) return;
 
-        // Resolve socket URL: connect directly to the backend on local dev to bypass
-        // the Turbopack/Next.js dev proxy (which cannot sustain long-lived WS connections).
-        // In production, use same-origin so NGINX routes the WebSocket upgrade correctly.
-        const envUrl = process.env.NEXT_PUBLIC_API_URL;
-        const isLocalDev = !envUrl || envUrl.includes('localhost') || envUrl.includes('127.0.0.1');
-        const isProdDomain = typeof window !== 'undefined'
-            && !window.location.hostname.includes('localhost')
-            && !window.location.hostname.includes('127.0.0.1');
-
-        let socketUrl: string;
-        if (!isLocalDev || isProdDomain) {
-            // Production: same-origin, NGINX handles the WS upgrade.
-            socketUrl = typeof window !== 'undefined'
-                ? `${window.location.protocol}//${window.location.host}`
-                : (envUrl || 'http://localhost:3000');
-        } else {
-            // Local dev: skip Next.js proxy, connect directly to the NestJS backend.
-            socketUrl = (envUrl || 'http://127.0.0.1:4000')
-                .replace(/\/api\/v1\/?$/, '')
-                .replace(/\/api\/?$/, '');
-        }
+        const socketUrl = getSocketUrl() || 'http://127.0.0.1:4000';
 
         const newSocket = io(socketUrl, {
             auth: { token: session.accessToken },

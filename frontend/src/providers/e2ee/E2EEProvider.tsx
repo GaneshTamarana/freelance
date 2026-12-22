@@ -53,12 +53,12 @@ export const E2EEProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isInitialized, setIsInitialized] = useState(false);
 
   const setupKeys = useCallback(async () => {
-    if (!session?.user) return;
-    
+    if (!session?.user || !(session as any)?.accessToken) return;
+
     try {
       const userId = (session.user as any).id || (session.user as any)._id || (session.user as any).userId;
       let identityPriv = await getPrivateKey(`identity_priv_${userId}`);
-      
+
       if (!identityPriv) {
         let recoveredKey: CryptoKey | null = null;
         try {
@@ -74,7 +74,7 @@ export const E2EEProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (recoveredKey) {
           identityPriv = recoveredKey;
           await storePrivateKey(`identity_priv_${userId}`, recoveredKey);
-          
+
           try {
             const { data: bundle } = await apiClient.get(`/e2ee/bundle/${userId}`);
             if (bundle && bundle.identityPublicKey) {
@@ -87,7 +87,7 @@ export const E2EEProvider: React.FC<{ children: React.ReactNode }> = ({ children
         } else {
           const keyPair = await generateIdentityKeyPair();
           const pubBase64 = await exportKey(keyPair.publicKey);
-          
+
           const bundle = {
             registrationId: Math.floor(Math.random() * 10000),
             identityPublicKey: pubBase64,
@@ -103,7 +103,7 @@ export const E2EEProvider: React.FC<{ children: React.ReactNode }> = ({ children
             await apiClient.post('/e2ee/register-bundle', bundle);
             await storePrivateKey(`identity_priv_${userId}`, keyPair.privateKey);
             await storePrivateKey(`identity_pub_${userId}`, keyPair.publicKey);
-            
+
             const recoveryKey = await deriveRecoveryKey(userId);
             const wrappedKeyJson = await encryptPrivateKey(keyPair.privateKey, recoveryKey);
             await apiClient.post('/e2ee/wrapped-key', { wrappedKey: wrappedKeyJson });
