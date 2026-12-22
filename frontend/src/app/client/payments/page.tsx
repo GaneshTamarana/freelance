@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-    ArrowLeft, Shield, Clock, RotateCw, Check, CreditCard,
+    ArrowLeft, ArrowRight, Shield, Clock, RotateCw, Check, CreditCard,
     Smartphone, Building2, Wallet, Star, ChevronRight, ChevronDown,
     Loader2, CheckCircle2, Lock, MessageSquare, Package,
     Zap, AlertCircle, RefreshCcw, TrendingUp, Landmark,

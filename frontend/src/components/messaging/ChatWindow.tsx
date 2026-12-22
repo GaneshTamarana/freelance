@@ -34,7 +34,7 @@ function parseCustomOffer(content: string) {
 interface Message {
     _id: string;
     conversationId: string;
-    senderId: { _id: string, name: string, avatar?: string };
+    senderId: { _id: string; name: string; firstName?: string; lastName?: string; username?: string; avatar?: string };
     content: string;
     createdAt: string;
     type: string;

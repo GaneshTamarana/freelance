@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
-import { Pencil, Trash2, Loader2, X, ExternalLink, FolderKanban, Plus, ChevronRight } from "lucide-react";
+import { Pencil, Trash2, Loader2, X, ExternalLink, FolderKanban, Plus, ChevronRight, Camera, Save, Sparkles } from "lucide-react";
 import { freelanceApi } from "@/lib/freelance-api";
 import { uploadFile } from "@/lib/upload-utils";
 import { toast } from "sonner";

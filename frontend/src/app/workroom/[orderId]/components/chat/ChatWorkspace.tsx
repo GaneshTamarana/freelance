@@ -12,6 +12,7 @@ import { useSession } from "next-auth/react";
 import { uploadFile } from "@/lib/upload-utils";
 import { EmojiSelector } from "@/components/ui/EmojiSelector";
 import apiClient from "@/lib/api-client";
+import { toast } from "sonner";
 
 export default function ChatWorkspace() {
     const params = useParams();

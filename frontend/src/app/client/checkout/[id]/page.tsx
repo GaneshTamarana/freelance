@@ -9,7 +9,7 @@ import {
     Sparkles, Check, ChevronRight, ChevronDown, HelpCircle,
     Building2, Scale, ExternalLink, Loader2, ArrowDown,
     DollarSign, Shield, Info, RefreshCw, AlertTriangle, Layers,
-    CheckSquare, UserCheck, Code, Laptop, Send, Briefcase
+    CheckSquare, UserCheck, Code, Laptop, Send, Briefcase, CreditCard
 } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";

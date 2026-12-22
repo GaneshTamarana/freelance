@@ -190,7 +190,7 @@ export default function SellerPublicProfile() {
 
   // Map and join profile metadata
   const userData = coreData.user;
-  const sd = sellerData || coreData.seller;
+  const sd = coreData.seller;
   const socialCounts = (coreData?.social && typeof coreData.social === 'object') ? coreData.social : { followers: 0, following: 0 };
 
   const isOwnProfile = !!(
