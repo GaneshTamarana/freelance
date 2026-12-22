@@ -241,18 +241,20 @@ async function bootstrap() {
     credentials: true,
   });
 
-  const config = new DocumentBuilder()
-    .setTitle('FreelanceHub API')
-    .setDescription('The FreelanceHub API description')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, documentFactory);
-
   const configService = app.get(ConfigService);
   const configuredRedisUrl = configService.get<string>('REDIS_URL');
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
+
+  if (!isProduction) {
+    const config = new DocumentBuilder()
+      .setTitle('FreelanceHub API')
+      .setDescription('The FreelanceHub API description')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const documentFactory = () => SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('api/docs', app, documentFactory);
+  }
 
   if (configuredRedisUrl && isProduction && configService.get<string>('REDIS_AVAILABLE') === 'true') {
     logger.log('🔄 Initializing Redis Socket.IO adapter...');
@@ -279,6 +281,8 @@ async function bootstrap() {
 
   await app.listen(port, '0.0.0.0'); // Listen on all interfaces
   logger.log(`Application is running on: ${backendUrl}/api`);
-  logger.log(`Swagger documentation available at: ${backendUrl}/api/docs`);
+  if (!isProduction) {
+    logger.log(`Swagger documentation available at: ${backendUrl}/api/docs`);
+  }
 }
 bootstrap();

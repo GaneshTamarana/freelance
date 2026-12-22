@@ -33,17 +33,6 @@ const _envSchema = z.object({
   REDIS_URL: cleanStringSchema(),
   REDIS_HOST: z.string().default('localhost'),
   REDIS_PORT: portSchema(6379),
-  GEMINI_API_KEY: z.string().min(1),
-  AI_PRIMARY_MODEL: z.string().min(1).default('gemini-2.5-flash'),
-  AI_FALLBACK_MODEL: z.string().min(1).default('gemini-2.5-pro'),
-  AI_MAX_RETRIES: z.preprocess(
-    (val) => val ?? '3',
-    z.coerce.number().int().min(0),
-  ),
-  AI_TIMEOUT_MS: z.preprocess(
-    (val) => val ?? '30000',
-    z.coerce.number().int().min(1),
-  ),
   JWT_SECRET: z.string().min(1),
   FRONTEND_URL: z.string().url().default('http://localhost:3000'),
   BACKEND_URL: z.string().url().default('http://localhost:4000'),
@@ -74,12 +63,6 @@ const _envSchema = z.object({
   MAIL_PORT: portSchema(587),
   MAIL_USER: cleanStringSchema(),
   MAIL_PASS: cleanStringSchema(),
-
-  // LiveKit
-  LIVEKIT_URL: cleanStringSchema(),
-  LIVEKIT_HOST: cleanStringSchema(),
-  LIVEKIT_API_KEY: cleanStringSchema(),
-  LIVEKIT_API_SECRET: cleanStringSchema(),
 
   // Firebase Admin SDK
   FIREBASE_PROJECT_ID: cleanStringSchema(),
