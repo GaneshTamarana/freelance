@@ -107,9 +107,15 @@ export default function ProfileSetupScreen({ isVisible }: ProfileSetupScreenProp
         setLoadingOtp(true);
         setError('');
         try {
-            await apiClient.post('/otp/phone/send-otp', { phoneNumber: phone });
+            const res = await apiClient.post('/otp/phone/send-otp', { phoneNumber: phone });
             setIsOtpSent(true);
             setOtpTimer(30);
+            const shownOtp = res.data?.devOtp;
+            if (shownOtp) {
+                setOtp(String(shownOtp));
+                setError('');
+                // Show OTP directly in the input field & helper below
+            }
         } catch (err: any) {
             setError(err.response?.data?.message || 'Failed to send OTP.');
         } finally {

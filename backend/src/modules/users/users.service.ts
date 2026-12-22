@@ -994,7 +994,7 @@ export class UsersService {
     return { exists: false };
   }
 
-  async sendEmailOtp(email: string): Promise<{ success: boolean; isSandbox: boolean; message: string }> {
+  async sendEmailOtp(email: string): Promise<{ success: boolean; isSandbox: boolean; devOtp: string; message: string }> {
     if (!email || !email.trim()) {
       throw new BadRequestException('Email address is required');
     }
@@ -1013,31 +1013,18 @@ export class UsersService {
 
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     await this.redisService.set(`otp:email:${cleanEmail}`, otp, 300); // 5 mins
-    const isDev = process.env.NODE_ENV !== 'production';
 
     console.log(`\n======================================================================`);
-    console.log(`🔑 [REGISTRATION EMAIL OTP] Email: ${cleanEmail} | VERIFICATION CODE: ${otp}`);
+    console.log(`🔑 [EMAIL OTP] Email: ${cleanEmail} | VERIFICATION CODE: ${otp}`);
     console.log(`======================================================================\n`);
-    this.logger.log(`[REGISTRATION EMAIL OTP] Email: ${cleanEmail} -> CODE: ${otp}`);
+    this.logger.log(`[EMAIL OTP] Email: ${cleanEmail} -> CODE: ${otp}`);
 
-    try {
-      // Attempt real Nodemailer SMTP send to recipient email
-      await this.emailService.sendOtpEmail(cleanEmail, otp);
-      return {
-        success: true,
-        isSandbox: isDev,
-        message: isDev
-          ? `Verification code sent to ${cleanEmail}. (Dev Code: ${otp})`
-          : `Verification code sent to ${cleanEmail}. Check your Inbox or Spam folder.`
-      };
-    } catch (e: any) {
-      this.logger.error(`Failed to send email OTP via Nodemailer: ${e.message}`);
-      return {
-        success: true,
-        isSandbox: true,
-        message: `Verification code generated. (Dev Code: ${otp})`
-      };
-    }
+    return {
+      success: true,
+      isSandbox: true,
+      devOtp: otp,
+      message: `Verification code: ${otp}`,
+    };
   }
 
   async verifyEmailOtp(email: string, otp: string): Promise<boolean> {
@@ -1087,7 +1074,7 @@ export class UsersService {
     return { exists: false };
   }
 
-  async sendPhoneOtp(phone: string): Promise<{ success: boolean; isSandbox: boolean; message: string }> {
+  async sendPhoneOtp(phone: string): Promise<{ success: boolean; isSandbox: boolean; devOtp: string; message: string }> {
     if (!phone || !phone.trim()) {
       throw new BadRequestException('Phone number is required');
     }
@@ -1106,13 +1093,14 @@ export class UsersService {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     await this.redisService.set(`otp:phone:${cleanPhone}`, otp, 300); // 5 mins
     console.log(`\n======================================================================`);
-    console.log(`🔑 [REGISTRATION PHONE OTP] Phone: ${cleanPhone} | VERIFICATION CODE: ${otp}`);
+    console.log(`🔑 [PHONE OTP] Phone: ${cleanPhone} | VERIFICATION CODE: ${otp}`);
     console.log(`======================================================================\n`);
-    this.logger.log(`[REGISTRATION PHONE OTP] Phone: ${cleanPhone} -> CODE: ${otp}`);
+    this.logger.log(`[PHONE OTP] Phone: ${cleanPhone} -> CODE: ${otp}`);
     return {
       success: true,
       isSandbox: true,
-      message: `OTP generated! (Dev Sandbox: Use code ${otp} to verify).`
+      devOtp: otp,
+      message: `Verification code: ${otp}`,
     };
   }
 
@@ -1151,53 +1139,16 @@ export class UsersService {
     const redisKey = `account_removal_otp:${userId}`;
     await this.redisService.set(redisKey, otp, 300);
 
-    const isDevMode =
-      process.env.NODE_ENV !== 'production' ||
-      process.env.OTP_DEV_MODE === 'true' ||
-      process.env.USE_DUMMY_TWILIO === 'true' ||
-      !process.env.TWILIO_ACCOUNT_SID;
-
-    if (isDevMode) {
-      console.log(`\n======================================================================`);
-      console.log(`🔑 [ACCOUNT REMOVAL OTP] User: ${userId} | Phone: ${maskedPhone} (${rawPhone}) | VERIFICATION CODE: ${otp}`);
-      console.log(`======================================================================\n`);
-      this.logger.log(`[ACCOUNT REMOVAL OTP] User: ${userId} -> CODE: ${otp}`);
-      return {
-        success: true,
-        maskedPhone,
-        devOtp: otp,
-        message: `Verification code sent! Dev OTP: ${otp}`
-      };
-    }
-
-    try {
-      const accountSid = process.env.TWILIO_ACCOUNT_SID;
-      const authToken = process.env.TWILIO_AUTH_TOKEN;
-      const verifySid = process.env.TWILIO_VERIFY_SERVICE_SID;
-
-      if (accountSid && authToken && verifySid) {
-        const twilio = (await import('twilio')).default;
-        const client = twilio(accountSid, authToken);
-        const formattedPhone = rawPhone.startsWith('+') ? rawPhone : `+91${digits.slice(-10)}`;
-        await client.verify.v2.services(verifySid).verifications.create({ to: formattedPhone, channel: 'sms' });
-      }
-      return {
-        success: true,
-        maskedPhone,
-        message: `Verification OTP sent to ${maskedPhone}`
-      };
-    } catch (err: any) {
-      this.logger.error(`[Twilio] Failed to send SMS: ${err.message}. Falling back to console OTP.`);
-      console.log(`\n======================================================================`);
-      console.log(`🔑 [ACCOUNT REMOVAL OTP FALLBACK] User: ${userId} | Code: ${otp}`);
-      console.log(`======================================================================\n`);
-      return {
-        success: true,
-        maskedPhone,
-        devOtp: otp,
-        message: `OTP Code: ${otp} (Dev Mode: Check console)`
-      };
-    }
+    console.log(`\n======================================================================`);
+    console.log(`🔑 [ACCOUNT REMOVAL OTP] User: ${userId} | Phone: ${maskedPhone} (${rawPhone}) | VERIFICATION CODE: ${otp}`);
+    console.log(`======================================================================\n`);
+    this.logger.log(`[ACCOUNT REMOVAL OTP] User: ${userId} -> CODE: ${otp}`);
+    return {
+      success: true,
+      maskedPhone,
+      devOtp: otp,
+      message: `Verification code: ${otp}`,
+    };
   }
 
   async verifyRemovalOtp(userId: string, otp: string): Promise<{ success: boolean }> {

@@ -41,7 +41,7 @@ export const freelanceApi = {
         const response = await apiClient.post<any>('/users/check-phone', { phone });
         return response.data?.data || response.data;
     },
-    sendEmailOtp: async (email: string): Promise<{ success: boolean; isSandbox: boolean; message: string }> => {
+    sendEmailOtp: async (email: string): Promise<{ success: boolean; isSandbox: boolean; devOtp?: string; message: string }> => {
         const response = await apiClient.post<any>('/users/me/send-email-otp', { email });
         return response.data?.data || response.data;
     },
@@ -49,7 +49,7 @@ export const freelanceApi = {
         const response = await apiClient.post<any>('/users/me/verify-email-otp', { email, otp });
         return response.data?.data || response.data;
     },
-    sendPhoneOtp: async (phone: string): Promise<{ success: boolean; isSandbox: boolean; message: string }> => {
+    sendPhoneOtp: async (phone: string): Promise<{ success: boolean; isSandbox: boolean; devOtp?: string; message: string }> => {
         const response = await apiClient.post<any>('/users/me/send-phone-otp', { phone });
         return response.data?.data || response.data;
     },

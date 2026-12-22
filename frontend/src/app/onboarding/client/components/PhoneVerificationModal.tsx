@@ -66,7 +66,7 @@ export default function PhoneVerificationModal({
             if (msg.includes("Error") || msg.includes("Failed")) {
                toast.warning(msg, { duration: 5000, position: 'top-center' });
             } else {
-               toast.success(msg, { duration: 4000, position: 'top-center' });
+               toast.success(msg, { duration: 10000, position: 'top-center' });
             }
           })
           .catch((err: any) => {
@@ -180,7 +180,7 @@ export default function PhoneVerificationModal({
       if (msg.includes("Error") || msg.includes("Failed")) {
          toast.warning(msg, { duration: 5000, position: 'top-center' });
       } else {
-         toast.success(msg, { duration: 4000, position: 'top-center' });
+         toast.success(msg, { duration: 10000, position: 'top-center' });
       }
     } catch (err: any) {
       const errorMsg = err?.response?.data?.message || "Failed to resend OTP code.";

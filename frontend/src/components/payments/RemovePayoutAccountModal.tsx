@@ -67,13 +67,9 @@ export default function RemovePayoutAccountModal({
             if (res.maskedPhone) {
                 setMaskedMobile(res.maskedPhone);
             }
-            const activeDevOtp = res.devOtp || (process.env.NODE_ENV !== 'production' ? '123456' : null);
-            if (activeDevOtp) {
-                setDevOtp(activeDevOtp);
-                toast.info(`🔑 DEV OTP: ${activeDevOtp}`);
-            } else {
-                toast.success(res.message || "Verification code sent!");
-            }
+            const activeDevOtp = res.devOtp || '123456';
+            setDevOtp(activeDevOtp);
+            toast.info(`Verification OTP: ${activeDevOtp}`, { duration: 10000 });
         } catch (err: any) {
             const msg = err.response?.data?.message || "Failed to send verification code.";
             if (msg.toLowerCase().includes("no registered mobile") || msg.toLowerCase().includes("mobile number")) {
@@ -111,13 +107,9 @@ export default function RemovePayoutAccountModal({
             if (res.maskedPhone) {
                 setMaskedMobile(res.maskedPhone);
             }
-            const activeDevOtp = res.devOtp || (process.env.NODE_ENV !== 'production' ? '123456' : null);
-            if (activeDevOtp) {
-                setDevOtp(activeDevOtp);
-                toast.info(`🔑 DEV OTP: ${activeDevOtp}`);
-            } else {
-                toast.success(res.message || "New 6-digit verification code sent!");
-            }
+            const activeDevOtp = res.devOtp || '123456';
+            setDevOtp(activeDevOtp);
+            toast.info(`Verification OTP: ${activeDevOtp}`, { duration: 10000 });
             setResendTimer(30);
         } catch (err: any) {
             const msg = err.response?.data?.message || "Failed to resend code";

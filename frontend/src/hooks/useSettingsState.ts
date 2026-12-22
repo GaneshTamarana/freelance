@@ -878,7 +878,7 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
         try {
             const res = await apiClient.post('/users/me/send-email-otp', { email: accountPrefs.email.trim() });
             setIsEmailOtpModalOpen(true);
-            toast.success(res.data?.message || `Verification code sent to ${accountPrefs.email}`);
+            toast.success(res.data?.message || `Verification code sent to ${accountPrefs.email}`, { duration: 10000 });
         } catch (err: any) {
             toast.error(err.response?.data?.message || "Failed to send email verification code");
         } finally {
@@ -921,7 +921,7 @@ export function useSettingsState({ mode = "client" }: { mode?: SettingsMode } = 
         try {
             const res = await apiClient.post('/users/me/send-phone-otp', { phone: accountPrefs.phone.trim() });
             setIsPhoneOtpModalOpen(true);
-            toast.success(res.data?.message || `Verification code sent to ${accountPrefs.phone}`);
+            toast.success(res.data?.message || `Verification code sent to ${accountPrefs.phone}`, { duration: 10000 });
         } catch (err: any) {
             toast.error(err.response?.data?.message || "Failed to send SMS verification code");
         } finally {
