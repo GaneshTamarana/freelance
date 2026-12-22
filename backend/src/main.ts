@@ -36,7 +36,7 @@ import {
 
 import { Logger, ValidationPipe } from '@nestjs/common';
 import multipart from '@fastify/multipart';
-import { getAllowedOrigins } from './config/cors.config.js';
+import { makeOriginValidator } from './config/cors.config.js';
 import helmet from '@fastify/helmet';
 import { ConfigService } from '@nestjs/config';
 import { RedisIoAdapter } from './infrastructure/redis/redis-io.adapter.js';
@@ -213,10 +213,8 @@ async function bootstrap() {
   process.on('SIGTERM', () => handleShutdown('SIGTERM'));
   process.on('SIGINT', () => handleShutdown('SIGINT'));
 
-  const allowedOrigins = getAllowedOrigins();
-
   app.enableCors({
-    origin: allowedOrigins,
+    origin: makeOriginValidator(),
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: [
       'Content-Type',
